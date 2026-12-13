@@ -40,9 +40,9 @@ def main():
     idx_path = os.path.join(base, "index.html")
     assert os.path.isfile(idx_path)
     idx_txt = open(idx_path, encoding="utf-8").read()
-    assert "<title>PortLab" in idx_txt and "Port<em>Lab</em>" in idx_txt, "PortLab title missing in index.html"
+    assert "<title>Gallerielle" in idx_txt and "Galler<em>ielle</em>" in idx_txt, "Gallerielle title missing in index.html"
 
-    print("VERIFIED: 100 templates, PortLab title set, zero SVGs, all asset paths valid")
+    print("VERIFIED: 100 templates, Gallerielle title set, zero SVGs, all asset paths valid")
     print("Unique photo assets across templates:", len(unique_imgs))
     print("Layouts:", layouts)
 
