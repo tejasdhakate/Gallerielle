@@ -1,4 +1,4 @@
-# PortLab — 100 Portfolio Templates
+# Gallerielle — 100 Portfolio Templates
 
 A curated collection of **100 standalone developer & designer portfolio websites** across **10 distinct architectural systems**, complete with a Dribbble-style showcase browser (`index.html`).
 
@@ -15,7 +15,7 @@ A curated collection of **100 standalone developer & designer portfolio websites
   - `Monograph` (`architectural-monograph`)
   - `Executive Split` (`curved-executive`)
   - `Poster Agency` (`poster-agency`)
-- **PortLab Gallery (`index.html`):**
+- **Gallerielle Gallery (`index.html`):**
   - Dribbble-style 4-column showcase with Light/Dark mode toggle
   - Live scaled `1280×960` template previews + Desktop / Tablet / Mobile modal viewer
   - Horizontal scrollable filter bar & Featured 10 Architectures strip (`Grid` / `Horizontal Line` toggle)

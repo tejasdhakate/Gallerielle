@@ -45,7 +45,7 @@ def main():
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PortLab — 100 Portfolio Templates</title>
+  <title>Gallerielle — 100 Portfolio Templates</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -371,8 +371,8 @@ def main():
   <header class="navbar">
     <div class="navbar-inner">
       <a href="#" class="brand">
-        <span class="brand-mark">P</span>
-        <span class="brand-title">Port<em>Lab</em></span>
+        <span class="brand-mark">G</span>
+        <span class="brand-title">Galler<em>ielle</em></span>
       </a>
       <div class="search-wrap">
         <span style="opacity:0.55;">🔍</span>
@@ -456,7 +456,7 @@ def main():
 
   <footer class="site-footer">
     <div class="footer-top">
-      <a href="#" class="footer-brand">Port<em style="color:var(--accent);">Lab</em></a>
+      <a href="#" class="footer-brand">Galler<em style="color:var(--accent);">ielle</em></a>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="#categoryFilters" onclick="filterByCat('UI/UX &amp; Product')">For designers</a>
         <a href="#categoryFilters" onclick="filterByCat('Development')">Hire talent</a>
@@ -475,7 +475,7 @@ def main():
     </div>
     <div class="footer-bottom">
       <div class="footer-bottom-group">
-        <span>© 2026 PortLab</span>
+        <span>© 2026 Gallerielle</span>
         <a href="#subheadTop">Terms</a>
         <a href="#subheadTop">Privacy</a>
         <a href="#subheadTop">Cookies</a>
@@ -506,7 +506,7 @@ def main():
       </div>
     </div>
     <div class="viewer-stage">
-      <iframe id="viewerFrame" class="viewer-frame" title="PortLab Template Preview"></iframe>
+      <iframe id="viewerFrame" class="viewer-frame" title="Gallerielle Template Preview"></iframe>
     </div>
   </div>
 
@@ -738,7 +738,7 @@ def main():
 """
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html_doc)
-    print(f"Rebuilt Dribbble-style PortLab gallery -> {out_path}")
+    print(f"Rebuilt Dribbble-style Gallerielle gallery -> {out_path}")
 
 
 if __name__ == "__main__":
