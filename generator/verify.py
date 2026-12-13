@@ -9,13 +9,13 @@ def main():
     with open(os.path.join(base, "data", "portfolios.json"), encoding="utf-8") as f:
         data = json.load(f)
 
-    assert len(data) == 100, f"Expected 100, got {len(data)}"
+    assert len(data) == 500, f"Expected 500, got {len(data)}"
     names = {p["name"] for p in data}
     emails = {p["email"] for p in data}
     proj_titles = [pr["title"] for p in data for pr in p["projects"]]
-    assert len(names) == 100, "Duplicate names found"
-    assert len(emails) == 100, "Duplicate emails found"
-    assert len(set(proj_titles)) == 400, "Duplicate project titles found"
+    assert len(names) == 500, f"Duplicate names found: {len(names)}"
+    assert len(emails) == 500, f"Duplicate emails found: {len(emails)}"
+    assert len(set(proj_titles)) == 2000, f"Duplicate project titles found: {len(set(proj_titles))}"
 
     assets = set(os.listdir(os.path.join(base, "assets")))
     layouts = {}
@@ -42,7 +42,7 @@ def main():
     idx_txt = open(idx_path, encoding="utf-8").read()
     assert "<title>Gallerielle" in idx_txt and "Galler<em>ielle</em>" in idx_txt, "Gallerielle title missing in index.html"
 
-    print("VERIFIED: 100 templates, Gallerielle title set, zero SVGs, all asset paths valid")
+    print("VERIFIED: 500 templates, Gallerielle title set, zero SVGs, all asset paths valid")
     print("Unique photo assets across templates:", len(unique_imgs))
     print("Layouts:", layouts)
 

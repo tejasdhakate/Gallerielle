@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surge Digital — Commercial Product Launch (#232)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080a07; --surface: #11160e; --surface2: #1a2215;
+      --text: #f7fee7; --muted: #9ca894; --accent: #84cc16;
+      --accent2: #22d3ee; --border: rgba(255,255,255,0.11);
+      --font-display: 'Fraunces', serif; --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; }
+    .container { width: min(1220px, 92vw); margin: 0 auto; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: transform 0.2s, opacity 0.2s; }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: pointer; }
+    .p-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.76); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
+    .p-modal.open { display: flex; }
+    .p-modal-box { width: min(720px, 95vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
+    .p-modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer; z-index: 5; }
+    .p-modal-body { padding: 26px 28px; }
+    .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
+    .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
+    .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+    
+  /* 6 Distinct Animation Engines */
+  @keyframes animReveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes animAurora { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
+  @keyframes animBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes animEq { 0%,100% { height: 22%; } 50% { height: 95%; } }
+  @keyframes animMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .anim-reveal-up .anim-item { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .anim-reveal-up .anim-item.in-view { opacity: 1; transform: translateY(0); }
+  .anim-tilt-3d .tilt-card { transition: transform 0.18s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+  .anim-aurora-pulse .aurora-glow { animation: animAurora 9s ease-in-out infinite; }
+  .anim-type-cursor .cursor-blink { display: inline-block; width: 10px; height: 0.9em; background: var(--accent); margin-left: 4px; vertical-align: -2px; animation: animBlink 1s infinite; }
+  .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .eq-bars i { width: 3px; background: var(--accent); border-radius: 2px; height: 35%; }
+  .eq-bars.playing i { animation: animEq 0.75s ease-in-out infinite; }
+  .eq-bars.playing i:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bars.playing i:nth-child(3) { animation-delay: 0.3s; }
+  .eq-bars.playing i:nth-child(4) { animation-delay: 0.45s; }
+  /* Cart Drawer for Shopping Websites */
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+    background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
+    box-shadow: -24px 0 60px rgba(0,0,0,0.28); z-index: 950;
+    transform: translateX(102%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    display: flex; flex-direction: column; padding: 24px;
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+
+    
+    .bl-hero { text-align: center; padding: 64px 0 44px; position: relative; }
+    .bl-glow { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 520px; height: 280px; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent), transparent 68%); pointer-events: none; }
+    .bl-hero h1 { font-size: clamp(2.8rem, 6vw, 5rem); max-width: 860px; margin: 14px auto; }
+    .bl-stage { max-width: 960px; margin: 28px auto; border-radius: 26px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 16/8; }
+    .bl-stage img { width: 100%; height: 100%; object-fit: cover; }
+    .bl-spec-box { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 28px; margin: 40px 0; }
+    .bl-tabs { display: flex; flex-direction: column; gap: 8px; }
+    .bl-tab { text-align: left; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--border); background: transparent; color: var(--text); font-weight: 600; cursor: pointer; }
+    .bl-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .bl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 56px; }
+    .bl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; }
+    .bl-img { aspect-ratio: 16/10; overflow: hidden; }
+    .bl-img img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 860px) { .bl-spec-box, .bl-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="anim-reveal-up">
+  
+    <div class="container">
+      <nav style="display:flex;justify-content:space-between;align-items:center;padding:22px 0;">
+        <strong style="font-family:var(--font-display);font-size:1.2rem;">Surge Digital</strong>
+        <button class="btn-primary" data-copy-email="hello@surge-digital.co">Book Commercial</button>
+      </nav>
+      <section class="bl-hero">
+        <div class="bl-glow aurora-glow"></div>
+        <span style="color:var(--accent);font-weight:700;font-size:0.8rem;letter-spacing:0.12em;">ACCEPTING Q1 AD RETAINERS</span>
+        <h1>High-converting business ad campaigns engineered for measurable ROAS and rapid scale.</h1>
+        <p style="color:var(--muted);max-width:600px;margin:0 auto 24px;">Our Seattle growth team pairs thumb-stopping ad creative with high-velocity landing funnels to turn ad spend into predictable revenue.</p>
+        <div class="bl-stage"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Surge Digital" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" /></div>
+      </section>
+      <section class="bl-spec-box">
+        <div class="bl-tabs"><button class="bl-tab active" data-spec-tab data-kicker="FEATURE 01" data-title="Meta Ads &amp; Google Search" data-desc="End-to-end execution tailored for paid media, creative sprints &amp; cro.">01 Meta Ads &amp; Google Search</button><button class="bl-tab " data-spec-tab data-kicker="FEATURE 02" data-title="TikTok Creative Strategy" data-desc="High-craft delivery engineered for speed, clarity, and conversion.">02 TikTok Creative Strategy</button><button class="bl-tab " data-spec-tab data-kicker="FEATURE 03" data-title="Landing CRO Systems" data-desc="Scalable foundations built with modern tooling and zero bloat.">03 Landing CRO Systems</button><button class="bl-tab " data-spec-tab data-kicker="FEATURE 04" data-title="UGC Production Launch" data-desc="Dedicated sprint support from concept through production rollout.">04 UGC Production Launch</button></div>
+        <div id="specPanel" style="display:flex;flex-direction:column;justify-content:center;padding:12px;">
+          <span style="color:var(--accent);font-weight:700;font-size:0.8rem;">FEATURE 01</span>
+          <h3 style="font-size:1.75rem;margin:8px 0 10px;">Meta Ads &amp; Google Search</h3>
+          <p style="color:var(--muted);">End-to-end execution tailored for paid media, creative sprints &amp; cro.</p>
+        </div>
+      </section>
+      <section class="bl-grid"><article class="bl-card anim-item" data-project-card data-title="Global Product Launch v2 (Surge)" data-cat="Omnichannel Ad" data-year="2026" data-metric="+142% Leads" data-summary="Full-funnel launch film, interactive landing page, and search capture."><div class="bl-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Global Product Launch v2 (Surge)" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div><div style="padding:20px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">+142% Leads</span><h3 style="margin:6px 0;">Global Product Launch v2 (Surge)</h3><p style="color:var(--muted);font-size:0.88rem;">Full-funnel launch film, interactive landing page, and search capture.</p></div></article><article class="bl-card anim-item" data-project-card data-title="Q4 Paid Social Funnel v2 (Surge)" data-cat="Meta &amp; TikTok Ads" data-year="2024" data-metric="3.8x ROAS" data-summary="Creative sprint across 24 UGC hooks and dynamic carousel retargeting."><div class="bl-img"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Q4 Paid Social Funnel v2 (Surge)" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div><div style="padding:20px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">3.8x ROAS</span><h3 style="margin:6px 0;">Q4 Paid Social Funnel v2 (Surge)</h3><p style="color:var(--muted);font-size:0.88rem;">Creative sprint across 24 UGC hooks and dynamic carousel retargeting.</p></div></article><article class="bl-card anim-item" data-project-card data-title="Retail Holiday Blitz v2 (Surge)" data-cat="Shopping &amp; Search" data-year="2025" data-metric="$1.4M Rev" data-summary="Feed optimization, seasonal promo banners, and checkout CRO."><div class="bl-img"><img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Retail Holiday Blitz v2 (Surge)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div><div style="padding:20px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">$1.4M Rev</span><h3 style="margin:6px 0;">Retail Holiday Blitz v2 (Surge)</h3><p style="color:var(--muted);font-size:0.88rem;">Feed optimization, seasonal promo banners, and checkout CRO.</p></div></article><article class="bl-card anim-item" data-project-card data-title="B2B Pipeline Engine v3 (Surge)" data-cat="LinkedIn &amp; ABM" data-year="2026" data-metric="-38% CAC" data-summary="Account-based ad creative and high-intent demo conversion flow."><div class="bl-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="B2B Pipeline Engine v3 (Surge)" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div><div style="padding:20px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">-38% CAC</span><h3 style="margin:6px 0;">B2B Pipeline Engine v3 (Surge)</h3><p style="color:var(--muted);font-size:0.88rem;">Account-based ad creative and high-intent demo conversion flow.</p></div></article></section>
+    </div>
+  
+  <div id="projectModal" class="p-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="p-modal-box">
+      <button id="modalClose" class="p-modal-close" aria-label="Close modal">&times;</button>
+      <div id="modalVisual" class="p-modal-visual"></div>
+      <div class="p-modal-body">
+        <div class="p-modal-meta">
+          <span id="modalCat" class="p-badge"></span>
+          <span id="modalMetric" class="p-badge accent"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalSummary"></p>
+      </div>
+    </div>
+  </div>
+
+  
+<script>
+(function() {
+  const modal = document.getElementById('projectModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalCat = document.getElementById('modalCat');
+  const modalMetric = document.getElementById('modalMetric');
+  const modalSummary = document.getElementById('modalSummary');
+  const modalVisual = document.getElementById('modalVisual');
+  const closeBtn = document.getElementById('modalClose');
+
+  function openProject(el) {
+    if (!modal) return;
+    modalTitle.textContent = el.dataset.title;
+    modalCat.textContent = el.dataset.cat + ' · ' + el.dataset.year;
+    modalMetric.textContent = el.dataset.metric;
+    modalSummary.textContent = el.dataset.summary;
+    const vis = el.querySelector('.vis-photo-wrap, .vis-split-photo, .vis-ui, .proj-media, .ad-img, .bl-img, .shop-img, .ce-img, .ks-img, .he-img, .cm-img, img');
+    modalVisual.innerHTML = vis ? vis.outerHTML : '';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.querySelectorAll('[data-project-card]').forEach(el => {
+    el.addEventListener('click', () => openProject(el));
+  });
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  }
+
+  // Filter buttons
+  document.querySelectorAll('[data-filter-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filterBtn;
+      document.querySelectorAll('[data-filter-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-project-card]').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat.toLowerCase().includes(cat.toLowerCase())) ? '' : 'none';
+      });
+    });
+  });
+
+  // Copy email
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const email = btn.dataset.copyEmail;
+      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = 'Copied: ' + email;
+      setTimeout(() => { btn.textContent = orig; }, 2200);
+    });
+  });
+
+  // Awwwards hover-swap project preview
+  const previewSlot = document.getElementById('awwPreviewSlot');
+  document.querySelectorAll('[data-hover-preview]').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      document.querySelectorAll('[data-hover-preview]').forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      if (previewSlot) {
+        previewSlot.innerHTML = '<img src="' + row.dataset.img + '" onerror="this.onerror=null;this.src='' + row.dataset.fb + ''" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="aww-cap"><span>' + row.dataset.cat + '</span><strong>' + row.dataset.metric + '</strong></div>';
+      }
+    });
+  });
+
+  // Executive interactive service tabs
+  document.querySelectorAll('[data-svc-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-svc-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const out = document.getElementById('svcDetailBox');
+      if (out) {
+        out.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.85rem;">DISCIPLINE ' + tab.dataset.num + '</span><h3 style="font-size:1.8rem;margin:10px 0 12px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);font-size:1.02rem;line-height:1.7;">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Gradient SaaS Pricing/Engagement Toggle
+  const toggleBtn = document.getElementById('engageToggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const isRetainer = toggleBtn.dataset.mode === 'sprint';
+      toggleBtn.dataset.mode = isRetainer ? 'retainer' : 'sprint';
+      toggleBtn.textContent = isRetainer ? 'Switch to Fixed Sprint' : 'Switch to Monthly Retainer';
+      const priceEl = document.getElementById('engagePrice');
+      const descEl = document.getElementById('engageDesc');
+      if (priceEl && descEl) {
+        priceEl.textContent = isRetainer ? '$7,800 / mo' : '$12,500 / sprint';
+        descEl.textContent = isRetainer
+          ? 'Embedded senior design & frontend velocity with weekly shipping cadence and Slack access.'
+          : '4-week focused zero-to-one product launch, design system, or high-converting flagship site.';
+      }
+    });
+  }
+
+  // Spotlight cursor glow
+  document.querySelectorAll('.spot-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Minimal Terminal Command Palette (Cmd/Ctrl + K)
+  const cmdOverlay = document.getElementById('cmdPalette');
+  const cmdTrigger = document.getElementById('cmdTrigger');
+  if (cmdOverlay) {
+    const toggleCmd = () => cmdOverlay.classList.toggle('open');
+    if (cmdTrigger) cmdTrigger.addEventListener('click', toggleCmd);
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCmd();
+      } else if (e.key === 'Escape') {
+        cmdOverlay.classList.remove('open');
+      }
+    });
+    cmdOverlay.addEventListener('click', e => { if (e.target === cmdOverlay) cmdOverlay.classList.remove('open'); });
+  }
+
+  // Live clock for Bento OS
+  const clockEl = document.getElementById('liveClock');
+  if (clockEl) {
+    const tick = () => {
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      if (status) {
+        status.textContent = 'Message delivered — expect a response within 24 hours.';
+        status.style.opacity = '1';
+      }
+      form.reset();
+    });
+  }
+})();
+</script>
+
+  
+<script>
+(function() {
+  // Scroll-reveal observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in-view'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.anim-item').forEach(el => io.observe(el));
+
+  // 3D Card Tilt
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
+      card.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // Animated Counters
+  document.querySelectorAll('[data-count-target]').forEach(el => {
+    const raw = el.dataset.countTarget;
+    const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+    if (!num || isNaN(num)) return;
+    const suffix = raw.replace(/[0-9.]/g, '');
+    let step = 0;
+    const timer = setInterval(() => {
+      step++;
+      const cur = (num * step) / 24;
+      el.textContent = (Number.isInteger(num) ? Math.round(cur) : cur.toFixed(1)) + suffix;
+      if (step >= 24) { el.textContent = raw; clearInterval(timer); }
+    }, 28);
+  });
+
+  // Ad Campaign Before/After Toggle
+  document.querySelectorAll('[data-roas-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-roas-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.dataset.roasBtn;
+      const box = document.getElementById('roasPanel');
+      if (!box) return;
+      box.innerHTML = mode === 'after'
+        ? '<div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>'
+        : '<div><strong>1.4x</strong><span>Blended ROAS</span></div><div><strong>$68.00</strong><span>Cost / Acquisition</span></div><div><strong>1.3%</strong><span>Landing CVR</span></div>';
+    });
+  });
+
+  // Product Launch Spec Switcher & Hospitality Tabs
+  document.querySelectorAll('[data-spec-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-spec-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.getElementById('specPanel');
+      if (target) {
+        target.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.8rem;">' + tab.dataset.kicker + '</span><h3 style="font-size:1.75rem;margin:8px 0 10px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Developer Interactive Terminal Tabs
+  document.querySelectorAll('[data-term-cmd]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-term-cmd]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const out = document.getElementById('termOutput');
+      if (out) out.textContent = btn.dataset.termOut;
+    });
+  });
+
+  // SaaS Pricing Toggle
+  const saasTog = document.getElementById('saasPlanToggle');
+  if (saasTog) {
+    saasTog.addEventListener('click', () => {
+      const annual = saasTog.dataset.billing !== 'annual';
+      saasTog.dataset.billing = annual ? 'annual' : 'monthly';
+      saasTog.textContent = annual ? 'Annual Billing (Save 20%)' : 'Monthly Billing';
+      document.querySelectorAll('[data-price-m]').forEach(el => {
+        el.textContent = annual ? el.dataset.priceA : el.dataset.priceM;
+      });
+    });
+  }
+
+  // Creator Audio / Reel Equalizer Player
+  const playBtn = document.getElementById('reelPlayBtn');
+  const eq = document.getElementById('eqBars');
+  if (playBtn && eq) {
+    playBtn.addEventListener('click', () => {
+      const on = eq.classList.toggle('playing');
+      playBtn.textContent = on ? '❚❚ Pause Preview' : '▶ Play Reel';
+    });
+  }
+
+  // Shopping Cart & Variant Swatches
+  const cart = [];
+  const drawer = document.getElementById('cartDrawer');
+  const openCartBtn = document.getElementById('openCartBtn');
+  const closeCartBtn = document.getElementById('closeCartBtn');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartTotalEl = document.getElementById('cartTotal');
+
+  function renderCart() {
+    if (openCartBtn) {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      openCartBtn.textContent = '🛒 Bag (' + count + ')';
+    }
+    if (!cartItemsEl) return;
+    if (cart.length === 0) {
+      cartItemsEl.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Your shopping bag is empty.</p>';
+      if (cartTotalEl) cartTotalEl.textContent = '$0';
+      return;
+    }
+    let total = 0;
+    cartItemsEl.innerHTML = cart.map((item, i) => {
+      total += item.price * item.qty;
+      return '<div class="cart-row"><div><strong style="font-size:0.9rem;">' + item.title + '</strong><div style="font-size:0.78rem;color:var(--muted);">' + item.variant + ' · $' + item.price + '</div></div><div style="display:flex;align-items:center;gap:6px;"><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',-1)">-</button><span>' + item.qty + '</span><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',1)">+</button></div></div>';
+    }).join('');
+    if (cartTotalEl) cartTotalEl.textContent = '$' + total.toLocaleString();
+  }
+
+  window._cartQty = function(i, delta) {
+    cart[i].qty += delta;
+    if (cart[i].qty <= 0) cart.splice(i, 1);
+    renderCart();
+  };
+
+  document.querySelectorAll('[data-swatch]').forEach(sw => {
+    sw.addEventListener('click', e => {
+      e.stopPropagation();
+      const wrap = sw.closest('.shop-card');
+      if (!wrap) return;
+      wrap.querySelectorAll('[data-swatch]').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      wrap.dataset.selectedVariant = sw.dataset.swatch;
+    });
+  });
+
+  document.querySelectorAll('[data-add-cart]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const card = btn.closest('.shop-card');
+      const title = btn.dataset.addCart;
+      const price = parseFloat((btn.dataset.price || '120').replace(/[^0-9.]/g, '')) || 120;
+      const variant = (card && card.dataset.selectedVariant) || 'Standard';
+      const existing = cart.find(x => x.title === title && x.variant === variant);
+      if (existing) existing.qty += 1;
+      else cart.push({ title, price, variant, qty: 1 });
+      renderCart();
+      if (drawer) drawer.classList.add('open');
+    });
+  });
+
+  if (openCartBtn && drawer) openCartBtn.addEventListener('click', () => drawer.classList.add('open'));
+  if (closeCartBtn && drawer) closeCartBtn.addEventListener('click', () => drawer.classList.remove('open'));
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) return;
+      cart.length = 0;
+      renderCart();
+      const msg = document.getElementById('checkoutMsg');
+      if (msg) msg.textContent = 'Order demo confirmed — thank you for shopping!';
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saffronia Sound — Modern Preventive Health Clinic (#394)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdf8ed; --surface: #ffffff; --surface2: #f7ebd2;
+      --text: #23190b; --muted: #6e5c42; --accent: #b45309;
+      --accent2: #dc2626; --border: rgba(35,25,11,0.12);
+      --font-display: 'Lora', serif; --font-body: 'DM Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; }
+    .container { width: min(1220px, 92vw); margin: 0 auto; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: transform 0.2s, opacity 0.2s; }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: pointer; }
+    .p-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.76); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
+    .p-modal.open { display: flex; }
+    .p-modal-box { width: min(720px, 95vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
+    .p-modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer; z-index: 5; }
+    .p-modal-body { padding: 26px 28px; }
+    .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
+    .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
+    .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+    
+  /* 6 Distinct Animation Engines */
+  @keyframes animReveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes animAurora { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
+  @keyframes animBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes animEq { 0%,100% { height: 22%; } 50% { height: 95%; } }
+  @keyframes animMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .anim-reveal-up .anim-item { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .anim-reveal-up .anim-item.in-view { opacity: 1; transform: translateY(0); }
+  .anim-tilt-3d .tilt-card { transition: transform 0.18s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+  .anim-aurora-pulse .aurora-glow { animation: animAurora 9s ease-in-out infinite; }
+  .anim-type-cursor .cursor-blink { display: inline-block; width: 10px; height: 0.9em; background: var(--accent); margin-left: 4px; vertical-align: -2px; animation: animBlink 1s infinite; }
+  .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .eq-bars i { width: 3px; background: var(--accent); border-radius: 2px; height: 35%; }
+  .eq-bars.playing i { animation: animEq 0.75s ease-in-out infinite; }
+  .eq-bars.playing i:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bars.playing i:nth-child(3) { animation-delay: 0.3s; }
+  .eq-bars.playing i:nth-child(4) { animation-delay: 0.45s; }
+  /* Cart Drawer for Shopping Websites */
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+    background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
+    box-shadow: -24px 0 60px rgba(0,0,0,0.28); z-index: 950;
+    transform: translateX(102%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    display: flex; flex-direction: column; padding: 24px;
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+
+    
+  @keyframes shimmerSweep { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+  @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .anim-glass-shimmer .shimmer-badge {
+    background: linear-gradient(110deg, var(--surface2) 30%, color-mix(in srgb, var(--accent) 28%, var(--surface2)) 50%, var(--surface2) 70%);
+    background-size: 200% 100%; animation: shimmerSweep 3.5s linear infinite;
+  }
+  .anim-hud-skew .hud-card { transition: transform 0.25s ease, border-color 0.25s ease; }
+  .anim-hud-skew .hud-card:hover { transform: skewX(-1.5deg) translateY(-4px); border-color: var(--accent); }
+  .vinyl-disc {
+    width: 76px; height: 76px; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent) 0 18%, #111 19% 22%, #222 23% 45%, #111 46% 100%);
+    border: 2px solid var(--border); flex-shrink: 0;
+  }
+  .music-card:hover .vinyl-disc { animation: spinVinyl 2.8s linear infinite; }
+  .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+
+    .md-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; padding: 48px 0; }
+    .md-hero h1 { font-size: clamp(2.3rem, 4.5vw, 3.7rem); margin: 12px 0; }
+    .md-book { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; }
+    .slot-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 14px 0; }
+    .slot-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-weight: 600; cursor: pointer; }
+    .slot-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .md-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin: 28px 0 60px; }
+    .md-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; cursor: pointer; }
+    .md-card img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 860px) { .md-hero, .md-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="anim-vinyl-spin">
+  
+    <div class="container">
+      <nav style="display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--border);">
+        <strong style="font-family:var(--font-display);font-size:1.2rem;">Saffronia Sound</strong>
+        <button class="btn-primary" data-copy-email="team@saffronia-sound.io">Patient Portal</button>
+      </nav>
+      <section class="md-hero">
+        <div>
+          <span class="p-badge accent">Same-Day Visits Available</span>
+          <h1>Precision diagnostics and unhurried physician care built for modern life.</h1>
+          <p style="color:var(--muted);margin-bottom:20px;">Headquartered in Geneva, CH, Saffronia Sound delivers diagnostics, longevity &amp; virtual care trusted by ambitious teams and discerning customers worldwide.</p>
+        </div>
+        <div class="md-book">
+          <div style="border-radius:14px;overflow:hidden;aspect-ratio:16/9;margin-bottom:14px;"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Saffronia Sound" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" /></div>
+          <strong>Same-Day Visit Slots (Geneva)</strong>
+          <div class="slot-row"><button type="button" class="slot-btn active" data-pick-btn data-pick-group="med">09:30 AM</button><button type="button" class="slot-btn " data-pick-btn data-pick-group="med">11:15 AM</button><button type="button" class="slot-btn " data-pick-btn data-pick-group="med">02:00 PM</button><button type="button" class="slot-btn " data-pick-btn data-pick-group="med">04:45 PM</button></div>
+          <p id="pickStatus_med" style="font-size:0.82rem;color:var(--accent);font-weight:600;">Selected: 09:30 AM — Ready to confirm.</p>
+        </div>
+      </section>
+      <section class="md-grid"><article class="md-card" data-project-card data-title="Saffronia Preventive Longevity Panel #2" data-cat="Diagnostics" data-year="2026" data-metric="120+ Biomarkers" data-summary="Comprehensive metabolic, cardiac, and cellular health mapping."><div style="aspect-ratio:16/10;overflow:hidden;"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Saffronia Preventive Longevity Panel #2" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div><div style="padding:18px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">120+ Biomarkers</span><h3 style="margin:6px 0;">Saffronia Preventive Longevity Panel #2</h3><p style="color:var(--muted);font-size:0.88rem;">Comprehensive metabolic, cardiac, and cellular health mapping.</p></div></article><article class="md-card" data-project-card data-title="Saffronia 24/7 Telehealth Triage #2" data-cat="Virtual Care" data-year="2025" data-metric="&lt; 8 Min Wait" data-summary="Board-certified physicians via encrypted HD video consultations."><div style="aspect-ratio:16/10;overflow:hidden;"><img src="https://images.unsplash.com/photo-1758691461513-88a0aef72160?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Saffronia 24/7 Telehealth Triage #2" onerror="this.onerror=null;this.src='../assets/portrait-male-mono.jpg'" loading="lazy" /></div><div style="padding:18px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">&lt; 8 Min Wait</span><h3 style="margin:6px 0;">Saffronia 24/7 Telehealth Triage #2</h3><p style="color:var(--muted);font-size:0.88rem;">Board-certified physicians via encrypted HD video consultations.</p></div></article><article class="md-card" data-project-card data-title="Saffronia Sports Recovery Lab #2" data-cat="Physiotherapy" data-year="2026" data-metric="97% Recovery" data-summary="VO2 max testing, biomechanical gait capture, and custom rehab."><div style="aspect-ratio:16/10;overflow:hidden;"><img src="https://images.unsplash.com/photo-1721329567375-204a9a451f9b?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Saffronia Sports Recovery Lab #2" onerror="this.onerror=null;this.src='../assets/abstract-glass-pastel.jpg'" loading="lazy" /></div><div style="padding:18px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">97% Recovery</span><h3 style="margin:6px 0;">Saffronia Sports Recovery Lab #2</h3><p style="color:var(--muted);font-size:0.88rem;">VO2 max testing, biomechanical gait capture, and custom rehab.</p></div></article><article class="md-card" data-project-card data-title="Saffronia Digital Care Timeline #2" data-cat="Patient Portal" data-year="2025" data-metric="HIPAA Ready" data-summary="Unified lab trends, prescriptions, and specialist referrals."><div style="aspect-ratio:16/10;overflow:hidden;"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Saffronia Digital Care Timeline #2" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div><div style="padding:18px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">HIPAA Ready</span><h3 style="margin:6px 0;">Saffronia Digital Care Timeline #2</h3><p style="color:var(--muted);font-size:0.88rem;">Unified lab trends, prescriptions, and specialist referrals.</p></div></article></section>
+    </div>
+  
+  <div id="projectModal" class="p-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="p-modal-box">
+      <button id="modalClose" class="p-modal-close" aria-label="Close modal">&times;</button>
+      <div id="modalVisual" class="p-modal-visual"></div>
+      <div class="p-modal-body">
+        <div class="p-modal-meta">
+          <span id="modalCat" class="p-badge"></span>
+          <span id="modalMetric" class="p-badge accent"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalSummary"></p>
+      </div>
+    </div>
+  </div>
+
+  
+<script>
+(function() {
+  const modal = document.getElementById('projectModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalCat = document.getElementById('modalCat');
+  const modalMetric = document.getElementById('modalMetric');
+  const modalSummary = document.getElementById('modalSummary');
+  const modalVisual = document.getElementById('modalVisual');
+  const closeBtn = document.getElementById('modalClose');
+
+  function openProject(el) {
+    if (!modal) return;
+    modalTitle.textContent = el.dataset.title;
+    modalCat.textContent = el.dataset.cat + ' · ' + el.dataset.year;
+    modalMetric.textContent = el.dataset.metric;
+    modalSummary.textContent = el.dataset.summary;
+    const vis = el.querySelector('.vis-photo-wrap, .vis-split-photo, .vis-ui, .proj-media, .ad-img, .bl-img, .shop-img, .ce-img, .ks-img, .he-img, .cm-img, img');
+    modalVisual.innerHTML = vis ? vis.outerHTML : '';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.querySelectorAll('[data-project-card]').forEach(el => {
+    el.addEventListener('click', () => openProject(el));
+  });
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  }
+
+  // Filter buttons
+  document.querySelectorAll('[data-filter-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filterBtn;
+      document.querySelectorAll('[data-filter-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-project-card]').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat.toLowerCase().includes(cat.toLowerCase())) ? '' : 'none';
+      });
+    });
+  });
+
+  // Copy email
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const email = btn.dataset.copyEmail;
+      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = 'Copied: ' + email;
+      setTimeout(() => { btn.textContent = orig; }, 2200);
+    });
+  });
+
+  // Awwwards hover-swap project preview
+  const previewSlot = document.getElementById('awwPreviewSlot');
+  document.querySelectorAll('[data-hover-preview]').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      document.querySelectorAll('[data-hover-preview]').forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      if (previewSlot) {
+        previewSlot.innerHTML = '<img src="' + row.dataset.img + '" onerror="this.onerror=null;this.src='' + row.dataset.fb + ''" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="aww-cap"><span>' + row.dataset.cat + '</span><strong>' + row.dataset.metric + '</strong></div>';
+      }
+    });
+  });
+
+  // Executive interactive service tabs
+  document.querySelectorAll('[data-svc-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-svc-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const out = document.getElementById('svcDetailBox');
+      if (out) {
+        out.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.85rem;">DISCIPLINE ' + tab.dataset.num + '</span><h3 style="font-size:1.8rem;margin:10px 0 12px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);font-size:1.02rem;line-height:1.7;">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Gradient SaaS Pricing/Engagement Toggle
+  const toggleBtn = document.getElementById('engageToggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const isRetainer = toggleBtn.dataset.mode === 'sprint';
+      toggleBtn.dataset.mode = isRetainer ? 'retainer' : 'sprint';
+      toggleBtn.textContent = isRetainer ? 'Switch to Fixed Sprint' : 'Switch to Monthly Retainer';
+      const priceEl = document.getElementById('engagePrice');
+      const descEl = document.getElementById('engageDesc');
+      if (priceEl && descEl) {
+        priceEl.textContent = isRetainer ? '$7,800 / mo' : '$12,500 / sprint';
+        descEl.textContent = isRetainer
+          ? 'Embedded senior design & frontend velocity with weekly shipping cadence and Slack access.'
+          : '4-week focused zero-to-one product launch, design system, or high-converting flagship site.';
+      }
+    });
+  }
+
+  // Spotlight cursor glow
+  document.querySelectorAll('.spot-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Minimal Terminal Command Palette (Cmd/Ctrl + K)
+  const cmdOverlay = document.getElementById('cmdPalette');
+  const cmdTrigger = document.getElementById('cmdTrigger');
+  if (cmdOverlay) {
+    const toggleCmd = () => cmdOverlay.classList.toggle('open');
+    if (cmdTrigger) cmdTrigger.addEventListener('click', toggleCmd);
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCmd();
+      } else if (e.key === 'Escape') {
+        cmdOverlay.classList.remove('open');
+      }
+    });
+    cmdOverlay.addEventListener('click', e => { if (e.target === cmdOverlay) cmdOverlay.classList.remove('open'); });
+  }
+
+  // Live clock for Bento OS
+  const clockEl = document.getElementById('liveClock');
+  if (clockEl) {
+    const tick = () => {
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      if (status) {
+        status.textContent = 'Message delivered — expect a response within 24 hours.';
+        status.style.opacity = '1';
+      }
+      form.reset();
+    });
+  }
+})();
+</script>
+
+  
+<script>
+(function() {
+  // FinTech APY Yield Slider
+  const apySlider = document.getElementById('apySlider');
+  const apyDeposit = document.getElementById('apyDeposit');
+  const apyReturn = document.getElementById('apyReturn');
+  if (apySlider && apyDeposit && apyReturn) {
+    const updApy = () => {
+      const val = parseInt(apySlider.value, 10);
+      apyDeposit.textContent = '$' + val.toLocaleString();
+      apyReturn.textContent = '+$' + Math.round(val * 0.054).toLocaleString() + ' / yr';
+    };
+    apySlider.addEventListener('input', updApy);
+    updApy();
+  }
+
+  // Real Estate Mortgage Estimator
+  const mortSlider = document.getElementById('mortSlider');
+  const mortPrice = document.getElementById('mortPrice');
+  const mortMonthly = document.getElementById('mortMonthly');
+  if (mortSlider && mortPrice && mortMonthly) {
+    const updMort = () => {
+      const m = parseFloat(mortSlider.value);
+      mortPrice.textContent = '$' + m.toFixed(1) + 'M';
+      const monthly = Math.round(m * 1000000 * 0.8 * 0.0052);
+      mortMonthly.textContent = '$' + monthly.toLocaleString() + ' / mo';
+    };
+    mortSlider.addEventListener('input', updMort);
+    updMort();
+  }
+
+  // AI Agent Streaming Prompt Simulator
+  const aiOut = document.getElementById('aiStreamOut');
+  let streamTimer = null;
+  document.querySelectorAll('[data-ai-prompt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-ai-prompt]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (!aiOut) return;
+      clearInterval(streamTimer);
+      const full = btn.dataset.aiResp;
+      let i = 0;
+      aiOut.textContent = '';
+      streamTimer = setInterval(() => {
+        i += 3;
+        aiOut.textContent = full.slice(0, i);
+        if (i >= full.length) clearInterval(streamTimer);
+      }, 18);
+    });
+  });
+
+  // MedTech Time Slot Picker & Climate Donation Tier Picker
+  document.querySelectorAll('[data-pick-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const grp = btn.dataset.pickGroup || 'default';
+      document.querySelectorAll('[data-pick-group="' + grp + '"]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const status = document.getElementById('pickStatus_' + grp);
+      if (status) status.textContent = 'Selected: ' + btn.textContent + ' — Ready to confirm.';
+    });
+  });
+
+  // DevTools API Inspector Switcher
+  const apiOut = document.getElementById('apiJsonOut');
+  document.querySelectorAll('[data-api-ep]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-api-ep]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (apiOut) apiOut.textContent = btn.dataset.apiBody;
+    });
+  });
+
+  // Generic Tab Switcher (Courses / Culinary / Music Stages)
+  document.querySelectorAll('[data-niche-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-niche-tab]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const box = document.getElementById('nicheTabPanel');
+      if (box) {
+        box.innerHTML = '<strong style="color:var(--accent);font-size:0.8rem;">' + btn.dataset.kicker + '</strong><h3 style="font-size:1.5rem;margin:6px 0;">' + btn.dataset.title + '</h3><p style="color:var(--muted);">' + btn.dataset.desc + '</p>';
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

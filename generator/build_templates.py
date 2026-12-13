@@ -1,6 +1,8 @@
 import html
 import json
 import os
+from extended_layouts import EXTENDED_JS, EXTENDED_RENDERERS
+from extended_layouts_301_500 import NICHE_301_JS, NICHE_301_RENDERERS
 from ui_mockups import SHARED_VISUAL_CSS, get_project_photo, img_tag, render_project_visual, resolve_src
 
 SHARED_JS = """
@@ -20,7 +22,7 @@ SHARED_JS = """
     modalCat.textContent = el.dataset.cat + ' · ' + el.dataset.year;
     modalMetric.textContent = el.dataset.metric;
     modalSummary.textContent = el.dataset.summary;
-    const vis = el.querySelector('.vis-photo-wrap, .vis-split-photo, .vis-ui, .proj-media');
+    const vis = el.querySelector('.vis-photo-wrap, .vis-split-photo, .vis-ui, .proj-media, .ad-img, .bl-img, .shop-img, .ce-img, .ks-img, .he-img, .cm-img, img');
     modalVisual.innerHTML = vis ? vis.outerHTML : '';
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -934,7 +936,18 @@ RENDERERS = {
 
 
 def build_html_document(p: dict) -> str:
-    body_html, css = RENDERERS[p["layoutId"]](p)
+    if p["layoutId"] in NICHE_301_RENDERERS:
+        body_html, css = NICHE_301_RENDERERS[p["layoutId"]](p)
+        extra_js = NICHE_301_JS
+        body_cls = f' class="anim-{p.get("animation", "hud-skew")}"'
+    elif p["layoutId"] in EXTENDED_RENDERERS:
+        body_html, css = EXTENDED_RENDERERS[p["layoutId"]](p)
+        extra_js = EXTENDED_JS
+        body_cls = f' class="anim-{p.get("animation", "reveal-up")}"'
+    else:
+        body_html, css = RENDERERS[p["layoutId"]](p)
+        extra_js = ""
+        body_cls = ""
     title = f"{p['name']} — {p['role']} (#{p['code']})"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -947,10 +960,11 @@ def build_html_document(p: dict) -> str:
   <link href="{p['fonts']['url']}" rel="stylesheet" />
   <style>{css}</style>
 </head>
-<body>
+<body{body_cls}>
   {body_html}
   {common_modal_html()}
   {SHARED_JS}
+  {extra_js}
 </body>
 </html>
 """

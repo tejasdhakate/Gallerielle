@@ -253,7 +253,7 @@
     modalCat.textContent = el.dataset.cat + ' · ' + el.dataset.year;
     modalMetric.textContent = el.dataset.metric;
     modalSummary.textContent = el.dataset.summary;
-    const vis = el.querySelector('.vis-photo-wrap, .vis-split-photo, .vis-ui, .proj-media');
+    const vis = el.querySelector('.vis-photo-wrap, .vis-split-photo, .vis-ui, .proj-media, .ad-img, .bl-img, .shop-img, .ce-img, .ks-img, .he-img, .cm-img, img');
     modalVisual.innerHTML = vis ? vis.outerHTML : '';
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -391,5 +391,6 @@
 })();
 </script>
 
+  
 </body>
 </html>

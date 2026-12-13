@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quinn Erickson — Full-Stack &amp; Open Source Developer (#193)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060b0a; --surface: #0d1715; --surface2: #142320;
+      --text: #f0fdf4; --muted: #8fa89f; --accent: #14b8a6;
+      --accent2: #4ade80; --border: rgba(255,255,255,0.10);
+      --font-display: 'Archivo Black', sans-serif; --font-body: 'Space Grotesk', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; }
+    .container { width: min(1220px, 92vw); margin: 0 auto; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: transform 0.2s, opacity 0.2s; }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: pointer; }
+    .p-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.76); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
+    .p-modal.open { display: flex; }
+    .p-modal-box { width: min(720px, 95vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
+    .p-modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer; z-index: 5; }
+    .p-modal-body { padding: 26px 28px; }
+    .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
+    .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
+    .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+    
+  /* 6 Distinct Animation Engines */
+  @keyframes animReveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes animAurora { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
+  @keyframes animBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes animEq { 0%,100% { height: 22%; } 50% { height: 95%; } }
+  @keyframes animMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .anim-reveal-up .anim-item { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .anim-reveal-up .anim-item.in-view { opacity: 1; transform: translateY(0); }
+  .anim-tilt-3d .tilt-card { transition: transform 0.18s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+  .anim-aurora-pulse .aurora-glow { animation: animAurora 9s ease-in-out infinite; }
+  .anim-type-cursor .cursor-blink { display: inline-block; width: 10px; height: 0.9em; background: var(--accent); margin-left: 4px; vertical-align: -2px; animation: animBlink 1s infinite; }
+  .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .eq-bars i { width: 3px; background: var(--accent); border-radius: 2px; height: 35%; }
+  .eq-bars.playing i { animation: animEq 0.75s ease-in-out infinite; }
+  .eq-bars.playing i:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bars.playing i:nth-child(3) { animation-delay: 0.3s; }
+  .eq-bars.playing i:nth-child(4) { animation-delay: 0.45s; }
+  /* Cart Drawer for Shopping Websites */
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+    background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
+    box-shadow: -24px 0 60px rgba(0,0,0,0.28); z-index: 950;
+    transform: translateX(102%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    display: flex; flex-direction: column; padding: 24px;
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+
+    
+    .dev-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; }
+    .dev-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; padding: 40px 0; }
+    .dev-hero h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); margin: 12px 0; }
+    .term-win { background: #07090d; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; font-family: 'JetBrains Mono', monospace; }
+    .term-bar { background: #10141d; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: #94a3b8; }
+    .term-tabs { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
+    .term-tab { background: transparent; border: 1px solid rgba(255,255,255,0.14); color: #94a3b8; padding: 4px 10px; border-radius: 6px; font-family: inherit; font-size: 0.74rem; cursor: pointer; }
+    .term-tab.active { background: var(--accent); color: #09090b; border-color: var(--accent); font-weight: 700; }
+    .term-out { padding: 18px; font-size: 0.82rem; color: #e2e8f0; min-height: 96px; white-space: pre-wrap; }
+    .repo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin: 36px 0 56px; }
+    .repo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; cursor: pointer; }
+    @media (max-width: 860px) { .dev-hero, .repo-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="anim-counter-rollup">
+  
+    <div class="container">
+      <header class="dev-nav">
+        <span>~/dev/quinn</span>
+        <button class="btn-primary" data-copy-email="hello@quinn-erickson.co">hello@quinn-erickson.co</button>
+      </header>
+      <section class="dev-hero">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Quinn Erickson" onerror="this.onerror=null;this.src='../assets/portrait-female-light.jpg'" style="width:52px;height:52px;border-radius:50%;object-fit:cover;" />
+            <span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:0.84rem;">@quinn-erickson</span>
+          </div>
+          <h1>Quinn Erickson<span class="cursor-blink"></span></h1>
+          <p style="color:var(--muted);margin-bottom:22px;">Building resilient low-latency infrastructure, developer tooling, and clean web software. Principal software engineer in Austin focused on memory-safe backends, deterministic builds, and open-source developer experience.</p>
+          <div style="display:flex;gap:18px;font-family:'JetBrains Mono',monospace;">
+            <div><strong style="color:var(--accent);font-size:1.3rem;display:block;">35k+</strong><span style="font-size:0.75rem;color:var(--muted);">GitHub Stars</span></div><div><strong style="color:var(--accent);font-size:1.3rem;display:block;">0.4ms</strong><span style="font-size:0.75rem;color:var(--muted);">Edge p99 Latency</span></div><div><strong style="color:var(--accent);font-size:1.3rem;display:block;">6 Yrs</strong><span style="font-size:0.75rem;color:var(--muted);">Systems Eng</span></div>
+          </div>
+        </div>
+        <div class="term-win">
+          <div class="term-bar"><span>zsh — austin</span><span>v2026.1</span></div>
+          <div class="term-tabs">
+            <button class="term-tab active" data-term-cmd data-term-out="Quinn Erickson — Full-Stack &amp; Open Source Developer (Austin, USA) | Rust, TypeScript, Distributed Systems &amp; AI">$ whoami</button>
+            <button class="term-tab" data-term-cmd data-term-out="edge-kv-engine · Quinn  swift-biometric-pay v2 (Quinn)  llm-trace-cli v2 (Quinn)  Quinn react-motion-grid">$ ls repos</button>
+            <button class="term-tab" data-term-cmd data-term-out="{ &quot;Rust&quot;: &quot;prod&quot;, &quot;TypeScript&quot;: &quot;prod&quot;, &quot;Go&quot;: &quot;prod&quot;, &quot;Kubernetes&quot;: &quot;prod&quot; }">$ cat stack.json</button>
+          </div>
+          <div id="termOutput" class="term-out">Quinn Erickson — Full-Stack &amp; Open Source Developer (Austin, USA) | Rust, TypeScript, Distributed Systems &amp; AI</div>
+        </div>
+      </section>
+      <section><h2 style="font-size:1.9rem;">Open Source &amp; Engineering Systems</h2><div class="repo-grid"><article class="repo-card tilt-card" data-project-card data-title="edge-kv-engine · Quinn" data-cat="Rust · Tokio" data-year="2026" data-metric="14.2k ★" data-summary="Zero-copy distributed key-value store with Raft consensus and 0.3ms p99.">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">edge-kv-engine · Quinn</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">14.2k ★</span></div>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Zero-copy distributed key-value store with Raft consensus and 0.3ms p99.</p>
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;"><img src="https://images.unsplash.com/photo-1633547136812-6c4baeebbeda?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="edge-kv-engine · Quinn" onerror="this.onerror=null;this.src='../assets/abstract-emerald-chrome.jpg'" loading="lazy" /></div>
+    </article><article class="repo-card tilt-card" data-project-card data-title="swift-biometric-pay v2 (Quinn)" data-cat="Swift · iOS" data-year="2024" data-metric="3.8k ★" data-summary="Drop-in Passkey and FaceID checkout SDK with strict Keychain isolation.">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">swift-biometric-pay v2 (Quinn)</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">3.8k ★</span></div>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Drop-in Passkey and FaceID checkout SDK with strict Keychain isolation.</p>
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;"><img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="swift-biometric-pay v2 (Quinn)" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /></div>
+    </article><article class="repo-card tilt-card" data-project-card data-title="llm-trace-cli v2 (Quinn)" data-cat="Go · OpenTelemetry" data-year="2025" data-metric="6.4k ★" data-summary="Terminal profiler for streaming token latency, cost, and tool calls.">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">llm-trace-cli v2 (Quinn)</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">6.4k ★</span></div>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Terminal profiler for streaming token latency, cost, and tool calls.</p>
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;"><img src="https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="llm-trace-cli v2 (Quinn)" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
+    </article><article class="repo-card tilt-card" data-project-card data-title="Quinn react-motion-grid" data-cat="TypeScript · React" data-year="2026" data-metric="8.9k ★" data-summary="60fps layout-animation primitives with zero runtime CSS overhead.">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">Quinn react-motion-grid</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">8.9k ★</span></div>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">60fps layout-animation primitives with zero runtime CSS overhead.</p>
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;"><img src="https://images.unsplash.com/photo-1633547136812-6c4baeebbeda?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Quinn react-motion-grid" onerror="this.onerror=null;this.src='../assets/abstract-emerald-chrome.jpg'" loading="lazy" /></div>
+    </article></div></section>
+    </div>
+  
+  <div id="projectModal" class="p-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="p-modal-box">
+      <button id="modalClose" class="p-modal-close" aria-label="Close modal">&times;</button>
+      <div id="modalVisual" class="p-modal-visual"></div>
+      <div class="p-modal-body">
+        <div class="p-modal-meta">
+          <span id="modalCat" class="p-badge"></span>
+          <span id="modalMetric" class="p-badge accent"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalSummary"></p>
+      </div>
+    </div>
+  </div>
+
+  
+<script>
+(function() {
+  const modal = document.getElementById('projectModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalCat = document.getElementById('modalCat');
+  const modalMetric = document.getElementById('modalMetric');
+  const modalSummary = document.getElementById('modalSummary');
+  const modalVisual = document.getElementById('modalVisual');
+  const closeBtn = document.getElementById('modalClose');
+
+  function openProject(el) {
+    if (!modal) return;
+    modalTitle.textContent = el.dataset.title;
+    modalCat.textContent = el.dataset.cat + ' · ' + el.dataset.year;
+    modalMetric.textContent = el.dataset.metric;
+    modalSummary.textContent = el.dataset.summary;
+    const vis = el.querySelector('.vis-photo-wrap, .vis-split-photo, .vis-ui, .proj-media, .ad-img, .bl-img, .shop-img, .ce-img, .ks-img, .he-img, .cm-img, img');
+    modalVisual.innerHTML = vis ? vis.outerHTML : '';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.querySelectorAll('[data-project-card]').forEach(el => {
+    el.addEventListener('click', () => openProject(el));
+  });
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  }
+
+  // Filter buttons
+  document.querySelectorAll('[data-filter-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filterBtn;
+      document.querySelectorAll('[data-filter-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-project-card]').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat.toLowerCase().includes(cat.toLowerCase())) ? '' : 'none';
+      });
+    });
+  });
+
+  // Copy email
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const email = btn.dataset.copyEmail;
+      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = 'Copied: ' + email;
+      setTimeout(() => { btn.textContent = orig; }, 2200);
+    });
+  });
+
+  // Awwwards hover-swap project preview
+  const previewSlot = document.getElementById('awwPreviewSlot');
+  document.querySelectorAll('[data-hover-preview]').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      document.querySelectorAll('[data-hover-preview]').forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      if (previewSlot) {
+        previewSlot.innerHTML = '<img src="' + row.dataset.img + '" onerror="this.onerror=null;this.src='' + row.dataset.fb + ''" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="aww-cap"><span>' + row.dataset.cat + '</span><strong>' + row.dataset.metric + '</strong></div>';
+      }
+    });
+  });
+
+  // Executive interactive service tabs
+  document.querySelectorAll('[data-svc-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-svc-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const out = document.getElementById('svcDetailBox');
+      if (out) {
+        out.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.85rem;">DISCIPLINE ' + tab.dataset.num + '</span><h3 style="font-size:1.8rem;margin:10px 0 12px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);font-size:1.02rem;line-height:1.7;">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Gradient SaaS Pricing/Engagement Toggle
+  const toggleBtn = document.getElementById('engageToggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const isRetainer = toggleBtn.dataset.mode === 'sprint';
+      toggleBtn.dataset.mode = isRetainer ? 'retainer' : 'sprint';
+      toggleBtn.textContent = isRetainer ? 'Switch to Fixed Sprint' : 'Switch to Monthly Retainer';
+      const priceEl = document.getElementById('engagePrice');
+      const descEl = document.getElementById('engageDesc');
+      if (priceEl && descEl) {
+        priceEl.textContent = isRetainer ? '$7,800 / mo' : '$12,500 / sprint';
+        descEl.textContent = isRetainer
+          ? 'Embedded senior design & frontend velocity with weekly shipping cadence and Slack access.'
+          : '4-week focused zero-to-one product launch, design system, or high-converting flagship site.';
+      }
+    });
+  }
+
+  // Spotlight cursor glow
+  document.querySelectorAll('.spot-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Minimal Terminal Command Palette (Cmd/Ctrl + K)
+  const cmdOverlay = document.getElementById('cmdPalette');
+  const cmdTrigger = document.getElementById('cmdTrigger');
+  if (cmdOverlay) {
+    const toggleCmd = () => cmdOverlay.classList.toggle('open');
+    if (cmdTrigger) cmdTrigger.addEventListener('click', toggleCmd);
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCmd();
+      } else if (e.key === 'Escape') {
+        cmdOverlay.classList.remove('open');
+      }
+    });
+    cmdOverlay.addEventListener('click', e => { if (e.target === cmdOverlay) cmdOverlay.classList.remove('open'); });
+  }
+
+  // Live clock for Bento OS
+  const clockEl = document.getElementById('liveClock');
+  if (clockEl) {
+    const tick = () => {
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      if (status) {
+        status.textContent = 'Message delivered — expect a response within 24 hours.';
+        status.style.opacity = '1';
+      }
+      form.reset();
+    });
+  }
+})();
+</script>
+
+  
+<script>
+(function() {
+  // Scroll-reveal observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in-view'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.anim-item').forEach(el => io.observe(el));
+
+  // 3D Card Tilt
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
+      card.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // Animated Counters
+  document.querySelectorAll('[data-count-target]').forEach(el => {
+    const raw = el.dataset.countTarget;
+    const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+    if (!num || isNaN(num)) return;
+    const suffix = raw.replace(/[0-9.]/g, '');
+    let step = 0;
+    const timer = setInterval(() => {
+      step++;
+      const cur = (num * step) / 24;
+      el.textContent = (Number.isInteger(num) ? Math.round(cur) : cur.toFixed(1)) + suffix;
+      if (step >= 24) { el.textContent = raw; clearInterval(timer); }
+    }, 28);
+  });
+
+  // Ad Campaign Before/After Toggle
+  document.querySelectorAll('[data-roas-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-roas-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.dataset.roasBtn;
+      const box = document.getElementById('roasPanel');
+      if (!box) return;
+      box.innerHTML = mode === 'after'
+        ? '<div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>'
+        : '<div><strong>1.4x</strong><span>Blended ROAS</span></div><div><strong>$68.00</strong><span>Cost / Acquisition</span></div><div><strong>1.3%</strong><span>Landing CVR</span></div>';
+    });
+  });
+
+  // Product Launch Spec Switcher & Hospitality Tabs
+  document.querySelectorAll('[data-spec-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-spec-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.getElementById('specPanel');
+      if (target) {
+        target.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.8rem;">' + tab.dataset.kicker + '</span><h3 style="font-size:1.75rem;margin:8px 0 10px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Developer Interactive Terminal Tabs
+  document.querySelectorAll('[data-term-cmd]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-term-cmd]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const out = document.getElementById('termOutput');
+      if (out) out.textContent = btn.dataset.termOut;
+    });
+  });
+
+  // SaaS Pricing Toggle
+  const saasTog = document.getElementById('saasPlanToggle');
+  if (saasTog) {
+    saasTog.addEventListener('click', () => {
+      const annual = saasTog.dataset.billing !== 'annual';
+      saasTog.dataset.billing = annual ? 'annual' : 'monthly';
+      saasTog.textContent = annual ? 'Annual Billing (Save 20%)' : 'Monthly Billing';
+      document.querySelectorAll('[data-price-m]').forEach(el => {
+        el.textContent = annual ? el.dataset.priceA : el.dataset.priceM;
+      });
+    });
+  }
+
+  // Creator Audio / Reel Equalizer Player
+  const playBtn = document.getElementById('reelPlayBtn');
+  const eq = document.getElementById('eqBars');
+  if (playBtn && eq) {
+    playBtn.addEventListener('click', () => {
+      const on = eq.classList.toggle('playing');
+      playBtn.textContent = on ? '❚❚ Pause Preview' : '▶ Play Reel';
+    });
+  }
+
+  // Shopping Cart & Variant Swatches
+  const cart = [];
+  const drawer = document.getElementById('cartDrawer');
+  const openCartBtn = document.getElementById('openCartBtn');
+  const closeCartBtn = document.getElementById('closeCartBtn');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartTotalEl = document.getElementById('cartTotal');
+
+  function renderCart() {
+    if (openCartBtn) {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      openCartBtn.textContent = '🛒 Bag (' + count + ')';
+    }
+    if (!cartItemsEl) return;
+    if (cart.length === 0) {
+      cartItemsEl.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Your shopping bag is empty.</p>';
+      if (cartTotalEl) cartTotalEl.textContent = '$0';
+      return;
+    }
+    let total = 0;
+    cartItemsEl.innerHTML = cart.map((item, i) => {
+      total += item.price * item.qty;
+      return '<div class="cart-row"><div><strong style="font-size:0.9rem;">' + item.title + '</strong><div style="font-size:0.78rem;color:var(--muted);">' + item.variant + ' · $' + item.price + '</div></div><div style="display:flex;align-items:center;gap:6px;"><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',-1)">-</button><span>' + item.qty + '</span><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',1)">+</button></div></div>';
+    }).join('');
+    if (cartTotalEl) cartTotalEl.textContent = '$' + total.toLocaleString();
+  }
+
+  window._cartQty = function(i, delta) {
+    cart[i].qty += delta;
+    if (cart[i].qty <= 0) cart.splice(i, 1);
+    renderCart();
+  };
+
+  document.querySelectorAll('[data-swatch]').forEach(sw => {
+    sw.addEventListener('click', e => {
+      e.stopPropagation();
+      const wrap = sw.closest('.shop-card');
+      if (!wrap) return;
+      wrap.querySelectorAll('[data-swatch]').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      wrap.dataset.selectedVariant = sw.dataset.swatch;
+    });
+  });
+
+  document.querySelectorAll('[data-add-cart]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const card = btn.closest('.shop-card');
+      const title = btn.dataset.addCart;
+      const price = parseFloat((btn.dataset.price || '120').replace(/[^0-9.]/g, '')) || 120;
+      const variant = (card && card.dataset.selectedVariant) || 'Standard';
+      const existing = cart.find(x => x.title === title && x.variant === variant);
+      if (existing) existing.qty += 1;
+      else cart.push({ title, price, variant, qty: 1 });
+      renderCart();
+      if (drawer) drawer.classList.add('open');
+    });
+  });
+
+  if (openCartBtn && drawer) openCartBtn.addEventListener('click', () => drawer.classList.add('open'));
+  if (closeCartBtn && drawer) closeCartBtn.addEventListener('click', () => drawer.classList.remove('open'));
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) return;
+      cart.length = 0;
+      renderCart();
+      const msg = document.getElementById('checkoutMsg');
+      if (msg) msg.textContent = 'Order demo confirmed — thank you for shopping!';
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

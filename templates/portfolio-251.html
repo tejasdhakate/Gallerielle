@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bright Partners — Performance Ads &amp; Growth Agency (#251)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090614; --surface: #120d26; --surface2: #1b1438;
+      --text: #faf5ff; --muted: #a398bf; --accent: #a855f7;
+      --accent2: #ec4899; --border: rgba(255,255,255,0.12);
+      --font-display: 'Unbounded', sans-serif; --font-body: 'Manrope', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; }
+    .container { width: min(1220px, 92vw); margin: 0 auto; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: transform 0.2s, opacity 0.2s; }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: pointer; }
+    .p-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.76); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
+    .p-modal.open { display: flex; }
+    .p-modal-box { width: min(720px, 95vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
+    .p-modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer; z-index: 5; }
+    .p-modal-body { padding: 26px 28px; }
+    .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
+    .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
+    .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+    
+  /* 6 Distinct Animation Engines */
+  @keyframes animReveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes animAurora { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
+  @keyframes animBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes animEq { 0%,100% { height: 22%; } 50% { height: 95%; } }
+  @keyframes animMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .anim-reveal-up .anim-item { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .anim-reveal-up .anim-item.in-view { opacity: 1; transform: translateY(0); }
+  .anim-tilt-3d .tilt-card { transition: transform 0.18s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+  .anim-aurora-pulse .aurora-glow { animation: animAurora 9s ease-in-out infinite; }
+  .anim-type-cursor .cursor-blink { display: inline-block; width: 10px; height: 0.9em; background: var(--accent); margin-left: 4px; vertical-align: -2px; animation: animBlink 1s infinite; }
+  .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .eq-bars i { width: 3px; background: var(--accent); border-radius: 2px; height: 35%; }
+  .eq-bars.playing i { animation: animEq 0.75s ease-in-out infinite; }
+  .eq-bars.playing i:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bars.playing i:nth-child(3) { animation-delay: 0.3s; }
+  .eq-bars.playing i:nth-child(4) { animation-delay: 0.45s; }
+  /* Cart Drawer for Shopping Websites */
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+    background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
+    box-shadow: -24px 0 60px rgba(0,0,0,0.28); z-index: 950;
+    transform: translateX(102%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    display: flex; flex-direction: column; padding: 24px;
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+
+    
+    .ad-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--border); }
+    .ad-hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; padding: 56px 0 44px; }
+    .ad-hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.4rem); margin: 14px 0; }
+    .ad-roas-box { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px; }
+    .roas-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .roas-tab { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-weight: 600; cursor: pointer; }
+    .roas-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .roas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .roas-grid strong { display: block; font-size: 1.6rem; font-family: var(--font-display); color: var(--accent); }
+    .roas-grid span { font-size: 0.78rem; color: var(--muted); }
+    .ad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 36px 0 56px; }
+    .ad-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; cursor: pointer; }
+    .ad-img { position: relative; aspect-ratio: 16/10; overflow: hidden; }
+    .ad-img img { width: 100%; height: 100%; object-fit: cover; }
+    .ad-img span { position: absolute; top: 14px; right: 14px; background: var(--accent); color: #fff; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+    .ad-body { padding: 22px 24px; }
+    .ad-body small { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.74rem; }
+    .ad-body h3 { font-size: 1.35rem; margin: 6px 0; }
+    .ad-body p { color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 860px) { .ad-hero, .ad-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="anim-aurora-pulse">
+  
+    <div class="container">
+      <header class="ad-nav">
+        <strong style="font-family:var(--font-display);font-size:1.25rem;">Bright Partners</strong>
+        <button class="btn-primary" data-copy-email="hello@bright-partners.co">Launch Ad Audit</button>
+      </header>
+      <section class="ad-hero">
+        <div>
+          <span style="color:var(--accent);font-weight:700;font-size:0.84rem;text-transform:uppercase;">Performance Ads &amp; Growth Agency · Austin</span>
+          <h1>Turn Ad Spend Into <span style="color:var(--accent);" data-count-target="5.6x">5.6x</span> ROAS.</h1>
+          <p style="color:var(--muted);margin-bottom:24px;max-width:540px;">High-converting business ad campaigns engineered for measurable ROAS and rapid scale. Our Austin growth team pairs thumb-stopping ad creative with high-velocity landing funnels to turn ad spend into predictable revenue.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#campaigns" class="btn-primary">See Campaigns</a><button class="btn-ghost" data-copy-email="hello@bright-partners.co">hello@bright-partners.co</button></div>
+        </div>
+        <div class="ad-roas-box">
+          <div style="border-radius:16px;overflow:hidden;aspect-ratio:16/9;margin-bottom:18px;"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Bright Partners" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" /></div>
+          <div class="roas-tabs">
+            <button class="roas-tab active" data-roas-btn="after">With Bright Ads</button>
+            <button class="roas-tab" data-roas-btn="before">Before Audit</button>
+          </div>
+          <div id="roasPanel" class="roas-grid">
+            <div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>
+          </div>
+        </div>
+      </section>
+      <section id="campaigns">
+        <h2 style="font-size:2rem;">Featured Business Ad Campaigns</h2>
+        <div class="ad-grid"><article class="ad-card tilt-card anim-item" data-project-card data-title="SaaS Trial Accelerator · Bright" data-cat="YouTube &amp; Display" data-year="2024" data-metric="2.9x CTR" data-summary="Motion ad bumpers paired with personalized onboarding landing pages.">
+          <div class="ad-img"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="SaaS Trial Accelerator · Bright" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /><span>2.9x CTR</span></div>
+          <div class="ad-body"><small>YouTube &amp; Display</small><h3>SaaS Trial Accelerator · Bright</h3><p>Motion ad bumpers paired with personalized onboarding landing pages.</p></div>
+        </article><article class="ad-card tilt-card anim-item" data-project-card data-title="Retail Holiday Blitz v2 (Bright)" data-cat="Shopping &amp; Search" data-year="2025" data-metric="$1.4M Rev" data-summary="Feed optimization, seasonal promo banners, and checkout CRO.">
+          <div class="ad-img"><img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Retail Holiday Blitz v2 (Bright)" onerror="this.onerror=null;this.src='../assets/project-fintech-phone.jpg'" loading="lazy" /><span>$1.4M Rev</span></div>
+          <div class="ad-body"><small>Shopping &amp; Search</small><h3>Retail Holiday Blitz v2 (Bright)</h3><p>Feed optimization, seasonal promo banners, and checkout CRO.</p></div>
+        </article><article class="ad-card tilt-card anim-item" data-project-card data-title="B2B Pipeline Engine v2 (Bright)" data-cat="LinkedIn &amp; ABM" data-year="2026" data-metric="-38% CAC" data-summary="Account-based ad creative and high-intent demo conversion flow.">
+          <div class="ad-img"><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="B2B Pipeline Engine v2 (Bright)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /><span>-38% CAC</span></div>
+          <div class="ad-body"><small>LinkedIn &amp; ABM</small><h3>B2B Pipeline Engine v2 (Bright)</h3><p>Account-based ad creative and high-intent demo conversion flow.</p></div>
+        </article><article class="ad-card tilt-card anim-item" data-project-card data-title="Bright Global Product Launch" data-cat="Omnichannel Ad" data-year="2024" data-metric="+142% Leads" data-summary="Full-funnel launch film, interactive landing page, and search capture.">
+          <div class="ad-img"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Bright Global Product Launch" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /><span>+142% Leads</span></div>
+          <div class="ad-body"><small>Omnichannel Ad</small><h3>Bright Global Product Launch</h3><p>Full-funnel launch film, interactive landing page, and search capture.</p></div>
+        </article></div>
+      </section>
+      <footer style="padding:28px 0 48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:var(--muted);font-size:0.86rem;">
+        <span>Bright Partners · Austin, USA</span><span>Accepting Q1 Ad Retainers</span>
+      </footer>
+    </div>
+  
+  <div id="projectModal" class="p-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="p-modal-box">
+      <button id="modalClose" class="p-modal-close" aria-label="Close modal">&times;</button>
+      <div id="modalVisual" class="p-modal-visual"></div>
+      <div class="p-modal-body">
+        <div class="p-modal-meta">
+          <span id="modalCat" class="p-badge"></span>
+          <span id="modalMetric" class="p-badge accent"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalSummary"></p>
+      </div>
+    </div>
+  </div>
+
+  
+<script>
+(function() {
+  const modal = document.getElementById('projectModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalCat = document.getElementById('modalCat');
+  const modalMetric = document.getElementById('modalMetric');
+  const modalSummary = document.getElementById('modalSummary');
+  const modalVisual = document.getElementById('modalVisual');
+  const closeBtn = document.getElementById('modalClose');
+
+  function openProject(el) {
+    if (!modal) return;
+    modalTitle.textContent = el.dataset.title;
+    modalCat.textContent = el.dataset.cat + ' · ' + el.dataset.year;
+    modalMetric.textContent = el.dataset.metric;
+    modalSummary.textContent = el.dataset.summary;
+    const vis = el.querySelector('.vis-photo-wrap, .vis-split-photo, .vis-ui, .proj-media, .ad-img, .bl-img, .shop-img, .ce-img, .ks-img, .he-img, .cm-img, img');
+    modalVisual.innerHTML = vis ? vis.outerHTML : '';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.querySelectorAll('[data-project-card]').forEach(el => {
+    el.addEventListener('click', () => openProject(el));
+  });
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  }
+
+  // Filter buttons
+  document.querySelectorAll('[data-filter-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filterBtn;
+      document.querySelectorAll('[data-filter-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-project-card]').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat.toLowerCase().includes(cat.toLowerCase())) ? '' : 'none';
+      });
+    });
+  });
+
+  // Copy email
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const email = btn.dataset.copyEmail;
+      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = 'Copied: ' + email;
+      setTimeout(() => { btn.textContent = orig; }, 2200);
+    });
+  });
+
+  // Awwwards hover-swap project preview
+  const previewSlot = document.getElementById('awwPreviewSlot');
+  document.querySelectorAll('[data-hover-preview]').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      document.querySelectorAll('[data-hover-preview]').forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      if (previewSlot) {
+        previewSlot.innerHTML = '<img src="' + row.dataset.img + '" onerror="this.onerror=null;this.src='' + row.dataset.fb + ''" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="aww-cap"><span>' + row.dataset.cat + '</span><strong>' + row.dataset.metric + '</strong></div>';
+      }
+    });
+  });
+
+  // Executive interactive service tabs
+  document.querySelectorAll('[data-svc-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-svc-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const out = document.getElementById('svcDetailBox');
+      if (out) {
+        out.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.85rem;">DISCIPLINE ' + tab.dataset.num + '</span><h3 style="font-size:1.8rem;margin:10px 0 12px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);font-size:1.02rem;line-height:1.7;">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Gradient SaaS Pricing/Engagement Toggle
+  const toggleBtn = document.getElementById('engageToggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const isRetainer = toggleBtn.dataset.mode === 'sprint';
+      toggleBtn.dataset.mode = isRetainer ? 'retainer' : 'sprint';
+      toggleBtn.textContent = isRetainer ? 'Switch to Fixed Sprint' : 'Switch to Monthly Retainer';
+      const priceEl = document.getElementById('engagePrice');
+      const descEl = document.getElementById('engageDesc');
+      if (priceEl && descEl) {
+        priceEl.textContent = isRetainer ? '$7,800 / mo' : '$12,500 / sprint';
+        descEl.textContent = isRetainer
+          ? 'Embedded senior design & frontend velocity with weekly shipping cadence and Slack access.'
+          : '4-week focused zero-to-one product launch, design system, or high-converting flagship site.';
+      }
+    });
+  }
+
+  // Spotlight cursor glow
+  document.querySelectorAll('.spot-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Minimal Terminal Command Palette (Cmd/Ctrl + K)
+  const cmdOverlay = document.getElementById('cmdPalette');
+  const cmdTrigger = document.getElementById('cmdTrigger');
+  if (cmdOverlay) {
+    const toggleCmd = () => cmdOverlay.classList.toggle('open');
+    if (cmdTrigger) cmdTrigger.addEventListener('click', toggleCmd);
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCmd();
+      } else if (e.key === 'Escape') {
+        cmdOverlay.classList.remove('open');
+      }
+    });
+    cmdOverlay.addEventListener('click', e => { if (e.target === cmdOverlay) cmdOverlay.classList.remove('open'); });
+  }
+
+  // Live clock for Bento OS
+  const clockEl = document.getElementById('liveClock');
+  if (clockEl) {
+    const tick = () => {
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      if (status) {
+        status.textContent = 'Message delivered — expect a response within 24 hours.';
+        status.style.opacity = '1';
+      }
+      form.reset();
+    });
+  }
+})();
+</script>
+
+  
+<script>
+(function() {
+  // Scroll-reveal observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in-view'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.anim-item').forEach(el => io.observe(el));
+
+  // 3D Card Tilt
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
+      card.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // Animated Counters
+  document.querySelectorAll('[data-count-target]').forEach(el => {
+    const raw = el.dataset.countTarget;
+    const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+    if (!num || isNaN(num)) return;
+    const suffix = raw.replace(/[0-9.]/g, '');
+    let step = 0;
+    const timer = setInterval(() => {
+      step++;
+      const cur = (num * step) / 24;
+      el.textContent = (Number.isInteger(num) ? Math.round(cur) : cur.toFixed(1)) + suffix;
+      if (step >= 24) { el.textContent = raw; clearInterval(timer); }
+    }, 28);
+  });
+
+  // Ad Campaign Before/After Toggle
+  document.querySelectorAll('[data-roas-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-roas-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.dataset.roasBtn;
+      const box = document.getElementById('roasPanel');
+      if (!box) return;
+      box.innerHTML = mode === 'after'
+        ? '<div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>'
+        : '<div><strong>1.4x</strong><span>Blended ROAS</span></div><div><strong>$68.00</strong><span>Cost / Acquisition</span></div><div><strong>1.3%</strong><span>Landing CVR</span></div>';
+    });
+  });
+
+  // Product Launch Spec Switcher & Hospitality Tabs
+  document.querySelectorAll('[data-spec-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-spec-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.getElementById('specPanel');
+      if (target) {
+        target.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.8rem;">' + tab.dataset.kicker + '</span><h3 style="font-size:1.75rem;margin:8px 0 10px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Developer Interactive Terminal Tabs
+  document.querySelectorAll('[data-term-cmd]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-term-cmd]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const out = document.getElementById('termOutput');
+      if (out) out.textContent = btn.dataset.termOut;
+    });
+  });
+
+  // SaaS Pricing Toggle
+  const saasTog = document.getElementById('saasPlanToggle');
+  if (saasTog) {
+    saasTog.addEventListener('click', () => {
+      const annual = saasTog.dataset.billing !== 'annual';
+      saasTog.dataset.billing = annual ? 'annual' : 'monthly';
+      saasTog.textContent = annual ? 'Annual Billing (Save 20%)' : 'Monthly Billing';
+      document.querySelectorAll('[data-price-m]').forEach(el => {
+        el.textContent = annual ? el.dataset.priceA : el.dataset.priceM;
+      });
+    });
+  }
+
+  // Creator Audio / Reel Equalizer Player
+  const playBtn = document.getElementById('reelPlayBtn');
+  const eq = document.getElementById('eqBars');
+  if (playBtn && eq) {
+    playBtn.addEventListener('click', () => {
+      const on = eq.classList.toggle('playing');
+      playBtn.textContent = on ? '❚❚ Pause Preview' : '▶ Play Reel';
+    });
+  }
+
+  // Shopping Cart & Variant Swatches
+  const cart = [];
+  const drawer = document.getElementById('cartDrawer');
+  const openCartBtn = document.getElementById('openCartBtn');
+  const closeCartBtn = document.getElementById('closeCartBtn');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartTotalEl = document.getElementById('cartTotal');
+
+  function renderCart() {
+    if (openCartBtn) {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      openCartBtn.textContent = '🛒 Bag (' + count + ')';
+    }
+    if (!cartItemsEl) return;
+    if (cart.length === 0) {
+      cartItemsEl.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Your shopping bag is empty.</p>';
+      if (cartTotalEl) cartTotalEl.textContent = '$0';
+      return;
+    }
+    let total = 0;
+    cartItemsEl.innerHTML = cart.map((item, i) => {
+      total += item.price * item.qty;
+      return '<div class="cart-row"><div><strong style="font-size:0.9rem;">' + item.title + '</strong><div style="font-size:0.78rem;color:var(--muted);">' + item.variant + ' · $' + item.price + '</div></div><div style="display:flex;align-items:center;gap:6px;"><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',-1)">-</button><span>' + item.qty + '</span><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',1)">+</button></div></div>';
+    }).join('');
+    if (cartTotalEl) cartTotalEl.textContent = '$' + total.toLocaleString();
+  }
+
+  window._cartQty = function(i, delta) {
+    cart[i].qty += delta;
+    if (cart[i].qty <= 0) cart.splice(i, 1);
+    renderCart();
+  };
+
+  document.querySelectorAll('[data-swatch]').forEach(sw => {
+    sw.addEventListener('click', e => {
+      e.stopPropagation();
+      const wrap = sw.closest('.shop-card');
+      if (!wrap) return;
+      wrap.querySelectorAll('[data-swatch]').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      wrap.dataset.selectedVariant = sw.dataset.swatch;
+    });
+  });
+
+  document.querySelectorAll('[data-add-cart]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const card = btn.closest('.shop-card');
+      const title = btn.dataset.addCart;
+      const price = parseFloat((btn.dataset.price || '120').replace(/[^0-9.]/g, '')) || 120;
+      const variant = (card && card.dataset.selectedVariant) || 'Standard';
+      const existing = cart.find(x => x.title === title && x.variant === variant);
+      if (existing) existing.qty += 1;
+      else cart.push({ title, price, variant, qty: 1 });
+      renderCart();
+      if (drawer) drawer.classList.add('open');
+    });
+  });
+
+  if (openCartBtn && drawer) openCartBtn.addEventListener('click', () => drawer.classList.add('open'));
+  if (closeCartBtn && drawer) closeCartBtn.addEventListener('click', () => drawer.classList.remove('open'));
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) return;
+      cart.length = 0;
+      renderCart();
+      const msg = document.getElementById('checkoutMsg');
+      if (msg) msg.textContent = 'Order demo confirmed — thank you for shopping!';
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

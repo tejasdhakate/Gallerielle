@@ -1,6 +1,8 @@
 import json
 import os
 import random
+from extended_data import build_200_extended
+from extended_data_301_500 import build_200_more_301_500
 
 RNG = random.Random(20261213)
 
@@ -423,7 +425,7 @@ def build_datasets():
             "clients": clients,
         })
 
-    return portfolios
+    return portfolios + build_200_extended(used_names, used_project_titles) + build_200_more_301_500(used_names, used_project_titles)
 
 
 def main():

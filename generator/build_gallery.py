@@ -45,7 +45,7 @@ def main():
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gallerielle — 100 Portfolio Templates</title>
+  <title>Gallerielle — 500 Portfolio &amp; Web Templates</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -385,7 +385,7 @@ def main():
       </a>
       <div class="search-wrap">
         <span style="opacity:0.55;">🔍</span>
-        <input id="searchInput" type="search" placeholder="What are you looking for? Search name, role, city, stack..." />
+        <input id="searchInput" type="search" placeholder="Search 500 templates: fintech, AI, real estate, gaming, food, store, dev..." />
       </div>
       <div class="nav-right">
         <button id="themeToggle" class="theme-btn" type="button">🌙 Dark</button>
@@ -395,10 +395,10 @@ def main():
 
   <section id="subheadTop" class="subhead">
     <div>
-      <h1>Portfolio <em>Templates</em></h1>
-      <p>100 unique developer &amp; designer portfolio websites across 10 pro architectural systems</p>
+      <h1>Gallerielle <em>500</em> Templates</h1>
+      <p>500 unique websites across 30 architectural systems: FinTech, AI, Real Estate, Shopping, Ads, Dev, Medical, Gaming, Culinary &amp; More</p>
     </div>
-    <span id="resultCount" class="sub-count">Showing 1–20 of 100 · Page 1 / 5</span>
+    <span id="resultCount" class="sub-count">Showing 1–20 of 500 · Page 1 / 25</span>
   </section>
 
   <section class="toolbar">
@@ -406,11 +406,38 @@ def main():
       <button class="scroll-arrow" type="button" onclick="scrollEl('categoryFilters', -260)" aria-label="Scroll filters left">‹</button>
       <div class="filter-pills" id="categoryFilters">
         <button class="chip active" data-cat="all">Discover</button>
+        <button class="chip" data-cat="FinTech & AI">FinTech &amp; AI</button>
+        <button class="chip" data-cat="Real Estate">Real Estate</button>
+        <button class="chip" data-cat="Health & Edu">Health &amp; Edu</button>
+        <button class="chip" data-cat="Gaming & Music">Gaming &amp; Music</button>
+        <button class="chip" data-cat="Culinary & Impact">Culinary &amp; Impact</button>
+        <button class="chip" data-cat="Business & Ads">Business &amp; Ads</button>
+        <button class="chip" data-cat="Shopping & Store">Shopping &amp; Store</button>
+        <button class="chip" data-cat="Development">Developer Profile</button>
         <button class="chip" data-cat="UI/UX & Product">UI/UX &amp; Product</button>
-        <button class="chip" data-cat="Development">Development</button>
         <button class="chip" data-cat="Branding & Agency">Branding &amp; Agency</button>
         <button class="chip" data-cat="SaaS & Startup">SaaS &amp; Startup</button>
-        <button class="chip" data-cat="Visual & 3D">Visual &amp; 3D</button>
+        <button class="chip" data-cat="Visual & 3D">Visual &amp; Other</button>
+        <button class="chip" data-layout-chip="fintech-vault">FinTech Vault</button>
+        <button class="chip" data-layout-chip="ai-agent-studio">AI Copilot</button>
+        <button class="chip" data-layout-chip="realestate-luxury">Luxury Realty</button>
+        <button class="chip" data-layout-chip="gaming-esports">Esports HUD</button>
+        <button class="chip" data-layout-chip="culinary-bistro">Culinary Bistro</button>
+        <button class="chip" data-layout-chip="edtech-academy">EdTech</button>
+        <button class="chip" data-layout-chip="medtech-clinic">MedTech</button>
+        <button class="chip" data-layout-chip="devtools-console">DevTools API</button>
+        <button class="chip" data-layout-chip="music-festival">Sound &amp; Label</button>
+        <button class="chip" data-layout-chip="climate-impact">Climate</button>
+        <button class="chip" data-layout-chip="ad-campaign-hero">Ad Campaign</button>
+        <button class="chip" data-layout-chip="brand-launch-ads">Product Launch</button>
+        <button class="chip" data-layout-chip="commerce-flagship">Commerce Store</button>
+        <button class="chip" data-layout-chip="commerce-editorial">Boutique Shop</button>
+        <button class="chip" data-layout-chip="dev-terminal-os">Dev Shell OS</button>
+        <button class="chip" data-layout-chip="dev-system-arch">Systems Eng</button>
+        <button class="chip" data-layout-chip="kinetic-studio">Kinetic Studio</button>
+        <button class="chip" data-layout-chip="hospitality-editorial">Hospitality</button>
+        <button class="chip" data-layout-chip="saas-bento-aurora">Aurora SaaS</button>
+        <button class="chip" data-layout-chip="creator-media-hub">Creator Media</button>
         <button class="chip" data-layout-chip="bento-engineer">Bento OS</button>
         <button class="chip" data-layout-chip="awwwards-editorial">Awwwards</button>
         <button class="chip" data-layout-chip="swiss-brutalist">Swiss Grid</button>
@@ -430,7 +457,27 @@ def main():
         <button class="vt-btn" id="viewLineBtn" type="button">Horizontal Line</button>
       </div>
       <select id="layoutSelect" class="arch-select" aria-label="Filter by layout architecture">
-        <option value="all">All 10 Architectures</option>
+        <option value="all">All 30 Architectures</option>
+        <option value="fintech-vault">FinTech Vault</option>
+        <option value="ai-agent-studio">AI Copilot Lab</option>
+        <option value="edtech-academy">EdTech Academy</option>
+        <option value="medtech-clinic">MedTech Clinic</option>
+        <option value="realestate-luxury">Luxury Realty</option>
+        <option value="gaming-esports">Esports HUD</option>
+        <option value="culinary-bistro">Culinary Bistro</option>
+        <option value="devtools-console">DevTools API</option>
+        <option value="music-festival">Sound &amp; Label</option>
+        <option value="climate-impact">Climate Impact</option>
+        <option value="ad-campaign-hero">Ad Campaign</option>
+        <option value="brand-launch-ads">Product Launch Ad</option>
+        <option value="commerce-flagship">Commerce Store</option>
+        <option value="commerce-editorial">Boutique Shop</option>
+        <option value="dev-terminal-os">Dev Shell OS</option>
+        <option value="dev-system-arch">Systems Engineer</option>
+        <option value="kinetic-studio">Kinetic Studio</option>
+        <option value="hospitality-editorial">Hospitality &amp; Arch</option>
+        <option value="saas-bento-aurora">Aurora SaaS</option>
+        <option value="creator-media-hub">Creator Media</option>
         <option value="bento-engineer">Bento OS</option>
         <option value="awwwards-editorial">Awwwards Editorial</option>
         <option value="swiss-brutalist">Swiss Grid</option>
@@ -447,7 +494,7 @@ def main():
 
   <section class="strip-section" aria-label="Featured horizontal scroll line">
     <div class="strip-head">
-      <h2>Featured 10 Architectures <span style="font-family:var(--font-sans);font-size:0.8rem;font-weight:500;color:var(--muted);">· Scroll horizontally →</span></h2>
+      <h2>Featured 30 Architectures <span style="font-family:var(--font-sans);font-size:0.8rem;font-weight:500;color:var(--muted);">· Scroll horizontally →</span></h2>
       <div style="display:flex;gap:6px;">
         <button class="scroll-arrow" type="button" onclick="scrollEl('featuredStrip', -680)" aria-label="Scroll featured left">‹</button>
         <button class="scroll-arrow" type="button" onclick="scrollEl('featuredStrip', 680)" aria-label="Scroll featured right">›</button>
@@ -809,8 +856,20 @@ def main():
       }}
       pagerInfo.textContent = `Page ${{currentPage}} of ${{totalPages}} (${{start + 1}}–${{end}} of ${{total}})`;
       let btns = `<button class="pg-btn" onclick="goPage(${{currentPage - 1}})" ${{currentPage === 1 ? 'disabled' : ''}}>← Prev</button>`;
+      const pages = [];
       for (let i = 1; i <= totalPages; i++) {{
-        btns += `<button class="pg-btn ${{i === currentPage ? 'active' : ''}}" onclick="goPage(${{i}})">${{i}}</button>`;
+        if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {{
+          pages.push(i);
+        }} else if (pages[pages.length - 1] !== '...') {{
+          pages.push('...');
+        }}
+      }}
+      for (const p of pages) {{
+        if (p === '...') {{
+          btns += `<span style="padding:0 6px;color:var(--muted);">…</span>`;
+        }} else {{
+          btns += `<button class="pg-btn ${{p === currentPage ? 'active' : ''}}" onclick="goPage(${{p}})">${{p}}</button>`;
+        }}
       }}
       btns += `<button class="pg-btn" onclick="goPage(${{currentPage + 1}})" ${{currentPage === totalPages ? 'disabled' : ''}}>Next →</button>`;
       pagerBtns.innerHTML = btns;
@@ -893,8 +952,9 @@ def main():
     }});
     document.getElementById('searchInput').addEventListener('input', e => {{ searchTerm = e.target.value; applyFilters(); }});
 
-    // Render Featured 10 Architectures horizontal scroll line (first 10 unique architectures)
-    featuredStrip.innerHTML = PORTFOLIOS.slice(0, 10).map(renderCard).join('');
+    // Render Featured 30 Architectures horizontal scroll line (300..310 + 100..110 + 000..010)
+    const featuredList = [...PORTFOLIOS.slice(300, 310), ...PORTFOLIOS.slice(100, 110), ...PORTFOLIOS.slice(0, 10)];
+    featuredStrip.innerHTML = featuredList.map(renderCard).join('');
     applyFilters();
   </script>
 </body>
