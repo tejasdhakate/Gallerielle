@@ -958,6 +958,7 @@ def build_html_document(p: dict) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="{p['fonts']['url']}" rel="stylesheet" />
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <style>{css}</style>
 </head>
 <body{body_cls}>
