@@ -1,0 +1,51 @@
+import html
+import json
+import os
+import re
+
+
+def main():
+    base = r"C:\Users\tejas\.gemini\antigravity\scratch\portfolio-templates-100"
+    with open(os.path.join(base, "data", "portfolios.json"), encoding="utf-8") as f:
+        data = json.load(f)
+
+    assert len(data) == 100, f"Expected 100, got {len(data)}"
+    names = {p["name"] for p in data}
+    emails = {p["email"] for p in data}
+    proj_titles = [pr["title"] for p in data for pr in p["projects"]]
+    assert len(names) == 100, "Duplicate names found"
+    assert len(emails) == 100, "Duplicate emails found"
+    assert len(set(proj_titles)) == 400, "Duplicate project titles found"
+
+    assets = set(os.listdir(os.path.join(base, "assets")))
+    layouts = {}
+    unique_imgs = set()
+    for p in data:
+        layouts[p["layoutId"]] = layouts.get(p["layoutId"], 0) + 1
+        fp = os.path.join(base, "templates", p["filename"])
+        assert os.path.isfile(fp), f"Missing {fp}"
+        with open(fp, encoding="utf-8") as tf:
+            txt = tf.read()
+        assert "<!DOCTYPE html>" in txt and "</html>" in txt
+        assert html.escape(p["name"]) in txt
+        assert "<svg" not in txt, f"Unexpected SVG in {p['filename']}"
+        local_refs = re.findall(r"\.\./assets/([^\s\"'\\]+)", txt)
+        remote_refs = re.findall(r"https://images\.unsplash\.com/photo-[^\s\"'\\]+", txt)
+        assert len(local_refs) + len(remote_refs) >= 1, f"No images found in {p['filename']}"
+        for ref in local_refs:
+            assert ref in assets, f"Missing asset {ref} in {p['filename']}"
+        unique_imgs.update(local_refs)
+        unique_imgs.update(remote_refs)
+
+    idx_path = os.path.join(base, "index.html")
+    assert os.path.isfile(idx_path)
+    idx_txt = open(idx_path, encoding="utf-8").read()
+    assert "<title>PortLab" in idx_txt and "Port<em>Lab</em>" in idx_txt, "PortLab title missing in index.html"
+
+    print("VERIFIED: 100 templates, PortLab title set, zero SVGs, all asset paths valid")
+    print("Unique photo assets across templates:", len(unique_imgs))
+    print("Layouts:", layouts)
+
+
+if __name__ == "__main__":
+    main()

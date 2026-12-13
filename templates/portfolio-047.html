@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oscar Rao — Creative Technologist (#047)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a09;
+      --surface: #141311;
+      --surface2: #1e1c19;
+      --text: #f7f5f0;
+      --muted: #a8a29e;
+      --accent: #eab308;
+      --accent2: #fde047;
+      --border: rgba(255,255,255,0.11);
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text); font-family: var(--font-body);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.025em; }
+    .container { width: min(1200px, 92vw); margin: 0 auto; }
+    
+.vis-photo-wrap, .vis-split-photo {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #111;
+}
+.vis-photo, .vis-split-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vis-corner {
+  position: absolute; top: 14px; right: 14px;
+  background: rgba(10, 10, 12, 0.78); color: #fff; backdrop-filter: blur(8px);
+  padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.16);
+}
+.vis-split-badge {
+  position: absolute; bottom: 14px; left: 14px; right: 14px;
+  background: rgba(12, 12, 16, 0.82); color: #fff; backdrop-filter: blur(12px);
+  padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.vis-split-badge small { opacity: 0.75; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.vis-split-badge strong { font-size: 0.84rem; color: var(--accent2, #fbbf24); }
+.vis-ui {
+  width: 100%; aspect-ratio: 16 / 10; padding: 18px 20px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.vis-terminal { background: #0a0c10; color: #e2e8f0; }
+.vis-bar { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #94a3b8; }
+.vis-bar span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.vis-bar span:nth-child(1) { background: #ef4444; }
+.vis-bar span:nth-child(2) { background: #f59e0b; }
+.vis-bar span:nth-child(3) { background: #10b981; }
+.vis-bar em { margin-left: 8px; font-style: normal; opacity: 0.85; }
+.vis-code { font-size: 0.75rem; line-height: 1.55; overflow: hidden; white-space: pre-wrap; color: #cbd5e1; margin: 8px 0; }
+.c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-str { color: #34d399; }
+.vis-telemetry {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.72rem; color: #94a3b8;
+}
+.vis-telemetry strong { color: #34d399; }
+.vis-dash {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, var(--surface2)), var(--surface));
+  color: var(--text);
+}
+.vis-dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.vis-dash-top small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.vis-dash-top strong { font-size: 1rem; font-family: var(--font-display); }
+.vis-kpi { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
+.vis-chart { display: flex; align-items: flex-end; gap: 8px; height: 96px; padding: 12px 0 4px; }
+.vis-chart i { flex: 1; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--accent) 42%, transparent); display: block; }
+.vis-chart i:nth-child(6) { background: var(--accent); }
+.vis-dash-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
+.vis-fintech { background: var(--surface2); color: var(--text); font-family: var(--font-body); }
+.vis-ft-card {
+  background: linear-gradient(135deg, #111827, #1f2937); color: #fff;
+  padding: 16px 18px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+}
+.vis-ft-rows { display: flex; justify-content: space-between; font-size: 0.74rem; padding-top: 8px; }
+.vis-ft-rows span { display: block; color: var(--muted); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff; padding: 12px 22px;
+      border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--text); padding: 11px 20px;
+      border-radius: 999px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease;
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .dot-live {
+      width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;
+      box-shadow: 0 0 0 4px rgba(16,185,129,0.22);
+    }
+    .p-modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999;
+    }
+    .p-modal.open { display: flex; }
+    .p-modal-box {
+      width: min(740px, 95vw); background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    }
+    .p-modal-close {
+      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 1.4rem; cursor: pointer; z-index: 5;
+    }
+    .p-modal-body { padding: 26px 28px; }
+    .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
+    .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
+    .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
+    .p-modal-body p { color: var(--muted); }
+    
+    .ds-nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
+    .ds-hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 40px; align-items: center; padding: 64px 0 48px; }
+    .ds-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); margin: 14px 0; }
+    .ds-portrait { border-radius: 24px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4 / 5; }
+    .ds-portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .spot-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; position: relative;
+      background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%);
+    }
+    .flag-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    @media (max-width: 900px) { .ds-hero, .flag-grid, .grid-3 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+  
+    <div class="container" style="padding-bottom:64px;">
+      <header class="ds-nav">
+        <strong style="font-family:var(--font-display);">Oscar Rao</strong>
+        <button class="btn-primary" data-copy-email="hello@oscar.rao.design">Hire Me</button>
+      </header>
+      <section class="ds-hero">
+        <div>
+          <span style="color:var(--accent);font-weight:700;font-size:0.84rem;">Creative Technologist · Paris, France</span>
+          <h1>Hi, I'm Oscar — I help teams ship products that work.</h1>
+          <p style="color:var(--muted);max-width:540px;margin-bottom:26px;">Shaping category-defining SaaS platforms, mobile fintech apps, and design languages. Based in Paris, my practice unites webgl, shaders &amp; interactive motion with pragmatic engineering—helping teams launch flagship experiences in weeks.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#flagship" class="btn-primary">Featured Work</a><button class="btn-ghost" data-copy-email="hello@oscar.rao.design">hello@oscar.rao.design</button></div>
+        </div>
+        <div class="ds-portrait"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Oscar Rao" onerror="this.onerror=null;this.src='../assets/portrait-male-mono.jpg'" /></div>
+      </section>
+      <section id="flagship" style="margin-top:24px;">
+        <article class="spot-card flag-grid" data-project-card data-title="Onyx Institutional" data-cat="Web Terminal" data-year="2025" data-metric="$180M volume" data-summary="Sub-second order book analytics with keyboard-first dark-mode ergonomics.">
+          <div><div class="vis-split-photo">
+  <img src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Onyx Institutional" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" />
+  <div class="vis-split-badge">
+    <small>Web Terminal / 2025</small>
+    <strong>$180M volume</strong>
+  </div>
+</div></div>
+          <div style="padding:34px;">
+            <span style="color:var(--accent);font-size:0.78rem;font-weight:700;text-transform:uppercase;">Flagship Case Study · 2025</span>
+            <h2 style="font-size:2rem;margin:10px 0;">Onyx Institutional</h2>
+            <p style="color:var(--muted);margin-bottom:18px;">Sub-second order book analytics with keyboard-first dark-mode ergonomics.</p>
+            <strong style="color:var(--accent);font-size:1.1rem;">Impact: $180M volume</strong>
+          </div>
+        </article>
+        <div class="grid-3"><article class="spot-card" data-project-card data-title="Verve Fintech" data-cat="Mobile &amp; Web" data-year="2026" data-metric="+42% activation" data-summary="Re-architecting multi-currency treasury transfers and instant yield vaults.">
+      <div class="vis-photo-wrap">
+  <img src="../assets/abstract-glass-pastel.jpg" alt="Verve Fintech" class="vis-photo" loading="lazy" />
+  <span class="vis-corner">+42% activation</span>
+</div>
+      <div style="padding:20px 22px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--accent);margin-bottom:6px;"><span>Mobile &amp; Web</span><strong>+42% activation</strong></div>
+        <h3 style="font-size:1.25rem;margin-bottom:6px;">Verve Fintech</h3>
+        <p style="color:var(--muted);font-size:0.88rem;">Re-architecting multi-currency treasury transfers and instant yield vaults.</p>
+      </div>
+    </article><article class="spot-card" data-project-card data-title="Tactile AI" data-cat="SaaS Platform" data-year="2023" data-metric="3.4x retention" data-summary="Unified spatial workspace for citation graphs, streaming synthesis, and docs.">
+      <div class="vis-ui vis-terminal">
+  <div class="vis-bar"><span></span><span></span><span></span><em>tactile-ai.ts</em></div>
+  <pre class="vis-code"><code><span class="c-kw">import</span> { EdgeMesh } <span class="c-kw">from</span> <span class="c-str">'@core/runtime'</span>;
+
+<span class="c-kw">export const</span> <span class="c-fn">release</span> = <span class="c-kw">await</span> EdgeMesh.<span class="c-fn">ship</span>({
+  service: <span class="c-str">'Tactile AI'</span>,
+  region: <span class="c-str">'paris'</span>,
+  impact: <span class="c-str">'3.4x retention'</span>
+});</code></pre>
+  <div class="vis-telemetry"><span>TESTS PASSING · 0.4ms COLD</span><strong>3.4x retention</strong></div>
+</div>
+      <div style="padding:20px 22px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--accent);margin-bottom:6px;"><span>SaaS Platform</span><strong>3.4x retention</strong></div>
+        <h3 style="font-size:1.25rem;margin-bottom:6px;">Tactile AI</h3>
+        <p style="color:var(--muted);font-size:0.88rem;">Unified spatial workspace for citation graphs, streaming synthesis, and docs.</p>
+      </div>
+    </article><article class="spot-card" data-project-card data-title="Signal Developer" data-cat="Marketing + Docs" data-year="2024" data-metric="+38% signups" data-summary="High-converting product narrative with live API playground and pricing matrix.">
+      <div class="vis-ui vis-fintech">
+  <div class="vis-ft-card">
+    <div style="display:flex;justify-content:space-between;font-size:0.7rem;opacity:0.8;"><span>Marketing + Docs</span><span>2024</span></div>
+    <div style="font-size:1.35rem;font-weight:700;margin:12px 0 4px;">Signal Developer</div>
+    <div style="font-size:0.85rem;color:var(--accent2, #fbbf24);font-weight:700;">+38% signups</div>
+  </div>
+  <div class="vis-ft-rows">
+    <div><span>Architecture</span><strong>Verified</strong></div>
+    <div><span>Release Status</span><strong>Production</strong></div>
+  </div>
+</div>
+      <div style="padding:20px 22px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--accent);margin-bottom:6px;"><span>Marketing + Docs</span><strong>+38% signups</strong></div>
+        <h3 style="font-size:1.25rem;margin-bottom:6px;">Signal Developer</h3>
+        <p style="color:var(--muted);font-size:0.88rem;">High-converting product narrative with live API playground and pricing matrix.</p>
+      </div>
+    </article></div>
+      </section>
+      <footer style="margin-top:56px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:var(--muted);font-size:0.86rem;">
+        <span>Oscar Rao</span><span>Open for Staff &amp; Advisory</span>
+      </footer>
+    </div>
+  
+  <div id="projectModal" class="p-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="p-modal-box">
+      <button id="modalClose" class="p-modal-close" aria-label="Close modal">&times;</button>
+      <div id="modalVisual" class="p-modal-visual"></div>
+      <div class="p-modal-body">
+        <div class="p-modal-meta">
+          <span id="modalCat" class="p-badge"></span>
+          <span id="modalMetric" class="p-badge accent"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalSummary"></p>
+      </div>
+    </div>
+  </div>
+
+  
+<script>
+(function() {
+  const modal = document.getElementById('projectModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalCat = document.getElementById('modalCat');
+  const modalMetric = document.getElementById('modalMetric');
+  const modalSummary = document.getElementById('modalSummary');
+  const modalVisual = document.getElementById('modalVisual');
+  const closeBtn = document.getElementById('modalClose');
+
+  function openProject(el) {
+    if (!modal) return;
+    modalTitle.textContent = el.dataset.title;
+    modalCat.textContent = el.dataset.cat + ' · ' + el.dataset.year;
+    modalMetric.textContent = el.dataset.metric;
+    modalSummary.textContent = el.dataset.summary;
+    const vis = el.querySelector('.vis-photo-wrap, .vis-split-photo, .vis-ui, .proj-media');
+    modalVisual.innerHTML = vis ? vis.outerHTML : '';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.querySelectorAll('[data-project-card]').forEach(el => {
+    el.addEventListener('click', () => openProject(el));
+  });
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  }
+
+  // Filter buttons
+  document.querySelectorAll('[data-filter-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filterBtn;
+      document.querySelectorAll('[data-filter-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-project-card]').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat.toLowerCase().includes(cat.toLowerCase())) ? '' : 'none';
+      });
+    });
+  });
+
+  // Copy email
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const email = btn.dataset.copyEmail;
+      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = 'Copied: ' + email;
+      setTimeout(() => { btn.textContent = orig; }, 2200);
+    });
+  });
+
+  // Awwwards hover-swap project preview
+  const previewSlot = document.getElementById('awwPreviewSlot');
+  document.querySelectorAll('[data-hover-preview]').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      document.querySelectorAll('[data-hover-preview]').forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      if (previewSlot) {
+        previewSlot.innerHTML = '<img src="' + row.dataset.img + '" onerror="this.onerror=null;this.src='' + row.dataset.fb + ''" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="aww-cap"><span>' + row.dataset.cat + '</span><strong>' + row.dataset.metric + '</strong></div>';
+      }
+    });
+  });
+
+  // Executive interactive service tabs
+  document.querySelectorAll('[data-svc-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-svc-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const out = document.getElementById('svcDetailBox');
+      if (out) {
+        out.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.85rem;">DISCIPLINE ' + tab.dataset.num + '</span><h3 style="font-size:1.8rem;margin:10px 0 12px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);font-size:1.02rem;line-height:1.7;">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Gradient SaaS Pricing/Engagement Toggle
+  const toggleBtn = document.getElementById('engageToggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const isRetainer = toggleBtn.dataset.mode === 'sprint';
+      toggleBtn.dataset.mode = isRetainer ? 'retainer' : 'sprint';
+      toggleBtn.textContent = isRetainer ? 'Switch to Fixed Sprint' : 'Switch to Monthly Retainer';
+      const priceEl = document.getElementById('engagePrice');
+      const descEl = document.getElementById('engageDesc');
+      if (priceEl && descEl) {
+        priceEl.textContent = isRetainer ? '$7,800 / mo' : '$12,500 / sprint';
+        descEl.textContent = isRetainer
+          ? 'Embedded senior design & frontend velocity with weekly shipping cadence and Slack access.'
+          : '4-week focused zero-to-one product launch, design system, or high-converting flagship site.';
+      }
+    });
+  }
+
+  // Spotlight cursor glow
+  document.querySelectorAll('.spot-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Minimal Terminal Command Palette (Cmd/Ctrl + K)
+  const cmdOverlay = document.getElementById('cmdPalette');
+  const cmdTrigger = document.getElementById('cmdTrigger');
+  if (cmdOverlay) {
+    const toggleCmd = () => cmdOverlay.classList.toggle('open');
+    if (cmdTrigger) cmdTrigger.addEventListener('click', toggleCmd);
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCmd();
+      } else if (e.key === 'Escape') {
+        cmdOverlay.classList.remove('open');
+      }
+    });
+    cmdOverlay.addEventListener('click', e => { if (e.target === cmdOverlay) cmdOverlay.classList.remove('open'); });
+  }
+
+  // Live clock for Bento OS
+  const clockEl = document.getElementById('liveClock');
+  if (clockEl) {
+    const tick = () => {
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      if (status) {
+        status.textContent = 'Message delivered — expect a response within 24 hours.';
+        status.style.opacity = '1';
+      }
+      form.reset();
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>William Hayes — Principal Product Designer (#001)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface2: #1b1b22;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #f97316;
+      --accent2: #fbbf24;
+      --border: rgba(255,255,255,0.10);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text); font-family: var(--font-body);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.025em; }
+    .container { width: min(1200px, 92vw); margin: 0 auto; }
+    
+.vis-photo-wrap, .vis-split-photo {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #111;
+}
+.vis-photo, .vis-split-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vis-corner {
+  position: absolute; top: 14px; right: 14px;
+  background: rgba(10, 10, 12, 0.78); color: #fff; backdrop-filter: blur(8px);
+  padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.16);
+}
+.vis-split-badge {
+  position: absolute; bottom: 14px; left: 14px; right: 14px;
+  background: rgba(12, 12, 16, 0.82); color: #fff; backdrop-filter: blur(12px);
+  padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.vis-split-badge small { opacity: 0.75; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.vis-split-badge strong { font-size: 0.84rem; color: var(--accent2, #fbbf24); }
+.vis-ui {
+  width: 100%; aspect-ratio: 16 / 10; padding: 18px 20px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.vis-terminal { background: #0a0c10; color: #e2e8f0; }
+.vis-bar { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #94a3b8; }
+.vis-bar span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.vis-bar span:nth-child(1) { background: #ef4444; }
+.vis-bar span:nth-child(2) { background: #f59e0b; }
+.vis-bar span:nth-child(3) { background: #10b981; }
+.vis-bar em { margin-left: 8px; font-style: normal; opacity: 0.85; }
+.vis-code { font-size: 0.75rem; line-height: 1.55; overflow: hidden; white-space: pre-wrap; color: #cbd5e1; margin: 8px 0; }
+.c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-str { color: #34d399; }
+.vis-telemetry {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.72rem; color: #94a3b8;
+}
+.vis-telemetry strong { color: #34d399; }
+.vis-dash {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, var(--surface2)), var(--surface));
+  color: var(--text);
+}
+.vis-dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.vis-dash-top small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.vis-dash-top strong { font-size: 1rem; font-family: var(--font-display); }
+.vis-kpi { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
+.vis-chart { display: flex; align-items: flex-end; gap: 8px; height: 96px; padding: 12px 0 4px; }
+.vis-chart i { flex: 1; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--accent) 42%, transparent); display: block; }
+.vis-chart i:nth-child(6) { background: var(--accent); }
+.vis-dash-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
+.vis-fintech { background: var(--surface2); color: var(--text); font-family: var(--font-body); }
+.vis-ft-card {
+  background: linear-gradient(135deg, #111827, #1f2937); color: #fff;
+  padding: 16px 18px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+}
+.vis-ft-rows { display: flex; justify-content: space-between; font-size: 0.74rem; padding-top: 8px; }
+.vis-ft-rows span { display: block; color: var(--muted); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff; padding: 12px 22px;
+      border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--text); padding: 11px 20px;
+      border-radius: 999px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease;
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .dot-live {
+      width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;
+      box-shadow: 0 0 0 4px rgba(16,185,129,0.22);
+    }
+    .p-modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999;
+    }
+    .p-modal.open { display: flex; }
+    .p-modal-box {
+      width: min(740px, 95vw); background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    }
+    .p-modal-close {
+      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 1.4rem; cursor: pointer; z-index: 5;
+    }
+    .p-modal-body { padding: 26px 28px; }
+    .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
+    .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
+    .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
+    .p-modal-body p { color: var(--muted); }
+    
+    .bento-top { padding: 26px 0 18px; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; }
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-bottom: 64px; }
+    .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px; overflow: hidden; position: relative; }
+    .t-intro { grid-column: span 8; display: flex; flex-direction: column; justify-content: space-between; min-height: 340px; }
+    .t-intro h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); margin: 16px 0; }
+    .t-photo { grid-column: span 4; padding: 0; min-height: 340px; }
+    .t-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .t-photo-cap { position: absolute; bottom: 14px; left: 14px; right: 14px; background: rgba(9,9,11,0.78); backdrop-filter: blur(10px); padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: space-between; font-size: 0.8rem; }
+    .t-heat { grid-column: span 5; }
+    .heat-grid { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; margin-top: 14px; }
+    .heat-grid i { aspect-ratio: 1; border-radius: 3px; display: block; }
+    .t-stack { grid-column: span 4; }
+    .t-clock { grid-column: span 3; display: flex; flex-direction: column; justify-content: space-between; }
+    .mono-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .stack-pills span { font-size: 0.78rem; padding: 5px 10px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); }
+    .bento-case { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; margin-bottom: 24px; cursor: pointer; transition: border-color 0.25s; }
+    .bento-case:hover { border-color: var(--accent); }
+    .bento-case.row-rev .bento-case-vis { order: 2; }
+    .bento-case-copy { padding: 32px; }
+    .bento-case-copy h3 { font-size: 1.85rem; margin: 10px 0 12px; }
+    .bento-case-copy p { color: var(--muted); margin-bottom: 22px; }
+    .bento-case-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; }
+    .bento-case-foot strong { color: var(--accent); }
+    @media (max-width: 900px) { .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: span 12; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
+    </style>
+</head>
+<body>
+  
+    <div class="container" style="padding-bottom:64px;">
+      <header class="bento-top">
+        <strong style="font-family:var(--font-display);">William Hayes <span style="color:var(--muted);font-weight:400;">/ @williamhayes</span></strong>
+        <button class="btn-primary" data-copy-email="hello@william.hayes.design">hello@william.hayes.design</button>
+      </header>
+      <section class="bento-grid">
+        <div class="tile t-intro">
+          <div>
+            <span class="mono-tag"><span class="dot-live"></span> Available for Q1 Commissions</span>
+            <h1>Principal Product Designer building <span style="color:var(--accent);">Design Systems &amp; Core UX</span>.</h1>
+          </div>
+          <div>
+            <p style="color:var(--muted);max-width:600px;margin-bottom:20px;">Designing resilient digital products and high-velocity interfaces for ambitious teams. Over the past 3 years, I have partnered with founders, CTOs, and creative studios across New York to ship 18+ production products.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@william.hayes.design">Copy Email</button></div>
+          </div>
+        </div>
+        <div class="tile t-photo">
+          <img src="../assets/portrait-male-dark.jpg" alt="William Hayes" />
+          <div class="t-photo-cap"><span>New York, USA</span><strong style="color:var(--accent);">18+</strong></div>
+        </div>
+        <div class="tile t-heat">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span class="mono-tag">Shipping Activity</span><span style="font-size:0.8rem;color:var(--muted);">3+ Yrs</span></div>
+          <div class="heat-grid"><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i></div>
+        </div>
+        <div class="tile t-stack">
+          <span class="mono-tag">Core Stack</span>
+          <div class="stack-pills"><span>Webflow</span><span>Typography</span><span>React</span><span>Figma</span><span>Mobile iOS</span><span>SaaS UX</span></div>
+        </div>
+        <div class="tile t-clock">
+          <span class="mono-tag">Local Time</span>
+          <strong id="liveClock" style="font-family:'JetBrains Mono',monospace;font-size:1.7rem;margin:10px 0;">00:00:00</strong>
+          <span style="color:var(--muted);font-size:0.84rem;">New York · 96% CSAT</span>
+        </div>
+      </section>
+      <section id="work">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px;">
+          <h2 style="font-size:2.1rem;">Selected Architecture & Products</h2>
+          <span class="mono-tag">Click row to inspect</span>
+        </div>
+        <article class="bento-case " data-project-card data-title="Kinetix Seed" data-cat="Brand &amp; Product" data-year="2023" data-metric="$4.2M raised" data-summary="Complete visual identity, interactive product tour, and investor portal.">
+          <div class="bento-case-vis"><div class="vis-ui vis-dash">
+  <div class="vis-dash-top">
+    <div><small>Brand &amp; Product · 2023</small><strong>Kinetix Seed</strong></div>
+    <span class="vis-kpi">$4.2M raised</span>
+  </div>
+  <div class="vis-chart"><i style="height:42%;"></i><i style="height:68%;"></i><i style="height:54%;"></i><i style="height:88%;"></i><i style="height:66%;"></i><i style="height:98%;"></i><i style="height:82%;"></i></div>
+  <div class="vis-dash-foot">
+    <span>Production Telemetry</span>
+    <span>99.98% Uptime</span>
+  </div>
+</div></div>
+          <div class="bento-case-copy">
+            <span class="mono-tag">01 · Brand &amp; Product · 2023</span>
+            <h3>Kinetix Seed</h3>
+            <p>Complete visual identity, interactive product tour, and investor portal.</p>
+            <div class="bento-case-foot"><strong>$4.2M raised</strong><span>Inspect Case Study ↗</span></div>
+          </div>
+        </article><article class="bento-case row-rev" data-project-card data-title="Veloce Autonomous" data-cat="Enterprise UX" data-year="2024" data-metric="-45% task time" data-summary="Live geospatial dispatch, exception triage, and automated customs workflows.">
+          <div class="bento-case-vis"><div class="vis-ui vis-fintech">
+  <div class="vis-ft-card">
+    <div style="display:flex;justify-content:space-between;font-size:0.7rem;opacity:0.8;"><span>Enterprise UX</span><span>2024</span></div>
+    <div style="font-size:1.35rem;font-weight:700;margin:12px 0 4px;">Veloce Autonomous</div>
+    <div style="font-size:0.85rem;color:var(--accent2, #fbbf24);font-weight:700;">-45% task time</div>
+  </div>
+  <div class="vis-ft-rows">
+    <div><span>Architecture</span><strong>Verified</strong></div>
+    <div><span>Release Status</span><strong>Production</strong></div>
+  </div>
+</div></div>
+          <div class="bento-case-copy">
+            <span class="mono-tag">02 · Enterprise UX · 2024</span>
+            <h3>Veloce Autonomous</h3>
+            <p>Live geospatial dispatch, exception triage, and automated customs workflows.</p>
+            <div class="bento-case-foot"><strong>-45% task time</strong><span>Inspect Case Study ↗</span></div>
+          </div>
+        </article><article class="bento-case " data-project-card data-title="Lumina Minimalist" data-cat="Digital Lookbook" data-year="2025" data-metric="+51% inquiries" data-summary="Swiss-grid digital catalog and spatial room preview for bespoke craft.">
+          <div class="bento-case-vis"><div class="vis-photo-wrap">
+  <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Lumina Minimalist" onerror="this.onerror=null;this.src='../assets/project-fintech-phone.jpg'" class="vis-photo" loading="lazy" />
+  <span class="vis-corner">+51% inquiries</span>
+</div></div>
+          <div class="bento-case-copy">
+            <span class="mono-tag">03 · Digital Lookbook · 2025</span>
+            <h3>Lumina Minimalist</h3>
+            <p>Swiss-grid digital catalog and spatial room preview for bespoke craft.</p>
+            <div class="bento-case-foot"><strong>+51% inquiries</strong><span>Inspect Case Study ↗</span></div>
+          </div>
+        </article><article class="bento-case row-rev" data-project-card data-title="Solstice Circadian" data-cat="iOS / Android" data-year="2026" data-metric="4.9★ rating" data-summary="Spatial soundscapes, biometric sleep insights, and Apple Watch companion.">
+          <div class="bento-case-vis"><div class="vis-split-photo">
+  <img src="../assets/work-desk-dark.jpg" alt="Solstice Circadian" loading="lazy" />
+  <div class="vis-split-badge">
+    <small>iOS / Android / 2026</small>
+    <strong>4.9★ rating</strong>
+  </div>
+</div></div>
+          <div class="bento-case-copy">
+            <span class="mono-tag">04 · iOS / Android · 2026</span>
+            <h3>Solstice Circadian</h3>
+            <p>Spatial soundscapes, biometric sleep insights, and Apple Watch companion.</p>
+            <div class="bento-case-foot"><strong>4.9★ rating</strong><span>Inspect Case Study ↗</span></div>
+          </div>
+        </article>
+      </section>
+      <footer style="margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:0.88rem;">
+        <span>© 2026 William Hayes</span><span>Kinetix AI · Aether Cloud · Forma Collective</span>
+      </footer>
+    </div>
+  
+  <div id="projectModal" class="p-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="p-modal-box">
+      <button id="modalClose" class="p-modal-close" aria-label="Close modal">&times;</button>
+      <div id="modalVisual" class="p-modal-visual"></div>
+      <div class="p-modal-body">
+        <div class="p-modal-meta">
+          <span id="modalCat" class="p-badge"></span>
+          <span id="modalMetric" class="p-badge accent"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalSummary"></p>
+      </div>
+    </div>
+  </div>
+
+  
+<script>
+(function() {
+  const modal = document.getElementById('projectModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalCat = document.getElementById('modalCat');
+  const modalMetric = document.getElementById('modalMetric');
+  const modalSummary = document.getElementById('modalSummary');
+  const modalVisual = document.getElementById('modalVisual');
+  const closeBtn = document.getElementById('modalClose');
+
+  function openProject(el) {
+    if (!modal) return;
+    modalTitle.textContent = el.dataset.title;
+    modalCat.textContent = el.dataset.cat + ' · ' + el.dataset.year;
+    modalMetric.textContent = el.dataset.metric;
+    modalSummary.textContent = el.dataset.summary;
+    const vis = el.querySelector('.vis-photo-wrap, .vis-split-photo, .vis-ui, .proj-media');
+    modalVisual.innerHTML = vis ? vis.outerHTML : '';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.querySelectorAll('[data-project-card]').forEach(el => {
+    el.addEventListener('click', () => openProject(el));
+  });
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  }
+
+  // Filter buttons
+  document.querySelectorAll('[data-filter-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filterBtn;
+      document.querySelectorAll('[data-filter-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-project-card]').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat.toLowerCase().includes(cat.toLowerCase())) ? '' : 'none';
+      });
+    });
+  });
+
+  // Copy email
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const email = btn.dataset.copyEmail;
+      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = 'Copied: ' + email;
+      setTimeout(() => { btn.textContent = orig; }, 2200);
+    });
+  });
+
+  // Awwwards hover-swap project preview
+  const previewSlot = document.getElementById('awwPreviewSlot');
+  document.querySelectorAll('[data-hover-preview]').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      document.querySelectorAll('[data-hover-preview]').forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      if (previewSlot) {
+        previewSlot.innerHTML = '<img src="' + row.dataset.img + '" onerror="this.onerror=null;this.src='' + row.dataset.fb + ''" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="aww-cap"><span>' + row.dataset.cat + '</span><strong>' + row.dataset.metric + '</strong></div>';
+      }
+    });
+  });
+
+  // Executive interactive service tabs
+  document.querySelectorAll('[data-svc-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-svc-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const out = document.getElementById('svcDetailBox');
+      if (out) {
+        out.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.85rem;">DISCIPLINE ' + tab.dataset.num + '</span><h3 style="font-size:1.8rem;margin:10px 0 12px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);font-size:1.02rem;line-height:1.7;">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Gradient SaaS Pricing/Engagement Toggle
+  const toggleBtn = document.getElementById('engageToggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const isRetainer = toggleBtn.dataset.mode === 'sprint';
+      toggleBtn.dataset.mode = isRetainer ? 'retainer' : 'sprint';
+      toggleBtn.textContent = isRetainer ? 'Switch to Fixed Sprint' : 'Switch to Monthly Retainer';
+      const priceEl = document.getElementById('engagePrice');
+      const descEl = document.getElementById('engageDesc');
+      if (priceEl && descEl) {
+        priceEl.textContent = isRetainer ? '$7,800 / mo' : '$12,500 / sprint';
+        descEl.textContent = isRetainer
+          ? 'Embedded senior design & frontend velocity with weekly shipping cadence and Slack access.'
+          : '4-week focused zero-to-one product launch, design system, or high-converting flagship site.';
+      }
+    });
+  }
+
+  // Spotlight cursor glow
+  document.querySelectorAll('.spot-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Minimal Terminal Command Palette (Cmd/Ctrl + K)
+  const cmdOverlay = document.getElementById('cmdPalette');
+  const cmdTrigger = document.getElementById('cmdTrigger');
+  if (cmdOverlay) {
+    const toggleCmd = () => cmdOverlay.classList.toggle('open');
+    if (cmdTrigger) cmdTrigger.addEventListener('click', toggleCmd);
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCmd();
+      } else if (e.key === 'Escape') {
+        cmdOverlay.classList.remove('open');
+      }
+    });
+    cmdOverlay.addEventListener('click', e => { if (e.target === cmdOverlay) cmdOverlay.classList.remove('open'); });
+  }
+
+  // Live clock for Bento OS
+  const clockEl = document.getElementById('liveClock');
+  if (clockEl) {
+    const tick = () => {
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      if (status) {
+        status.textContent = 'Message delivered — expect a response within 24 hours.';
+        status.style.opacity = '1';
+      }
+      form.reset();
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

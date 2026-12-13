@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tariq Strand — Principal Product Designer (#014)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface2: #eef2ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent2: #4f46e5;
+      --border: rgba(15,23,42,0.10);
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text); font-family: var(--font-body);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.025em; }
+    .container { width: min(1200px, 92vw); margin: 0 auto; }
+    
+.vis-photo-wrap, .vis-split-photo {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #111;
+}
+.vis-photo, .vis-split-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vis-corner {
+  position: absolute; top: 14px; right: 14px;
+  background: rgba(10, 10, 12, 0.78); color: #fff; backdrop-filter: blur(8px);
+  padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.16);
+}
+.vis-split-badge {
+  position: absolute; bottom: 14px; left: 14px; right: 14px;
+  background: rgba(12, 12, 16, 0.82); color: #fff; backdrop-filter: blur(12px);
+  padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.vis-split-badge small { opacity: 0.75; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.vis-split-badge strong { font-size: 0.84rem; color: var(--accent2, #fbbf24); }
+.vis-ui {
+  width: 100%; aspect-ratio: 16 / 10; padding: 18px 20px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.vis-terminal { background: #0a0c10; color: #e2e8f0; }
+.vis-bar { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #94a3b8; }
+.vis-bar span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.vis-bar span:nth-child(1) { background: #ef4444; }
+.vis-bar span:nth-child(2) { background: #f59e0b; }
+.vis-bar span:nth-child(3) { background: #10b981; }
+.vis-bar em { margin-left: 8px; font-style: normal; opacity: 0.85; }
+.vis-code { font-size: 0.75rem; line-height: 1.55; overflow: hidden; white-space: pre-wrap; color: #cbd5e1; margin: 8px 0; }
+.c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-str { color: #34d399; }
+.vis-telemetry {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.72rem; color: #94a3b8;
+}
+.vis-telemetry strong { color: #34d399; }
+.vis-dash {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, var(--surface2)), var(--surface));
+  color: var(--text);
+}
+.vis-dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.vis-dash-top small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.vis-dash-top strong { font-size: 1rem; font-family: var(--font-display); }
+.vis-kpi { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
+.vis-chart { display: flex; align-items: flex-end; gap: 8px; height: 96px; padding: 12px 0 4px; }
+.vis-chart i { flex: 1; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--accent) 42%, transparent); display: block; }
+.vis-chart i:nth-child(6) { background: var(--accent); }
+.vis-dash-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
+.vis-fintech { background: var(--surface2); color: var(--text); font-family: var(--font-body); }
+.vis-ft-card {
+  background: linear-gradient(135deg, #111827, #1f2937); color: #fff;
+  padding: 16px 18px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+}
+.vis-ft-rows { display: flex; justify-content: space-between; font-size: 0.74rem; padding-top: 8px; }
+.vis-ft-rows span { display: block; color: var(--muted); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff; padding: 12px 22px;
+      border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--text); padding: 11px 20px;
+      border-radius: 999px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease;
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .dot-live {
+      width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;
+      box-shadow: 0 0 0 4px rgba(16,185,129,0.22);
+    }
+    .p-modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999;
+    }
+    .p-modal.open { display: flex; }
+    .p-modal-box {
+      width: min(740px, 95vw); background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    }
+    .p-modal-close {
+      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 1.4rem; cursor: pointer; z-index: 5;
+    }
+    .p-modal-body { padding: 26px 28px; }
+    .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
+    .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
+    .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
+    .p-modal-body p { color: var(--muted); }
+    
+    .mt-col { width: min(760px, 92vw); margin: 0 auto; padding: 56px 0 80px; }
+    .mt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 44px; gap: 16px; }
+    .mt-user { display: flex; align-items: center; gap: 16px; }
+    .mt-user img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+    .cmd-btn { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; }
+    .mt-intro { font-size: 1.12rem; color: var(--muted); margin-bottom: 42px; line-height: 1.7; }
+    .mt-intro strong { color: var(--text); font-weight: 600; }
+    .mt-sec-title { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 44px 0 18px; }
+    .mt-proj { padding: 20px; border: 1px solid var(--border); background: var(--surface); border-radius: 14px; margin-bottom: 18px; cursor: pointer; transition: border-color 0.2s; }
+    .mt-proj:hover { border-color: var(--accent); }
+    .mt-proj-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .mt-proj-top span { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent); }
+    .mt-proj p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+    .mt-proj-vis { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .mt-exp { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .cmd-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(6px); display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; z-index: 900; }
+    .cmd-overlay.open { display: flex; }
+    .cmd-box { width: min(460px, 92vw); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
+    .cmd-item { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; }
+    .cmd-item:hover { background: var(--surface2); }
+    </style>
+</head>
+<body>
+  
+    <main class="mt-col">
+      <header class="mt-head">
+        <div class="mt-user">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Tariq Strand" onerror="this.onerror=null;this.src='../assets/portrait-male-mono.jpg'" />
+          <div><h1 style="font-size:1.35rem;">Tariq Strand</h1><span style="color:var(--muted);font-size:0.88rem;">Principal Product Designer · Dhaka</span></div>
+        </div>
+        <button id="cmdTrigger" class="cmd-btn">⌘K Menu</button>
+      </header>
+      <p class="mt-intro"><strong>Designing resilient digital products and high-velocity interfaces for ambitious teams.</strong> Working at the intersection of design systems &amp; core ux and systematic architecture, trusted by seed-stage startups and global product organizations.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;">
+        <button class="btn-primary" data-copy-email="hello@tariq.strand.design">hello@tariq.strand.design</button>
+        <span style="align-self:center;font-size:0.86rem;color:var(--muted);"><span class="dot-live"></span> Available Immediately</span>
+      </div>
+      <div class="mt-sec-title">// Selected Releases & Architecture</div>
+      <div class="mt-proj" data-project-card data-title="Lumina Clinical" data-cat="Health Product" data-year="2024" data-metric="98% CSAT" data-summary="Accessible patient intake, HD video consults, and longitudinal care timelines.">
+          <div class="mt-proj-top"><strong>Lumina Clinical</strong><span>98% CSAT · 2024</span></div>
+          <p>Accessible patient intake, HD video consults, and longitudinal care timelines.</p>
+          <div class="mt-proj-vis"><div class="vis-photo-wrap">
+  <img src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Lumina Clinical" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" class="vis-photo" loading="lazy" />
+  <span class="vis-corner">98% CSAT</span>
+</div></div>
+        </div><div class="mt-proj" data-project-card data-title="Solstice Architecture" data-cat="Editorial Web" data-year="2025" data-metric="Awwwards SOTD" data-summary="Interactive digital monograph and spatial archive for a Zurich practice.">
+          <div class="mt-proj-top"><strong>Solstice Architecture</strong><span>Awwwards SOTD · 2025</span></div>
+          <p>Interactive digital monograph and spatial archive for a Zurich practice.</p>
+          <div class="mt-proj-vis"><div class="vis-ui vis-dash">
+  <div class="vis-dash-top">
+    <div><small>Editorial Web · 2025</small><strong>Solstice Architecture</strong></div>
+    <span class="vis-kpi">Awwwards SOTD</span>
+  </div>
+  <div class="vis-chart"><i style="height:42%;"></i><i style="height:68%;"></i><i style="height:54%;"></i><i style="height:88%;"></i><i style="height:66%;"></i><i style="height:98%;"></i><i style="height:82%;"></i></div>
+  <div class="vis-dash-foot">
+    <span>Production Telemetry</span>
+    <span>99.98% Uptime</span>
+  </div>
+</div></div>
+        </div><div class="mt-proj" data-project-card data-title="Nordic Autonomous" data-cat="Enterprise UX" data-year="2026" data-metric="-45% task time" data-summary="Live geospatial dispatch, exception triage, and automated customs workflows.">
+          <div class="mt-proj-top"><strong>Nordic Autonomous</strong><span>-45% task time · 2026</span></div>
+          <p>Live geospatial dispatch, exception triage, and automated customs workflows.</p>
+          <div class="mt-proj-vis"><div class="vis-ui vis-fintech">
+  <div class="vis-ft-card">
+    <div style="display:flex;justify-content:space-between;font-size:0.7rem;opacity:0.8;"><span>Enterprise UX</span><span>2026</span></div>
+    <div style="font-size:1.35rem;font-weight:700;margin:12px 0 4px;">Nordic Autonomous</div>
+    <div style="font-size:0.85rem;color:var(--accent2, #fbbf24);font-weight:700;">-45% task time</div>
+  </div>
+  <div class="vis-ft-rows">
+    <div><span>Architecture</span><strong>Verified</strong></div>
+    <div><span>Release Status</span><strong>Production</strong></div>
+  </div>
+</div></div>
+        </div><div class="mt-proj" data-project-card data-title="Monolith Minimalist" data-cat="Digital Lookbook" data-year="2023" data-metric="+51% inquiries" data-summary="Swiss-grid digital catalog and spatial room preview for bespoke craft.">
+          <div class="mt-proj-top"><strong>Monolith Minimalist</strong><span>+51% inquiries · 2023</span></div>
+          <p>Swiss-grid digital catalog and spatial room preview for bespoke craft.</p>
+          <div class="mt-proj-vis"><div class="vis-photo-wrap">
+  <img src="../assets/work-desk-dark.jpg" alt="Monolith Minimalist" class="vis-photo" loading="lazy" />
+  <span class="vis-corner">+51% inquiries</span>
+</div></div>
+        </div>
+      <div class="mt-sec-title">// Capabilities & Advisory</div>
+      <div class="mt-exp"><strong>Framer &amp; Webflow Builds</strong><span style="color:var(--muted);">Helios Bio</span></div><div class="mt-exp"><strong>Editorial &amp; Print Systems</strong><span style="color:var(--muted);">Meridian Robotics</span></div><div class="mt-exp"><strong>UX &amp; Code Audits</strong><span style="color:var(--muted);">Verge Architecture</span></div><div class="mt-exp"><strong>SaaS Onboarding &amp; CRO</strong><span style="color:var(--muted);">Boreal Energy</span></div>
+      <footer style="margin-top:44px;color:var(--muted);font-size:0.84rem;display:flex;justify-content:space-between;">
+        <span>@tariqstrand</span><span>97+ Shipped</span>
+      </footer>
+    </main>
+    <div id="cmdPalette" class="cmd-overlay">
+      <div class="cmd-box">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);padding:4px 10px 10px;">QUICK ACTIONS</div>
+        <div class="cmd-item" data-copy-email="hello@tariq.strand.design"><span>Copy Email Address</span><span>hello@tariq.strand.design</span></div>
+        <div class="cmd-item" onclick="window.scrollTo({top:0,behavior:'smooth'});document.getElementById('cmdPalette').classList.remove('open')"><span>Scroll to Top</span><span>↑</span></div>
+        <div class="cmd-item" onclick="document.getElementById('cmdPalette').classList.remove('open')"><span>Close Menu</span><span>ESC</span></div>
+      </div>
+    </div>
+  
+  <div id="projectModal" class="p-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="p-modal-box">
+      <button id="modalClose" class="p-modal-close" aria-label="Close modal">&times;</button>
+      <div id="modalVisual" class="p-modal-visual"></div>
+      <div class="p-modal-body">
+        <div class="p-modal-meta">
+          <span id="modalCat" class="p-badge"></span>
+          <span id="modalMetric" class="p-badge accent"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalSummary"></p>
+      </div>
+    </div>
+  </div>
+
+  
+<script>
+(function() {
+  const modal = document.getElementById('projectModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalCat = document.getElementById('modalCat');
+  const modalMetric = document.getElementById('modalMetric');
+  const modalSummary = document.getElementById('modalSummary');
+  const modalVisual = document.getElementById('modalVisual');
+  const closeBtn = document.getElementById('modalClose');
+
+  function openProject(el) {
+    if (!modal) return;
+    modalTitle.textContent = el.dataset.title;
+    modalCat.textContent = el.dataset.cat + ' · ' + el.dataset.year;
+    modalMetric.textContent = el.dataset.metric;
+    modalSummary.textContent = el.dataset.summary;
+    const vis = el.querySelector('.vis-photo-wrap, .vis-split-photo, .vis-ui, .proj-media');
+    modalVisual.innerHTML = vis ? vis.outerHTML : '';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.querySelectorAll('[data-project-card]').forEach(el => {
+    el.addEventListener('click', () => openProject(el));
+  });
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  }
+
+  // Filter buttons
+  document.querySelectorAll('[data-filter-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filterBtn;
+      document.querySelectorAll('[data-filter-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-project-card]').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat.toLowerCase().includes(cat.toLowerCase())) ? '' : 'none';
+      });
+    });
+  });
+
+  // Copy email
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const email = btn.dataset.copyEmail;
+      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = 'Copied: ' + email;
+      setTimeout(() => { btn.textContent = orig; }, 2200);
+    });
+  });
+
+  // Awwwards hover-swap project preview
+  const previewSlot = document.getElementById('awwPreviewSlot');
+  document.querySelectorAll('[data-hover-preview]').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      document.querySelectorAll('[data-hover-preview]').forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      if (previewSlot) {
+        previewSlot.innerHTML = '<img src="' + row.dataset.img + '" onerror="this.onerror=null;this.src='' + row.dataset.fb + ''" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="aww-cap"><span>' + row.dataset.cat + '</span><strong>' + row.dataset.metric + '</strong></div>';
+      }
+    });
+  });
+
+  // Executive interactive service tabs
+  document.querySelectorAll('[data-svc-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-svc-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const out = document.getElementById('svcDetailBox');
+      if (out) {
+        out.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.85rem;">DISCIPLINE ' + tab.dataset.num + '</span><h3 style="font-size:1.8rem;margin:10px 0 12px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);font-size:1.02rem;line-height:1.7;">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Gradient SaaS Pricing/Engagement Toggle
+  const toggleBtn = document.getElementById('engageToggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const isRetainer = toggleBtn.dataset.mode === 'sprint';
+      toggleBtn.dataset.mode = isRetainer ? 'retainer' : 'sprint';
+      toggleBtn.textContent = isRetainer ? 'Switch to Fixed Sprint' : 'Switch to Monthly Retainer';
+      const priceEl = document.getElementById('engagePrice');
+      const descEl = document.getElementById('engageDesc');
+      if (priceEl && descEl) {
+        priceEl.textContent = isRetainer ? '$7,800 / mo' : '$12,500 / sprint';
+        descEl.textContent = isRetainer
+          ? 'Embedded senior design & frontend velocity with weekly shipping cadence and Slack access.'
+          : '4-week focused zero-to-one product launch, design system, or high-converting flagship site.';
+      }
+    });
+  }
+
+  // Spotlight cursor glow
+  document.querySelectorAll('.spot-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Minimal Terminal Command Palette (Cmd/Ctrl + K)
+  const cmdOverlay = document.getElementById('cmdPalette');
+  const cmdTrigger = document.getElementById('cmdTrigger');
+  if (cmdOverlay) {
+    const toggleCmd = () => cmdOverlay.classList.toggle('open');
+    if (cmdTrigger) cmdTrigger.addEventListener('click', toggleCmd);
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCmd();
+      } else if (e.key === 'Escape') {
+        cmdOverlay.classList.remove('open');
+      }
+    });
+    cmdOverlay.addEventListener('click', e => { if (e.target === cmdOverlay) cmdOverlay.classList.remove('open'); });
+  }
+
+  // Live clock for Bento OS
+  const clockEl = document.getElementById('liveClock');
+  if (clockEl) {
+    const tick = () => {
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      if (status) {
+        status.textContent = 'Message delivered — expect a response within 24 hours.';
+        status.style.opacity = '1';
+      }
+      form.reset();
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

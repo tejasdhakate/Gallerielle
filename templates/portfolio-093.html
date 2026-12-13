@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bram Sinclair — Senior UI/UX Designer (#093)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6f2;
+      --surface: #ffffff;
+      --surface2: #e3ebe1;
+      --text: #131b15;
+      --muted: #526055;
+      --accent: #15803d;
+      --accent2: #0d9488;
+      --border: rgba(19,27,21,0.11);
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-body: 'Manrope', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text); font-family: var(--font-body);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.025em; }
+    .container { width: min(1200px, 92vw); margin: 0 auto; }
+    
+.vis-photo-wrap, .vis-split-photo {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #111;
+}
+.vis-photo, .vis-split-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vis-corner {
+  position: absolute; top: 14px; right: 14px;
+  background: rgba(10, 10, 12, 0.78); color: #fff; backdrop-filter: blur(8px);
+  padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.16);
+}
+.vis-split-badge {
+  position: absolute; bottom: 14px; left: 14px; right: 14px;
+  background: rgba(12, 12, 16, 0.82); color: #fff; backdrop-filter: blur(12px);
+  padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.vis-split-badge small { opacity: 0.75; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.vis-split-badge strong { font-size: 0.84rem; color: var(--accent2, #fbbf24); }
+.vis-ui {
+  width: 100%; aspect-ratio: 16 / 10; padding: 18px 20px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.vis-terminal { background: #0a0c10; color: #e2e8f0; }
+.vis-bar { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #94a3b8; }
+.vis-bar span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.vis-bar span:nth-child(1) { background: #ef4444; }
+.vis-bar span:nth-child(2) { background: #f59e0b; }
+.vis-bar span:nth-child(3) { background: #10b981; }
+.vis-bar em { margin-left: 8px; font-style: normal; opacity: 0.85; }
+.vis-code { font-size: 0.75rem; line-height: 1.55; overflow: hidden; white-space: pre-wrap; color: #cbd5e1; margin: 8px 0; }
+.c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-str { color: #34d399; }
+.vis-telemetry {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.72rem; color: #94a3b8;
+}
+.vis-telemetry strong { color: #34d399; }
+.vis-dash {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, var(--surface2)), var(--surface));
+  color: var(--text);
+}
+.vis-dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.vis-dash-top small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.vis-dash-top strong { font-size: 1rem; font-family: var(--font-display); }
+.vis-kpi { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
+.vis-chart { display: flex; align-items: flex-end; gap: 8px; height: 96px; padding: 12px 0 4px; }
+.vis-chart i { flex: 1; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--accent) 42%, transparent); display: block; }
+.vis-chart i:nth-child(6) { background: var(--accent); }
+.vis-dash-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
+.vis-fintech { background: var(--surface2); color: var(--text); font-family: var(--font-body); }
+.vis-ft-card {
+  background: linear-gradient(135deg, #111827, #1f2937); color: #fff;
+  padding: 16px 18px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+}
+.vis-ft-rows { display: flex; justify-content: space-between; font-size: 0.74rem; padding-top: 8px; }
+.vis-ft-rows span { display: block; color: var(--muted); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff; padding: 12px 22px;
+      border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--text); padding: 11px 20px;
+      border-radius: 999px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease;
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .dot-live {
+      width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;
+      box-shadow: 0 0 0 4px rgba(16,185,129,0.22);
+    }
+    .p-modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999;
+    }
+    .p-modal.open { display: flex; }
+    .p-modal-box {
+      width: min(740px, 95vw); background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    }
+    .p-modal-close {
+      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 1.4rem; cursor: pointer; z-index: 5;
+    }
+    .p-modal-body { padding: 26px 28px; }
+    .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
+    .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
+    .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
+    .p-modal-body p { color: var(--muted); }
+    
+    .sw-wrap { border-inline: 1px solid var(--text); max-width: 1240px; margin: 0 auto; }
+    .sw-top { display: grid; grid-template-columns: 1fr auto auto; border-bottom: 1px solid var(--text); }
+    .sw-top > * { padding: 18px 22px; border-right: 1px solid var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; text-transform: uppercase; }
+    .sw-top > *:last-child { border-right: none; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
+    .sw-hero { display: grid; grid-template-columns: 1.5fr 0.75fr; border-bottom: 1px solid var(--text); }
+    .sw-hero-l { padding: 44px 32px; border-right: 1px solid var(--text); }
+    .sw-hero-l h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); text-transform: uppercase; line-height: 0.92; margin-bottom: 24px; }
+    .sw-hero-r { display: grid; grid-template-rows: 1fr auto; }
+    .sw-hero-r img { width: 100%; height: 280px; object-fit: cover; border-bottom: 1px solid var(--text); }
+    .sw-marquee { overflow: hidden; white-space: nowrap; border-bottom: 1px solid var(--text); padding: 12px 0; background: var(--text); color: var(--bg); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; text-transform: uppercase; }
+    .sw-marquee span { display: inline-block; padding-left: 100%; animation: mq 22s linear infinite; }
+    @keyframes mq { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+    .sw-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .sw-cell { border-right: 1px solid var(--text); border-bottom: 1px solid var(--text); cursor: pointer; background: var(--surface); }
+    .sw-cell:nth-child(2n) { border-right: none; }
+    .sw-cell-head { display: flex; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; }
+    .sw-cell-body { padding: 22px; }
+    .sw-cell-body h3 { font-size: 1.5rem; text-transform: uppercase; margin-bottom: 8px; }
+    .sw-cell-body p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .sw-spec { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+    .sw-spec strong { color: var(--accent); }
+    .sw-svcs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--text); }
+    .sw-svc-box { padding: 24px; border-right: 1px solid var(--text); }
+    .sw-svc-box:last-child { border-right: none; }
+    @media (max-width: 860px) { .sw-hero, .sw-grid, .sw-svcs, .sw-top { grid-template-columns: 1fr; } .sw-hero-l, .sw-cell, .sw-svc-box, .sw-top > * { border-right: none; } }
+    </style>
+</head>
+<body>
+  
+    <div class="sw-wrap">
+      <header class="sw-top">
+        <strong>Bram Sinclair — #093</strong>
+        <span>Copenhagen, Denmark</span>
+        <button style="border:none;" data-copy-email="hello@bram.sinclair.design">CONTACT ↗</button>
+      </header>
+      <section class="sw-hero">
+        <div class="sw-hero-l">
+          <p style="font-family:'JetBrains Mono',monospace;color:var(--accent);margin-bottom:14px;">// Senior UI/UX Designer</p>
+          <h1>Bridging design systems and production TypeScript from zero-to-one through Series C.</h1>
+          <p style="color:var(--muted);max-width:560px;">With 8 years specializing in fintech, mobile &amp; saas flows, I focus on removing cognitive friction so core product value lands immediately.</p>
+        </div>
+        <div class="sw-hero-r">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Bram Sinclair" onerror="this.onerror=null;this.src='../assets/portrait-male-mono.jpg'" />
+          <div style="padding:18px 22px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;display:flex;justify-content:space-between;">
+            <span>24+ SHIPPED</span>
+            <span style="color:var(--accent);">8+ Yrs</span>
+          </div>
+        </div>
+      </section>
+      <div class="sw-marquee"><span>Bram Sinclair · Fintech, Mobile &amp; SaaS Flows · Booking Select 2027 Sprints · User Research · TypeScript · Mobile iOS · React · Brand Identity · Art Direction</span></div>
+      <section class="sw-grid"><article class="sw-cell" data-project-card data-title="Strata Cloud" data-cat="Design System" data-year="2023" data-metric="50% faster UI" data-summary="Multi-product token library and trace telemetry UI for 40+ engineering teams.">
+          <div class="sw-cell-head"><span>PROJECT 01</span><span>2023</span></div>
+          <div class="vis-ui vis-fintech">
+  <div class="vis-ft-card">
+    <div style="display:flex;justify-content:space-between;font-size:0.7rem;opacity:0.8;"><span>Design System</span><span>2023</span></div>
+    <div style="font-size:1.35rem;font-weight:700;margin:12px 0 4px;">Strata Cloud</div>
+    <div style="font-size:0.85rem;color:var(--accent2, #fbbf24);font-weight:700;">50% faster UI</div>
+  </div>
+  <div class="vis-ft-rows">
+    <div><span>Architecture</span><strong>Verified</strong></div>
+    <div><span>Release Status</span><strong>Production</strong></div>
+  </div>
+</div>
+          <div class="sw-cell-body">
+            <h3>Strata Cloud</h3>
+            <p>Multi-product token library and trace telemetry UI for 40+ engineering teams.</p>
+            <div class="sw-spec"><span>Design System</span><strong>50% faster UI</strong></div>
+          </div>
+        </article><article class="sw-cell" data-project-card data-title="Cortex Hub" data-cat="iOS / Android" data-year="2024" data-metric="4.9★ rating" data-summary="Spatial soundscapes, biometric sleep insights, and Apple Watch companion.">
+          <div class="sw-cell-head"><span>PROJECT 02</span><span>2024</span></div>
+          <div class="vis-photo-wrap">
+  <img src="../assets/project-brand-brochure.jpg" alt="Cortex Hub" class="vis-photo" loading="lazy" />
+  <span class="vis-corner">4.9★ rating</span>
+</div>
+          <div class="sw-cell-body">
+            <h3>Cortex Hub</h3>
+            <p>Spatial soundscapes, biometric sleep insights, and Apple Watch companion.</p>
+            <div class="sw-spec"><span>iOS / Android</span><strong>4.9★ rating</strong></div>
+          </div>
+        </article><article class="sw-cell" data-project-card data-title="Orbit Autonomous" data-cat="Enterprise UX" data-year="2025" data-metric="-45% task time" data-summary="Live geospatial dispatch, exception triage, and automated customs workflows.">
+          <div class="sw-cell-head"><span>PROJECT 03</span><span>2025</span></div>
+          <div class="vis-split-photo">
+  <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Orbit Autonomous" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" />
+  <div class="vis-split-badge">
+    <small>Enterprise UX / 2025</small>
+    <strong>-45% task time</strong>
+  </div>
+</div>
+          <div class="sw-cell-body">
+            <h3>Orbit Autonomous</h3>
+            <p>Live geospatial dispatch, exception triage, and automated customs workflows.</p>
+            <div class="sw-spec"><span>Enterprise UX</span><strong>-45% task time</strong></div>
+          </div>
+        </article><article class="sw-cell" data-project-card data-title="Quarry Labs" data-cat="Digital Lookbook" data-year="2026" data-metric="+51% inquiries" data-summary="Swiss-grid digital catalog and spatial room preview for bespoke craft.">
+          <div class="sw-cell-head"><span>PROJECT 04</span><span>2026</span></div>
+          <div class="vis-photo-wrap">
+  <img src="../assets/project-fintech-phone.jpg" alt="Quarry Labs" class="vis-photo" loading="lazy" />
+  <span class="vis-corner">+51% inquiries</span>
+</div>
+          <div class="sw-cell-body">
+            <h3>Quarry Labs</h3>
+            <p>Swiss-grid digital catalog and spatial room preview for bespoke craft.</p>
+            <div class="sw-spec"><span>Digital Lookbook</span><strong>+51% inquiries</strong></div>
+          </div>
+        </article></section>
+      <section class="sw-svcs"><div class="sw-svc-box"><span style="color:var(--accent);font-family:JetBrains Mono,monospace;font-size:0.8rem;">01</span><h3 style="margin:8px 0;font-size:1.05rem;">Brand Identity &amp; Guidelines</h3><p style="color:var(--muted);font-size:0.86rem;">Wordmarks, typographic scales, art direction, and comprehensive digital brand books.</p></div><div class="sw-svc-box"><span style="color:var(--accent);font-family:JetBrains Mono,monospace;font-size:0.8rem;">02</span><h3 style="margin:8px 0;font-size:1.05rem;">Product UI/UX Architecture</h3><p style="color:var(--muted);font-size:0.86rem;">End-to-end user journeys, information architecture, and high-fidelity product interfaces.</p></div><div class="sw-svc-box"><span style="color:var(--accent);font-family:JetBrains Mono,monospace;font-size:0.8rem;">03</span><h3 style="margin:8px 0;font-size:1.05rem;">SaaS Onboarding &amp; CRO</h3><p style="color:var(--muted);font-size:0.86rem;">Activation funnel audits, dashboard simplification, and conversion-focused landing systems.</p></div><div class="sw-svc-box"><span style="color:var(--accent);font-family:JetBrains Mono,monospace;font-size:0.8rem;">04</span><h3 style="margin:8px 0;font-size:1.05rem;">Full-Stack Engineering</h3><p style="color:var(--muted);font-size:0.86rem;">Production TypeScript, Next.js App Router, edge APIs, and 100-Lighthouse optimization.</p></div></section>
+      <footer style="padding:24px 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">
+        <span>hello@bram.sinclair.design</span><span>@bramsinclair</span>
+      </footer>
+    </div>
+  
+  <div id="projectModal" class="p-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="p-modal-box">
+      <button id="modalClose" class="p-modal-close" aria-label="Close modal">&times;</button>
+      <div id="modalVisual" class="p-modal-visual"></div>
+      <div class="p-modal-body">
+        <div class="p-modal-meta">
+          <span id="modalCat" class="p-badge"></span>
+          <span id="modalMetric" class="p-badge accent"></span>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalSummary"></p>
+      </div>
+    </div>
+  </div>
+
+  
+<script>
+(function() {
+  const modal = document.getElementById('projectModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalCat = document.getElementById('modalCat');
+  const modalMetric = document.getElementById('modalMetric');
+  const modalSummary = document.getElementById('modalSummary');
+  const modalVisual = document.getElementById('modalVisual');
+  const closeBtn = document.getElementById('modalClose');
+
+  function openProject(el) {
+    if (!modal) return;
+    modalTitle.textContent = el.dataset.title;
+    modalCat.textContent = el.dataset.cat + ' · ' + el.dataset.year;
+    modalMetric.textContent = el.dataset.metric;
+    modalSummary.textContent = el.dataset.summary;
+    const vis = el.querySelector('.vis-photo-wrap, .vis-split-photo, .vis-ui, .proj-media');
+    modalVisual.innerHTML = vis ? vis.outerHTML : '';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.querySelectorAll('[data-project-card]').forEach(el => {
+    el.addEventListener('click', () => openProject(el));
+  });
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  }
+
+  // Filter buttons
+  document.querySelectorAll('[data-filter-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filterBtn;
+      document.querySelectorAll('[data-filter-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-project-card]').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat.toLowerCase().includes(cat.toLowerCase())) ? '' : 'none';
+      });
+    });
+  });
+
+  // Copy email
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const email = btn.dataset.copyEmail;
+      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = 'Copied: ' + email;
+      setTimeout(() => { btn.textContent = orig; }, 2200);
+    });
+  });
+
+  // Awwwards hover-swap project preview
+  const previewSlot = document.getElementById('awwPreviewSlot');
+  document.querySelectorAll('[data-hover-preview]').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      document.querySelectorAll('[data-hover-preview]').forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      if (previewSlot) {
+        previewSlot.innerHTML = '<img src="' + row.dataset.img + '" onerror="this.onerror=null;this.src='' + row.dataset.fb + ''" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="aww-cap"><span>' + row.dataset.cat + '</span><strong>' + row.dataset.metric + '</strong></div>';
+      }
+    });
+  });
+
+  // Executive interactive service tabs
+  document.querySelectorAll('[data-svc-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-svc-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const out = document.getElementById('svcDetailBox');
+      if (out) {
+        out.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.85rem;">DISCIPLINE ' + tab.dataset.num + '</span><h3 style="font-size:1.8rem;margin:10px 0 12px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);font-size:1.02rem;line-height:1.7;">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Gradient SaaS Pricing/Engagement Toggle
+  const toggleBtn = document.getElementById('engageToggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const isRetainer = toggleBtn.dataset.mode === 'sprint';
+      toggleBtn.dataset.mode = isRetainer ? 'retainer' : 'sprint';
+      toggleBtn.textContent = isRetainer ? 'Switch to Fixed Sprint' : 'Switch to Monthly Retainer';
+      const priceEl = document.getElementById('engagePrice');
+      const descEl = document.getElementById('engageDesc');
+      if (priceEl && descEl) {
+        priceEl.textContent = isRetainer ? '$7,800 / mo' : '$12,500 / sprint';
+        descEl.textContent = isRetainer
+          ? 'Embedded senior design & frontend velocity with weekly shipping cadence and Slack access.'
+          : '4-week focused zero-to-one product launch, design system, or high-converting flagship site.';
+      }
+    });
+  }
+
+  // Spotlight cursor glow
+  document.querySelectorAll('.spot-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Minimal Terminal Command Palette (Cmd/Ctrl + K)
+  const cmdOverlay = document.getElementById('cmdPalette');
+  const cmdTrigger = document.getElementById('cmdTrigger');
+  if (cmdOverlay) {
+    const toggleCmd = () => cmdOverlay.classList.toggle('open');
+    if (cmdTrigger) cmdTrigger.addEventListener('click', toggleCmd);
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCmd();
+      } else if (e.key === 'Escape') {
+        cmdOverlay.classList.remove('open');
+      }
+    });
+    cmdOverlay.addEventListener('click', e => { if (e.target === cmdOverlay) cmdOverlay.classList.remove('open'); });
+  }
+
+  // Live clock for Bento OS
+  const clockEl = document.getElementById('liveClock');
+  if (clockEl) {
+    const tick = () => {
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      if (status) {
+        status.textContent = 'Message delivered — expect a response within 24 hours.';
+        status.style.opacity = '1';
+      }
+      form.reset();
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
