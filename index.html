@@ -7,13 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  
-  <!-- Vercel Web Analytics -->
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  
-  <!-- Vercel Speed Insights & Web Analytics -->
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <style>
     :root {
@@ -354,6 +347,7 @@
         <input id="searchInput" type="search" placeholder="Search 500 templates: fintech, AI, real estate, gaming, food, store, dev..." />
       </div>
       <div class="nav-right">
+        <button id="autoScrollBtn" class="theme-btn" type="button" title="Toggle slow vertical auto-scroll">⏸ Auto-Scroll</button>
         <button id="themeToggle" class="theme-btn" type="button">🌙 Dark</button>
       </div>
     </div>
@@ -922,6 +916,59 @@
     const featuredList = [...PORTFOLIOS.slice(300, 310), ...PORTFOLIOS.slice(100, 110), ...PORTFOLIOS.slice(0, 10)];
     featuredStrip.innerHTML = featuredList.map(renderCard).join('');
     applyFilters();
+
+    // Slow automatic vertical scroll (pauses on hover, modal open, search focus, or manual wheel/touch)
+    const autoBtn = document.getElementById('autoScrollBtn');
+    let autoEnabled = true;
+    let hoverPaused = false;
+    let manualPauseUntil = 0;
+    let lastTs = 0;
+    let carryY = 0;
+    let bottomPauseUntil = 0;
+    const SPEED_PX_PER_SEC = 28;
+
+    function updateAutoBtn() {
+      autoBtn.textContent = autoEnabled ? '⏸ Auto-Scroll' : '▶ Auto-Scroll';
+    }
+    autoBtn.addEventListener('click', () => {
+      autoEnabled = !autoEnabled;
+      manualPauseUntil = 0;
+      updateAutoBtn();
+    });
+
+    [grid, featuredStrip].forEach(el => {
+      el.addEventListener('mouseenter', () => { hoverPaused = true; });
+      el.addEventListener('mouseleave', () => { hoverPaused = false; });
+    });
+    window.addEventListener('wheel', () => { manualPauseUntil = performance.now() + 2600; }, { passive: true });
+    window.addEventListener('touchstart', () => { manualPauseUntil = performance.now() + 3000; }, { passive: true });
+
+    function autoTick(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      const searching = document.activeElement === document.getElementById('searchInput');
+      const modalOpen = modal.classList.contains('open');
+      if (autoEnabled && !hoverPaused && !searching && !modalOpen && ts >= manualPauseUntil && ts >= bottomPauseUntil) {
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (maxY > 20) {
+          if (window.scrollY >= maxY - 2) {
+            bottomPauseUntil = ts + 1400;
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          } else {
+            carryY += SPEED_PX_PER_SEC * dt;
+            if (carryY >= 1) {
+              const dy = Math.floor(carryY);
+              carryY -= dy;
+              window.scrollTo({ top: Math.min(maxY, window.scrollY + dy), behavior: 'instant' });
+            }
+          }
+        }
+      }
+      requestAnimationFrame(autoTick);
+    }
+    requestAnimationFrame(autoTick);
   </script>
 </body>
 </html>
