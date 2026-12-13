@@ -19,6 +19,7 @@ A curated collection of **100 standalone developer & designer portfolio websites
   - Dribbble-style 4-column showcase with Light/Dark mode toggle
   - Live scaled `1280×960` template previews + Desktop / Tablet / Mobile modal viewer
   - Horizontal scrollable filter bar & Featured 10 Architectures strip (`Grid` / `Horizontal Line` toggle)
+  - Separate per-template `.zip` download buttons (bundles `index.html` + `assets/` ready to deploy)
   - 20 templates per page across 5 pages
 
 ## Quick Start

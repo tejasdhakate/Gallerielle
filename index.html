@@ -244,8 +244,17 @@
     }
     body:not(.dark) .pro-badge { background: #9e9ea7; }
     body.dark .pro-badge { background: #27272a; color: #d4d4d8; }
-    .meta-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .meta-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; font-size: 0.76rem; color: var(--muted); font-weight: 600; }
     .code-mono { font-family: var(--font-mono); font-size: 0.72rem; }
+    .zip-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+      padding: 3px 9px; border-radius: 999px; font-family: var(--font-sans);
+      font-size: 0.71rem; font-weight: 700; cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .zip-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .zip-btn:disabled { opacity: 0.6; cursor: wait; }
 
     /* Pagination */
     .pager-wrap {
@@ -458,8 +467,8 @@
         <button class="v-btn active" data-size="desktop">Desktop</button>
         <button class="v-btn" data-size="tablet">Tablet</button>
         <button class="v-btn" data-size="mobile">Mobile</button>
-        <a id="openDirectLink" href="#" target="_blank" class="v-btn primary">Open Full Page ↗</a>
-        <a id="downloadLink" href="#" download class="v-btn">Download HTML</a>
+        <a id="openDirectLink" href="#" target="_blank" class="v-btn">Open Full Page ↗</a>
+        <button id="downloadZipModalBtn" type="button" class="v-btn primary">↓ Download .zip</button>
         <button id="closeViewer" class="v-btn">✕ Close</button>
       </div>
     </div>
@@ -483,9 +492,163 @@
     const frame = document.getElementById('viewerFrame');
     const viewerTitle = document.getElementById('viewerTitle');
     const openDirect = document.getElementById('openDirectLink');
-    const downloadLink = document.getElementById('downloadLink');
+    const downloadZipModalBtn = document.getElementById('downloadZipModalBtn');
     const themeBtn = document.getElementById('themeToggle');
     const layoutSelect = document.getElementById('layoutSelect');
+
+    // Pure-JS PKZIP (STORE + CRC32) builder — zero external dependencies
+    const CRC_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipBlob(entries) {
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+      const now = new Date();
+      const dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+      const dosDate = ((((Math.max(1980, now.getFullYear()) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate())) & 0xFFFF;
+
+      for (const entry of entries) {
+        const nameBytes = enc.encode(entry.name);
+        const data = entry.data;
+        const crc = crc32(data);
+        const size = data.length;
+
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034B50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, dosTime, true);
+        lv.setUint16(12, dosDate, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        lh.set(nameBytes, 30);
+        localParts.push(lh, data);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014B50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, dosTime, true);
+        cv.setUint16(14, dosDate, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        centralParts.push(ch);
+
+        offset += lh.length + size;
+      }
+
+      let cdSize = 0;
+      for (const c of centralParts) cdSize += c.length;
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054B50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+    }
+
+    window.downloadTemplateZip = async function(idx, btnEl) {
+      const p = PORTFOLIOS.find(item => item.index === idx);
+      if (!p) return;
+      const origText = btnEl ? btnEl.textContent : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = 'Zipping…';
+      }
+      try {
+        const res = await fetch('templates/' + p.filename);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        let htmlText = await res.text();
+
+        const assetSet = new Set();
+        const re = /\.\.\/assets\/([^"'\s)]+)/g;
+        let m;
+        while ((m = re.exec(htmlText)) !== null) assetSet.add(m[1]);
+        htmlText = htmlText.replaceAll('../assets/', 'assets/');
+
+        const enc = new TextEncoder();
+        const entries = [
+          { name: 'index.html', data: enc.encode(htmlText) },
+          { name: 'README.txt', data: enc.encode(`Gallerielle Template #${p.code}\nName: ${p.name}\nRole: ${p.role}\nLayout: ${p.layoutName}\n\nOpen index.html in any browser or deploy this folder directly to Vercel / Netlify / GitHub Pages.\n`) }
+        ];
+
+        await Promise.all(Array.from(assetSet).map(async (file) => {
+          try {
+            const aRes = await fetch('assets/' + file);
+            if (aRes.ok) {
+              const buf = await aRes.arrayBuffer();
+              entries.push({ name: 'assets/' + file, data: new Uint8Array(buf) });
+            }
+          } catch (_) {}
+        }));
+
+        const blob = buildZipBlob(entries);
+        const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const zipName = `gallerielle-${p.code}-${slug}.zip`;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = zipName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+        if (btnEl) {
+          btnEl.textContent = '✓ Saved';
+          setTimeout(() => { btnEl.textContent = origText; btnEl.disabled = false; }, 1800);
+        }
+      } catch (err) {
+        if (btnEl) {
+          btnEl.textContent = origText;
+          btnEl.disabled = false;
+        }
+        if (location.protocol === 'file:') {
+          alert('To bundle templates + images into a .zip, open via Vercel or a local server (python -m http.server). Opening standalone HTML instead.');
+          window.open('templates/' + p.filename, '_blank');
+        } else {
+          alert('Could not create .zip bundle (' + err.message + ').');
+        }
+      }
+    };
 
     window.scrollEl = function(id, delta) {
       const el = document.getElementById(id);
@@ -553,6 +716,7 @@
               </div>
               <div style="display:flex;gap:6px;" onclick="event.stopPropagation()">
                 <button class="mini-btn accent" onclick="openPreview(${p.index})">Preview</button>
+                <button class="mini-btn" onclick="downloadTemplateZip(${p.index}, this)">↓ .zip</button>
                 <a class="mini-btn" href="templates/${p.filename}" target="_blank">Open ↗</a>
               </div>
             </div>
@@ -565,6 +729,7 @@
             </div>
             <div class="meta-right">
               <span class="code-mono">#${p.code}</span>
+              <button class="zip-btn" type="button" onclick="downloadTemplateZip(${p.index}, this)" title="Download ${p.name} template as .zip">↓ .zip</button>
             </div>
           </div>
         </article>
@@ -643,8 +808,7 @@
       frame.src = url;
       viewerTitle.textContent = `#${p.code} — ${p.name} (${p.role} · ${p.layoutName})`;
       openDirect.href = url;
-      downloadLink.href = url;
-      downloadLink.download = p.filename;
+      downloadZipModalBtn.onclick = () => downloadTemplateZip(p.index, downloadZipModalBtn);
     }
 
     document.getElementById('prevBtn').addEventListener('click', () => { currentIdx = (currentIdx - 1 + filtered.length) % filtered.length; loadCurrent(); });
