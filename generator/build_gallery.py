@@ -222,13 +222,13 @@ def main():
       font-family: var(--font-fancy); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em;
     }}
     .strip-track {{
-      display: flex; gap: 22px; overflow-x: auto; scroll-behavior: smooth;
-      scroll-snap-type: x mandatory; padding: 4px 2px 14px;
+      display: flex; gap: 22px; overflow-x: auto;
+      padding: 4px 2px 14px;
       scrollbar-width: thin; scrollbar-color: var(--border) transparent;
     }}
     .strip-track::-webkit-scrollbar {{ height: 6px; }}
     .strip-track::-webkit-scrollbar-thumb {{ background: var(--border); border-radius: 999px; }}
-    .strip-track .shot-card {{ flex: 0 0 315px; scroll-snap-align: start; }}
+    .strip-track .shot-card {{ flex: 0 0 315px; }}
 
     /* 4-Column Dribbble Shot Grid + Horizontal Line Mode */
     .grid {{
@@ -270,7 +270,8 @@ def main():
     .shot-frame:hover .shot-overlay {{ opacity: 1; }}
     .mini-btn {{
       background: #ffffff; color: #0d0c22; border: none; border-radius: 999px;
-      padding: 6px 12px; font-size: 0.75rem; font-weight: 700; cursor: pointer; text-decoration: none;
+      padding: 6px 11px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; white-space: nowrap; flex-shrink: 0;
     }}
     .mini-btn.accent {{ background: var(--accent); color: #ffffff; }}
 
@@ -954,20 +955,19 @@ def main():
     }});
     document.getElementById('searchInput').addEventListener('input', e => {{ searchTerm = e.target.value; applyFilters(); }});
 
-    // Render Featured 30 Architectures horizontal scroll line (300..310 + 100..110 + 000..010)
+    // Render Featured 30 Architectures horizontal scroll line (duplicated for seamless leftward loop)
     const featuredList = [...PORTFOLIOS.slice(300, 310), ...PORTFOLIOS.slice(100, 110), ...PORTFOLIOS.slice(0, 10)];
-    featuredStrip.innerHTML = featuredList.map(renderCard).join('');
+    featuredStrip.innerHTML = [...featuredList, ...featuredList].map(renderCard).join('');
     applyFilters();
 
-    // Slow automatic vertical scroll (pauses on hover, modal open, search focus, or manual wheel/touch)
+    // Smooth slow leftward (<-) auto-scroll ONLY on the featured horizontal strip
     const autoBtn = document.getElementById('autoScrollBtn');
     let autoEnabled = true;
-    let hoverPaused = false;
+    let stripHoverPaused = false;
     let manualPauseUntil = 0;
     let lastTs = 0;
-    let carryY = 0;
-    let bottomPauseUntil = 0;
-    const SPEED_PX_PER_SEC = 28;
+    let carryX = 0;
+    const SPEED_PX_PER_SEC = 34;
 
     function updateAutoBtn() {{
       autoBtn.textContent = autoEnabled ? '⏸ Auto-Scroll' : '▶ Auto-Scroll';
@@ -978,32 +978,33 @@ def main():
       updateAutoBtn();
     }});
 
-    [grid, featuredStrip].forEach(el => {{
-      el.addEventListener('mouseenter', () => {{ hoverPaused = true; }});
-      el.addEventListener('mouseleave', () => {{ hoverPaused = false; }});
-    }});
-    window.addEventListener('wheel', () => {{ manualPauseUntil = performance.now() + 2600; }}, {{ passive: true }});
-    window.addEventListener('touchstart', () => {{ manualPauseUntil = performance.now() + 3000; }}, {{ passive: true }});
+    const origScrollEl = window.scrollEl;
+    window.scrollEl = function(id, delta) {{
+      if (id === 'featuredStrip') manualPauseUntil = performance.now() + 1800;
+      origScrollEl(id, delta);
+    }};
+
+    featuredStrip.addEventListener('mouseenter', () => {{ stripHoverPaused = true; }});
+    featuredStrip.addEventListener('mouseleave', () => {{ stripHoverPaused = false; }});
+    featuredStrip.addEventListener('wheel', () => {{ manualPauseUntil = performance.now() + 2400; }}, {{ passive: true }});
+    featuredStrip.addEventListener('touchstart', () => {{ manualPauseUntil = performance.now() + 2800; }}, {{ passive: true }});
 
     function autoTick(ts) {{
       if (!lastTs) lastTs = ts;
       const dt = Math.min(0.05, (ts - lastTs) / 1000);
       lastTs = ts;
 
-      const searching = document.activeElement === document.getElementById('searchInput');
       const modalOpen = modal.classList.contains('open');
-      if (autoEnabled && !hoverPaused && !searching && !modalOpen && ts >= manualPauseUntil && ts >= bottomPauseUntil) {{
-        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        if (maxY > 20) {{
-          if (window.scrollY >= maxY - 2) {{
-            bottomPauseUntil = ts + 1400;
-            window.scrollTo({{ top: 0, behavior: 'instant' }});
-          }} else {{
-            carryY += SPEED_PX_PER_SEC * dt;
-            if (carryY >= 1) {{
-              const dy = Math.floor(carryY);
-              carryY -= dy;
-              window.scrollTo({{ top: Math.min(maxY, window.scrollY + dy), behavior: 'instant' }});
+      if (autoEnabled && !stripHoverPaused && !modalOpen && ts >= manualPauseUntil) {{
+        const half = featuredStrip.scrollWidth / 2;
+        if (half > featuredStrip.clientWidth) {{
+          carryX += SPEED_PX_PER_SEC * dt;
+          if (carryX >= 1) {{
+            const dx = Math.floor(carryX);
+            carryX -= dx;
+            featuredStrip.scrollLeft += dx;
+            if (featuredStrip.scrollLeft >= half) {{
+              featuredStrip.scrollLeft -= half;
             }}
           }}
         }}
