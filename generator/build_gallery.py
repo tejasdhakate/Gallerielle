@@ -390,7 +390,6 @@ def main():
         <input id="searchInput" type="search" placeholder="Search 500 templates: fintech, AI, real estate, gaming, food, store, dev..." />
       </div>
       <div class="nav-right">
-        <button id="autoScrollBtn" class="theme-btn" type="button" title="Toggle slow vertical auto-scroll">⏸ Auto-Scroll</button>
         <button id="themeToggle" class="theme-btn" type="button">🌙 Dark</button>
       </div>
     </div>
@@ -961,22 +960,11 @@ def main():
     applyFilters();
 
     // Smooth slow leftward (<-) auto-scroll ONLY on the featured horizontal strip
-    const autoBtn = document.getElementById('autoScrollBtn');
-    let autoEnabled = true;
     let stripHoverPaused = false;
     let manualPauseUntil = 0;
     let lastTs = 0;
     let carryX = 0;
     const SPEED_PX_PER_SEC = 34;
-
-    function updateAutoBtn() {{
-      autoBtn.textContent = autoEnabled ? '⏸ Auto-Scroll' : '▶ Auto-Scroll';
-    }}
-    autoBtn.addEventListener('click', () => {{
-      autoEnabled = !autoEnabled;
-      manualPauseUntil = 0;
-      updateAutoBtn();
-    }});
 
     const origScrollEl = window.scrollEl;
     window.scrollEl = function(id, delta) {{
@@ -995,7 +983,7 @@ def main():
       lastTs = ts;
 
       const modalOpen = modal.classList.contains('open');
-      if (autoEnabled && !stripHoverPaused && !modalOpen && ts >= manualPauseUntil) {{
+      if (!stripHoverPaused && !modalOpen && ts >= manualPauseUntil) {{
         const half = featuredStrip.scrollWidth / 2;
         if (half > featuredStrip.clientWidth) {{
           carryX += SPEED_PX_PER_SEC * dt;
