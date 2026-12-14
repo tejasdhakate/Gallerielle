@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gallerielle — 500 Portfolio &amp; Web Templates</title>
+  <title>Gallerielle — Curated Website Templates</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -260,11 +260,10 @@
 
     /* Pagination */
     .pager-wrap {
-      max-width: 1520px; margin: 12px auto 64px; padding: 20px 32px 0;
+      max-width: 1520px; margin: 12px auto 64px; padding: 24px 32px 0;
       border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+      display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap;
     }
-    .pager-info { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
     .pager-btns { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .pg-btn {
       min-width: 38px; height: 38px; padding: 0 13px; border-radius: 10px;
@@ -345,7 +344,7 @@
       </a>
       <div class="search-wrap">
         <span style="opacity:0.55;">🔍</span>
-        <input id="searchInput" type="search" placeholder="Search 500 templates: fintech, AI, real estate, gaming, food, store, dev..." />
+        <input id="searchInput" type="search" placeholder="Search templates, styles, industries..." />
       </div>
       <div class="nav-right">
         <button id="themeToggle" class="theme-btn" type="button">🌙 Dark</button>
@@ -355,10 +354,8 @@
 
   <section id="subheadTop" class="subhead">
     <div>
-      <h1>Gallerielle <em>500</em> Templates</h1>
-      <p>500 unique websites across 30 architectural systems: FinTech, AI, Real Estate, Shopping, Ads, Dev, Medical, Gaming, Culinary &amp; More</p>
+      <h1>Curated <em>Templates</em></h1>
     </div>
-    <span id="resultCount" class="sub-count">Showing 1–20 of 500 · Page 1 / 25</span>
   </section>
 
   <section class="toolbar">
@@ -416,8 +413,8 @@
         <button class="vt-btn active" id="viewGridBtn" type="button">Grid</button>
         <button class="vt-btn" id="viewLineBtn" type="button">Horizontal Line</button>
       </div>
-      <select id="layoutSelect" class="arch-select" aria-label="Filter by layout architecture">
-        <option value="all">All 30 Architectures</option>
+      <select id="layoutSelect" class="arch-select" aria-label="Filter by layout style">
+        <option value="all">All Styles</option>
         <option value="fintech-vault">FinTech Vault</option>
         <option value="ai-agent-studio">AI Copilot Lab</option>
         <option value="edtech-academy">EdTech Academy</option>
@@ -452,9 +449,9 @@
     </div>
   </section>
 
-  <section class="strip-section" aria-label="Featured horizontal scroll line">
+  <section class="strip-section" aria-label="Featured templates">
     <div class="strip-head">
-      <h2>Featured 30 Architectures</h2>
+      <h2>Featured</h2>
       <div style="display:flex;gap:6px;">
         <button class="scroll-arrow" type="button" onclick="scrollEl('featuredStrip', -680)" aria-label="Scroll featured left">‹</button>
         <button class="scroll-arrow" type="button" onclick="scrollEl('featuredStrip', 680)" aria-label="Scroll featured right">›</button>
@@ -466,7 +463,6 @@
   <main id="galleryGrid" class="grid"></main>
 
   <nav id="paginationBar" class="pager-wrap" aria-label="Template pages">
-    <span id="pagerInfo" class="pager-info"></span>
     <div id="pagerBtns" class="pager-btns"></div>
   </nav>
 
@@ -534,8 +530,6 @@
 
     const grid = document.getElementById('galleryGrid');
     const featuredStrip = document.getElementById('featuredStrip');
-    const countEl = document.getElementById('resultCount');
-    const pagerInfo = document.getElementById('pagerInfo');
     const pagerBtns = document.getElementById('pagerBtns');
     const modal = document.getElementById('viewerModal');
     const frame = document.getElementById('viewerFrame');
@@ -753,9 +747,9 @@
         <article class="shot-card">
           <div class="shot-frame" onclick="openPreview(${p.index})" style="background:${pal.bg};">
             <div class="shot-bg-fallback" style="background:linear-gradient(160deg, ${pal.bg}, ${pal.surface2});color:${pal.text};">
-              <span style="font-family:var(--font-mono);font-size:0.68rem;opacity:0.65;">#${p.code} · ${p.layoutName}</span>
+              <span style="font-family:var(--font-mono);font-size:0.68rem;opacity:0.65;">${p.layoutName}</span>
               <div style="font-family:var(--font-fancy);font-size:1.3rem;font-weight:700;">${p.name}</div>
-              <span style="font-size:0.74rem;opacity:0.7;">Loading live preview…</span>
+              <span></span>
             </div>
             <iframe class="shot-iframe" data-src="templates/${p.filename}" scrolling="no" tabindex="-1" title="${p.name} preview"></iframe>
             <div class="shot-overlay">
@@ -777,7 +771,6 @@
               <span class="pro-badge">${p.layoutName}</span>
             </div>
             <div class="meta-right">
-              <span class="code-mono">#${p.code}</span>
               <button class="zip-btn" type="button" onclick="downloadTemplateZip(${p.index}, this)" title="Download ${p.name} template as .zip">↓ .zip</button>
             </div>
           </div>
@@ -796,40 +789,26 @@
       const slice = filtered.slice(start, end);
 
       if (total === 0) {
-        countEl.textContent = '0 templates';
-        grid.innerHTML = '<div style="grid-column:1/-1;padding:64px 20px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:14px;">No templates match your filter. Try clearing search or choosing Discover.</div>';
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:64px 20px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:14px;">No templates match your filter.</div>';
       } else {
-        countEl.textContent = `Showing ${start + 1}–${end} of ${total} · Page ${currentPage} / ${totalPages}`;
         grid.innerHTML = slice.map(renderCard).join('');
         scaleIframes();
         document.querySelectorAll('.shot-frame').forEach(el => observer.observe(el));
       }
 
-      renderPagination(total, totalPages, start, end);
+      renderPagination(total, totalPages);
     }
 
-    function renderPagination(total, totalPages, start, end) {
+    function renderPagination(total, totalPages) {
       if (total === 0) {
-        pagerInfo.textContent = '';
         pagerBtns.innerHTML = '';
         return;
       }
-      pagerInfo.textContent = `Page ${currentPage} of ${totalPages} (${start + 1}–${end} of ${total})`;
       let btns = `<button class="pg-btn" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>← Prev</button>`;
-      const pages = [];
-      for (let i = 1; i <= totalPages; i++) {
-        if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
-          pages.push(i);
-        } else if (pages[pages.length - 1] !== '...') {
-          pages.push('...');
-        }
-      }
-      for (const p of pages) {
-        if (p === '...') {
-          btns += `<span style="padding:0 6px;color:var(--muted);">…</span>`;
-        } else {
-          btns += `<button class="pg-btn ${p === currentPage ? 'active' : ''}" onclick="goPage(${p})">${p}</button>`;
-        }
+      const winStart = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+      const winEnd = Math.min(totalPages, winStart + 4);
+      for (let i = winStart; i <= winEnd; i++) {
+        btns += `<button class="pg-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
       }
       btns += `<button class="pg-btn" onclick="goPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>Next →</button>`;
       pagerBtns.innerHTML = btns;
@@ -867,7 +846,7 @@
       const p = filtered[currentIdx] || PORTFOLIOS[0];
       const url = 'templates/' + p.filename;
       frame.src = url;
-      viewerTitle.textContent = `#${p.code} — ${p.name} (${p.role} · ${p.layoutName})`;
+      viewerTitle.textContent = `${p.name} — ${p.role} (${p.layoutName})`;
       openDirect.href = url;
       downloadZipModalBtn.onclick = () => downloadTemplateZip(p.index, downloadZipModalBtn);
     }
