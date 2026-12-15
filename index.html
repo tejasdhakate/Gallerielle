@@ -375,19 +375,23 @@
     .pro-badge.pro-plus { background: #0d0c22; color: #fff; }
     body.dark .pro-badge { background: #27272a; color: #d4d4d8; }
     body.dark .pro-badge.pro-plus { background: #fafafa; color: #09090b; }
-    .meta-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .meta-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .stat-metric {
+      display: inline-flex; align-items: center; gap: 3px; color: var(--muted); font-size: 0.73rem; font-weight: 600;
+    }
     .like-icon-btn {
       border: none; background: transparent; color: var(--muted); cursor: pointer;
-      display: inline-flex; align-items: center; padding: 3px; border-radius: 6px; transition: color 0.15s;
+      display: inline-flex; align-items: center; gap: 3px; padding: 2px 3px; border-radius: 6px;
+      font-family: var(--font-sans); font-size: 0.73rem; font-weight: 600; transition: color 0.15s;
     }
     .like-icon-btn:hover, .like-icon-btn.liked { color: var(--accent); }
     .like-icon-btn.liked svg { fill: var(--accent); stroke: var(--accent); }
     .code-mono { font-family: var(--font-mono); font-size: 0.72rem; }
     .zip-btn {
-      display: inline-flex; align-items: center; gap: 4px;
+      display: inline-flex; align-items: center; gap: 3px;
       border: 1px solid var(--border); background: var(--surface2); color: var(--text);
-      padding: 3px 9px; border-radius: 999px; font-family: var(--font-sans);
-      font-size: 0.71rem; font-weight: 700; cursor: pointer;
+      padding: 3px 8px; border-radius: 999px; font-family: var(--font-sans);
+      font-size: 0.7rem; font-weight: 700; cursor: pointer;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
     .zip-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -813,7 +817,93 @@
     const PAGE_SIZE = 20;
     let activeCat = 'all', activeLayout = 'all', searchTerm = '', searchScope = 'all';
     let filtered = [...PORTFOLIOS], currentIdx = 0, currentPage = 1;
+
+    const STATS_MAP = {};
+    let statsConnected = false;
     const likedSet = new Set();
+    const viewedSessionSet = new Set();
+    try {
+      JSON.parse(localStorage.getItem('gallerielle-liked-ids') || '[]').forEach(c => likedSet.add(String(c)));
+    } catch (_) {}
+    try {
+      JSON.parse(sessionStorage.getItem('gallerielle-viewed-ids') || '[]').forEach(c => viewedSessionSet.add(String(c)));
+    } catch (_) {}
+    try {
+      const cached = JSON.parse(localStorage.getItem('gallerielle-local-stats') || '{}');
+      Object.assign(STATS_MAP, cached);
+    } catch (_) {}
+
+    function fmtStat(n) {
+      const v = Math.max(0, Number(n) || 0);
+      if (v >= 1000) return (v / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+      return String(v);
+    }
+
+    function getStats(code) {
+      return STATS_MAP[code] || { likes: 0, views: 0, downloads: 0 };
+    }
+
+    function refreshStatNodes(onlyCode) {
+      const sel = onlyCode ? `[data-stat-code="${onlyCode}"]` : '[data-stat-code]';
+      document.querySelectorAll(sel).forEach(el => {
+        const c = el.dataset.statCode;
+        const m = el.dataset.statMetric;
+        el.textContent = fmtStat(getStats(c)[m]);
+      });
+    }
+
+    async function hydrateStats() {
+      if (location.protocol === 'file:') return;
+      try {
+        const res = await fetch('/api/stats', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.connected) {
+          statsConnected = true;
+          Object.keys(STATS_MAP).forEach(k => delete STATS_MAP[k]);
+          Object.assign(STATS_MAP, data.stats || {});
+          refreshStatNodes();
+        }
+      } catch (_) {}
+    }
+
+    async function trackStatEvent(code, eventName) {
+      const cur = STATS_MAP[code] ? { ...STATS_MAP[code] } : { likes: 0, views: 0, downloads: 0 };
+      if (eventName === 'view') cur.views += 1;
+      else if (eventName === 'download') cur.downloads += 1;
+      else if (eventName === 'like') cur.likes += 1;
+      else if (eventName === 'unlike') cur.likes = Math.max(0, cur.likes - 1);
+      STATS_MAP[code] = cur;
+      refreshStatNodes(code);
+      if (!statsConnected) {
+        try { localStorage.setItem('gallerielle-local-stats', JSON.stringify(STATS_MAP)); } catch (_) {}
+      }
+      if (location.protocol === 'file:') return;
+      try {
+        const res = await fetch('/api/stats', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({ id: code, event: eventName }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.connected && data.metric) {
+            statsConnected = true;
+            if (!STATS_MAP[code]) STATS_MAP[code] = { likes: 0, views: 0, downloads: 0 };
+            STATS_MAP[code][data.metric] = Number(data.value) || 0;
+            refreshStatNodes(code);
+          }
+        }
+      } catch (_) {}
+    }
+
+    window.recordView = function(code) {
+      if (viewedSessionSet.has(code)) return;
+      viewedSessionSet.add(code);
+      try { sessionStorage.setItem('gallerielle-viewed-ids', JSON.stringify([...viewedSessionSet])); } catch (_) {}
+      trackStatEvent(code, 'view');
+    };
 
     window.navFilterCat = function(cat, e) {
       if (e) e.preventDefault();
@@ -830,13 +920,16 @@
       if (strip) strip.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
-    window.toggleLikeShot = function(idx, btn, e) {
+    window.toggleLikeShot = function(code, btn, e) {
       if (e) e.stopPropagation();
-      if (likedSet.has(idx)) likedSet.delete(idx);
-      else likedSet.add(idx);
-      document.querySelectorAll(`[data-like-idx="${idx}"]`).forEach(el => {
-        el.classList.toggle('liked', likedSet.has(idx));
+      const willLike = !likedSet.has(code);
+      if (willLike) likedSet.add(code);
+      else likedSet.delete(code);
+      try { localStorage.setItem('gallerielle-liked-ids', JSON.stringify([...likedSet])); } catch (_) {}
+      document.querySelectorAll(`[data-like-code="${code}"]`).forEach(el => {
+        el.classList.toggle('liked', willLike);
       });
+      trackStatEvent(code, willLike ? 'like' : 'unlike');
     };
 
     const grid = document.getElementById('galleryGrid');
@@ -942,10 +1035,11 @@
     window.downloadTemplateZip = async function(idx, btnEl) {
       const p = PORTFOLIOS.find(item => item.index === idx);
       if (!p) return;
-      const origText = btnEl ? btnEl.textContent : '';
+      const origHTML = btnEl ? btnEl.innerHTML : '';
+      const isCardZipBtn = btnEl && btnEl.classList.contains('zip-btn');
       if (btnEl) {
         btnEl.disabled = true;
-        btnEl.textContent = 'Zipping…';
+        btnEl.textContent = isCardZipBtn ? '…' : 'Zipping…';
       }
       try {
         const res = await fetch('templates/' + p.filename);
@@ -987,12 +1081,20 @@
         setTimeout(() => URL.revokeObjectURL(url), 4000);
 
         if (btnEl) {
-          btnEl.textContent = '✓ Saved';
-          setTimeout(() => { btnEl.textContent = origText; btnEl.disabled = false; }, 1800);
+          btnEl.textContent = isCardZipBtn ? '✓' : '✓ Saved';
+          setTimeout(() => {
+            if (isCardZipBtn) {
+              btnEl.innerHTML = `↓ <span data-stat-code="${p.code}" data-stat-metric="downloads">${fmtStat(getStats(p.code).downloads)}</span>`;
+            } else {
+              btnEl.innerHTML = origHTML;
+            }
+            btnEl.disabled = false;
+          }, 1800);
         }
+        trackStatEvent(p.code, 'download');
       } catch (err) {
         if (btnEl) {
-          btnEl.textContent = origText;
+          btnEl.innerHTML = origHTML;
           btnEl.disabled = false;
         }
         if (location.protocol === 'file:') {
@@ -1075,8 +1177,9 @@
 
     function renderCard(p) {
       const pal = p.palette;
-      const isLiked = likedSet.has(p.index);
+      const isLiked = likedSet.has(p.code);
       const isProPlus = p.tone === 'dark';
+      const st = getStats(p.code);
       return `
         <article class="shot-card">
           <div class="shot-frame" onclick="openPreview(${p.index})" style="background:${pal.bg};">
@@ -1098,7 +1201,7 @@
                 <button class="ov-circle-btn" type="button" onclick="downloadTemplateZip(${p.index}, this)" title="Download .zip" aria-label="Download template zip">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 </button>
-                <a class="ov-circle-btn" href="templates/${p.filename}" target="_blank" title="Open full page" aria-label="Open full page">
+                <a class="ov-circle-btn" href="templates/${p.filename}" target="_blank" onclick="recordView('${p.code}')" title="Open full page" aria-label="Open full page">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </div>
@@ -1111,10 +1214,15 @@
               <span class="pro-badge ${isProPlus ? 'pro-plus' : ''}" title="${p.layoutName}">${isProPlus ? 'PRO+' : 'PRO'}</span>
             </div>
             <div class="meta-right">
-              <button class="like-icon-btn ${isLiked ? 'liked' : ''}" data-like-idx="${p.index}" type="button" onclick="toggleLikeShot(${p.index}, this, event)" title="Save / Like" aria-label="Like template">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <button class="like-icon-btn ${isLiked ? 'liked' : ''}" data-like-code="${p.code}" type="button" onclick="toggleLikeShot('${p.code}', this, event)" title="Like template" aria-label="Like template">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span data-stat-code="${p.code}" data-stat-metric="likes">${fmtStat(st.likes)}</span>
               </button>
-              <button class="zip-btn" type="button" onclick="downloadTemplateZip(${p.index}, this)" title="Download ${p.name} template as .zip">↓ .zip</button>
+              <span class="stat-metric" title="Views">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span data-stat-code="${p.code}" data-stat-metric="views">${fmtStat(st.views)}</span>
+              </span>
+              <button class="zip-btn" type="button" onclick="downloadTemplateZip(${p.index}, this)" title="Download ${p.name} (.zip)">↓ <span data-stat-code="${p.code}" data-stat-metric="downloads">${fmtStat(st.downloads)}</span></button>
             </div>
           </div>
         </article>
@@ -1215,7 +1323,9 @@
       frame.src = url;
       viewerTitle.textContent = `${p.name} — ${p.role} (${p.layoutName})`;
       openDirect.href = url;
+      openDirect.onclick = () => recordView(p.code);
       downloadZipModalBtn.onclick = () => downloadTemplateZip(p.index, downloadZipModalBtn);
+      recordView(p.code);
     }
 
     document.getElementById('prevBtn').addEventListener('click', () => { currentIdx = (currentIdx - 1 + viewerList.length) % viewerList.length; loadCurrent(); });
@@ -1248,15 +1358,18 @@
           layoutSelect.value = 'all';
         }
         applyFilters();
+    hydrateStats();
       });
     });
     layoutSelect.addEventListener('change', e => {
       activeLayout = e.target.value;
       applyFilters();
+    hydrateStats();
     });
     document.getElementById('searchInput').addEventListener('input', e => { searchTerm = e.target.value; applyFilters(); });
     document.getElementById('searchSubmitBtn').addEventListener('click', () => {
       applyFilters();
+    hydrateStats();
       document.getElementById('galleryGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
@@ -1276,6 +1389,7 @@
         scopeLabel.textContent = opt.textContent;
         scopeWrap.classList.remove('open');
         applyFilters();
+    hydrateStats();
       });
     });
 
@@ -1375,6 +1489,7 @@
       if (searchBox) searchBox.value = initQuery;
     }
     applyFilters();
+    hydrateStats();
 
     // Smooth slow leftward (<-) auto-scroll ONLY on the featured horizontal strip
     let stripHoverPaused = false;
