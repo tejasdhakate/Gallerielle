@@ -586,6 +586,82 @@ def main():
     .v-btn.active {{ background: var(--text); color: var(--bg); border-color: var(--text); }}
     .v-btn.primary {{ background: var(--accent); color: #fff; border-color: var(--accent); }}
     #subheadTop, #categoryFilters, #featuredStrip, #galleryGrid {{ scroll-margin-top: 88px; }}
+
+    .nav-login-btn {{
+      border: none; background: transparent; color: var(--text); font-family: var(--font-sans);
+      font-size: 0.85rem; font-weight: 600; padding: 8px 12px; border-radius: 999px;
+      cursor: pointer; white-space: nowrap; transition: color 0.15s;
+    }}
+    .nav-login-btn:hover {{ color: var(--accent); }}
+    .user-pill {{
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 8px 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      white-space: nowrap;
+    }}
+    .user-avatar-dot {{
+      width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-size: 0.72rem; font-weight: 700; flex-shrink: 0;
+    }}
+    .logout-chip {{
+      border: none; background: var(--bg); color: var(--muted); border-radius: 999px;
+      padding: 4px 10px; font-family: var(--font-sans); font-size: 0.74rem; font-weight: 700;
+      cursor: pointer; border: 1px solid var(--border); transition: color 0.15s, border-color 0.15s;
+    }}
+    .logout-chip:hover {{ color: var(--accent); border-color: var(--accent); }}
+    @media (max-width: 440px) {{ .nav-login-btn {{ display: none; }} }}
+
+    /* Free Account Gate Modal for Downloads */
+    .auth-modal {{
+      position: fixed; inset: 0; background: rgba(13, 12, 34, 0.74); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; z-index: 130; padding: 18px;
+    }}
+    .auth-modal.open {{ display: flex; }}
+    .auth-dialog {{
+      width: 100%; max-width: 430px; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 22px; padding: 26px 26px 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+    }}
+    .auth-top {{ display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }}
+    .auth-title {{ font-family: var(--font-fancy); font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }}
+    .auth-sub {{ margin-top: 6px; font-size: 0.86rem; color: var(--muted); line-height: 1.45; }}
+    .auth-notice {{
+      margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 0.81rem; font-weight: 600;
+      background: #fdf4f8; color: #9d174d; border: 1px solid rgba(234, 76, 137, 0.22);
+    }}
+    body.dark .auth-notice {{ background: rgba(234, 76, 137, 0.14); color: #fbcfe8; }}
+    .auth-tabs {{
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 16px 0 14px;
+      background: var(--surface2); padding: 4px; border-radius: 12px; border: 1px solid var(--border);
+    }}
+    .auth-tab {{
+      border: none; background: transparent; color: var(--muted); padding: 8px 10px;
+      border-radius: 9px; font-family: var(--font-sans); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }}
+    .auth-tab.active {{ background: var(--bg); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }}
+    .auth-form {{ display: flex; flex-direction: column; gap: 12px; }}
+    .auth-field label {{
+      display: block; font-size: 0.76rem; font-weight: 700; color: var(--text);
+      margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em;
+    }}
+    .auth-field input {{
+      width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px 13px; font-family: var(--font-sans); font-size: 0.88rem; outline: none;
+    }}
+    .auth-field input:focus {{ background: var(--bg); border-color: var(--accent); }}
+    .auth-err {{
+      display: none; padding: 9px 12px; border-radius: 10px; font-size: 0.81rem; font-weight: 600;
+      background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
+    }}
+    .auth-err.show {{ display: block; }}
+    body.dark .auth-err {{ background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }}
+    .auth-submit {{
+      margin-top: 4px; width: 100%; border: none; background: var(--accent); color: #fff;
+      padding: 11px 16px; border-radius: 999px; font-family: var(--font-sans);
+      font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: opacity 0.15s;
+    }}
+    .auth-submit:hover {{ opacity: 0.92; }}
+    .auth-submit:disabled {{ opacity: 0.6; cursor: wait; }}
   </style>
 </head>
 <body>
@@ -664,10 +740,14 @@ def main():
       </div>
       <div class="nav-right">
         <button id="themeToggle" class="theme-btn" type="button">🌙 Dark</button>
-        <a href="pages/hire-talent.html" class="cta-dark-btn">Get Started</a>
+        <div id="authNavSlot" style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="nav-login-btn" onclick="openAuthModal('login')">Log in</button>
+          <button type="button" class="cta-dark-btn" onclick="openAuthModal('signup')">Sign up</button>
+        </div>
       </div>
     </div>
     <div id="mobileNavDrawer" class="mobile-drawer" aria-label="Mobile menu">
+      <a href="#auth" onclick="openAuthModal('signup', event)">Create Account / Log in</a>
       <a href="pages/for-designers.html">For designers</a>
       <a href="pages/hire-talent.html">Hire talent</a>
       <a href="pages/inspiration.html">Inspiration</a>
@@ -681,7 +761,7 @@ def main():
   <div id="promoWrap" class="promo-wrap">
     <div class="promo-banner">
       <span>🏷️</span>
-      <span>Curated portfolio &amp; brand websites with live device previews and instant downloads.</span>
+      <span>Every template preview is completely free — create a free account to unlock instant <strong>.zip</strong> downloads.</span>
       <a href="pages/inspiration.html" class="promo-cta">Explore Styles</a>
       <button id="dismissPromo" class="promo-close" type="button" aria-label="Dismiss announcement">✕</button>
     </div>
@@ -873,11 +953,184 @@ def main():
     </div>
   </div>
 
+  <div id="authModal" class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-dialog">
+      <div class="auth-top">
+        <div>
+          <h2 class="auth-title" id="authModalTitle">Create free account</h2>
+          <p class="auth-sub" id="authSubtitle">Unlock instant template downloads across every design style.</p>
+        </div>
+        <button id="closeAuthModal" type="button" class="v-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="authNotice" class="auth-notice" style="display:none;"></div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="authTabSignup" class="auth-tab active" onclick="switchAuthMode('signup')">Create Account</button>
+        <button type="button" id="authTabLogin" class="auth-tab" onclick="switchAuthMode('login')">Log in</button>
+      </div>
+      <form id="authForm" class="auth-form">
+        <div class="auth-field" id="authNameWrap">
+          <label for="authName">Full Name</label>
+          <input id="authName" type="text" autocomplete="name" placeholder="Your name" />
+        </div>
+        <div class="auth-field">
+          <label for="authEmail">Email Address</label>
+          <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
+        </div>
+        <div class="auth-field">
+          <label for="authPassword">Password</label>
+          <input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimum 6 characters" />
+        </div>
+        <div id="authErr" class="auth-err"></div>
+        <button id="authSubmitBtn" type="submit" class="auth-submit">Create Free Account</button>
+      </form>
+    </div>
+  </div>
+
   <script>
     const PORTFOLIOS = {manifest_json};
     const PAGE_SIZE = 20;
     let activeCat = 'all', activeLayout = 'all', searchTerm = '', searchScope = 'all';
     let filtered = [...PORTFOLIOS], currentIdx = 0, currentPage = 1;
+
+    let currentUser = null;
+    let authMode = 'signup';
+    let pendingDownload = null;
+    const authModal = document.getElementById('authModal');
+    const authNavSlot = document.getElementById('authNavSlot');
+    const authErr = document.getElementById('authErr');
+    const authNotice = document.getElementById('authNotice');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authNameInput = document.getElementById('authName');
+    const authEmailInput = document.getElementById('authEmail');
+    const authPassInput = document.getElementById('authPassword');
+
+    function renderAuthNav() {{
+      if (currentUser && currentUser.name) {{
+        const first = currentUser.name.split(' ')[0];
+        const initial = currentUser.name.trim().charAt(0).toUpperCase() || 'U';
+        authNavSlot.innerHTML = `
+          <div class="user-pill" title="${{currentUser.email}}">
+            <span class="user-avatar-dot">${{initial}}</span>
+            <span>${{first}}</span>
+            <button type="button" class="logout-chip" onclick="logoutUser()">Sign out</button>
+          </div>
+        `;
+      }} else {{
+        authNavSlot.innerHTML = `
+          <button type="button" class="nav-login-btn" onclick="openAuthModal('login')">Log in</button>
+          <button type="button" class="cta-dark-btn" onclick="openAuthModal('signup')">Sign up</button>
+        `;
+      }}
+    }}
+
+    window.switchAuthMode = function(mode) {{
+      authMode = mode;
+      const isSignup = mode === 'signup';
+      document.getElementById('authTabSignup').classList.toggle('active', isSignup);
+      document.getElementById('authTabLogin').classList.toggle('active', !isSignup);
+      document.getElementById('authNameWrap').style.display = isSignup ? '' : 'none';
+      authNameInput.required = isSignup;
+      document.getElementById('authModalTitle').textContent = isSignup ? 'Create free account' : 'Welcome back';
+      document.getElementById('authSubtitle').textContent = isSignup
+        ? 'Unlock instant template downloads across every design style.'
+        : 'Sign in to continue downloading template packages.';
+      authSubmitBtn.textContent = isSignup ? 'Create Free Account' : 'Log in';
+      authErr.classList.remove('show');
+    }};
+
+    window.openAuthModal = function(mode, e, noticeText) {{
+      if (e) e.preventDefault();
+      if (mobileDrawer) mobileDrawer.classList.remove('open');
+      switchAuthMode(mode || 'signup');
+      if (noticeText) {{
+        authNotice.textContent = noticeText;
+        authNotice.style.display = 'block';
+      }} else {{
+        authNotice.style.display = 'none';
+      }}
+      authModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => {{
+        (authMode === 'signup' ? authNameInput : authEmailInput).focus();
+      }}, 80);
+    }};
+
+    window.closeAuthModal = function() {{
+      authModal.classList.remove('open');
+      if (!modal.classList.contains('open')) document.body.style.overflow = '';
+    }};
+
+    async function hydrateAuth() {{
+      if (location.protocol === 'file:') return;
+      try {{
+        const res = await fetch('/api/auth', {{ cache: 'no-store' }});
+        if (!res.ok) return;
+        const data = await res.json();
+        currentUser = data && data.authenticated ? data.user : null;
+        renderAuthNav();
+      }} catch (_) {{}}
+    }}
+
+    window.logoutUser = async function() {{
+      try {{
+        await fetch('/api/auth', {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify({{ action: 'logout' }}),
+        }});
+      }} catch (_) {{}}
+      currentUser = null;
+      renderAuthNav();
+    }};
+
+    document.getElementById('closeAuthModal').addEventListener('click', () => {{
+      pendingDownload = null;
+      closeAuthModal();
+    }});
+    authModal.addEventListener('click', e => {{
+      if (e.target === authModal) {{
+        pendingDownload = null;
+        closeAuthModal();
+      }}
+    }});
+
+    document.getElementById('authForm').addEventListener('submit', async e => {{
+      e.preventDefault();
+      authErr.classList.remove('show');
+      authSubmitBtn.disabled = true;
+      authSubmitBtn.textContent = authMode === 'signup' ? 'Creating account…' : 'Signing in…';
+      try {{
+        const payload = {{
+          action: authMode,
+          name: authNameInput.value.trim(),
+          email: authEmailInput.value.trim(),
+          password: authPassInput.value,
+        }};
+        const res = await fetch('/api/auth', {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify(payload),
+        }});
+        const data = await res.json();
+        if (!res.ok || !data.authenticated) {{
+          throw new Error((data && data.error) || 'Could not sign in. Please try again.');
+        }}
+        currentUser = data.user;
+        renderAuthNav();
+        const queued = pendingDownload;
+        pendingDownload = null;
+        closeAuthModal();
+        if (queued) {{
+          window.downloadTemplateZip(queued.idx, queued.btnEl);
+        }}
+      }} catch (err) {{
+        authErr.textContent = err.message || 'Authentication failed.';
+        authErr.classList.add('show');
+      }} finally {{
+        authSubmitBtn.disabled = false;
+        authSubmitBtn.textContent = authMode === 'signup' ? 'Create Free Account' : 'Log in';
+      }}
+    }});
 
     const STATS_MAP = {{}};
     let statsConnected = false;
@@ -1096,6 +1349,11 @@ def main():
     window.downloadTemplateZip = async function(idx, btnEl) {{
       const p = PORTFOLIOS.find(item => item.index === idx);
       if (!p) return;
+      if (!currentUser && location.protocol !== 'file:') {{
+        pendingDownload = {{ idx, btnEl }};
+        openAuthModal('signup', null, `Free previews are open to everyone. Create a free account to download "${{p.name}}".`);
+        return;
+      }}
       const origHTML = btnEl ? btnEl.innerHTML : '';
       const isCardZipBtn = btnEl && btnEl.classList.contains('zip-btn');
       if (btnEl) {{
@@ -1393,6 +1651,7 @@ def main():
     document.getElementById('nextBtn').addEventListener('click', () => {{ currentIdx = (currentIdx + 1) % viewerList.length; loadCurrent(); }});
     document.getElementById('closeViewer').addEventListener('click', () => {{ modal.classList.remove('open'); frame.src = 'about:blank'; document.body.style.overflow = ''; }});
     document.addEventListener('keydown', e => {{
+      if (e.key === 'Escape' && authModal.classList.contains('open')) {{ pendingDownload = null; closeAuthModal(); return; }}
       if (!modal.classList.contains('open')) return;
       if (e.key === 'Escape') document.getElementById('closeViewer').click();
       if (e.key === 'ArrowRight') document.getElementById('nextBtn').click();
@@ -1554,6 +1813,7 @@ def main():
     }}
     applyFilters();
     syncLayoutLabel();
+    hydrateAuth();
     hydrateStats();
 
     // Smooth slow leftward (<-) auto-scroll ONLY on the featured horizontal strip

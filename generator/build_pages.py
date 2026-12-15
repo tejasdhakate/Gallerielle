@@ -882,6 +882,10 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
                   <input id="faqSearch" class="field-input" type="search" placeholder="Search support answers..." />
                   <div id="supportFaqList" class="faq-list" style="margin-top:6px;">
                     <details class="faq-item">
+                      <summary>Do I need an account to preview or download templates?</summary>
+                      <p>All live previews across Desktop, Tablet, and Mobile views are completely free without an account. Creating a free Gallerielle account takes seconds and unlocks instant template downloads.</p>
+                    </details>
+                    <details class="faq-item">
                       <summary>How can I customize text, colors, and photos after downloading?</summary>
                       <p>Each downloaded template package includes clean layout files and bundled photography ready for you to swap in your brand name, portrait, project stories, and colors before publishing.</p>
                     </details>
@@ -929,12 +933,12 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
             f"""
             <div class="grid-2">
               <div class="card">
-                <h3>Privacy &amp; Direct Inquiries</h3>
-                <p>Gallerielle requires no account sign-up and collects no personal profile data when browsing or downloading templates. Information shared when emailing <strong>{CONTACT_EMAIL}</strong> is used solely to respond to your message.</p>
+                <h3>Account &amp; Direct Inquiries</h3>
+                <p>Browsing and previewing templates require no account. When you create a free account to download templates, only your name, email address, and securely protected login credentials are stored. Information shared when emailing <strong>{CONTACT_EMAIL}</strong> is used solely to respond to your message.</p>
               </div>
               <div class="card">
                 <h3>Cookie Information</h3>
-                <p>Gallerielle uses only essential functional cookies for smooth site navigation and display preferences, along with aggregate traffic metrics to monitor overall site performance. No third-party advertising cookies or cross-site tracking profiles are used.</p>
+                <p>Gallerielle uses only essential session cookies to keep you signed in securely, remember display preferences, and gather aggregate traffic metrics. No third-party advertising cookies or cross-site tracking profiles are used.</p>
               </div>
             </div>
             """,

@@ -1,48 +1,6 @@
+const { getRedisConfig, redisCmd, readJsonBody } = require('./_redis');
+
 const HASH_KEY = 'gallerielle:stats';
-
-function getRedisConfig() {
-  let url =
-    process.env.UPSTASH_REDIS_REST_URL ||
-    process.env.KV_REST_API_URL ||
-    '';
-  let token =
-    process.env.UPSTASH_REDIS_REST_TOKEN ||
-    process.env.KV_REST_API_TOKEN ||
-    '';
-  if (!url || !token) {
-    for (const [key, val] of Object.entries(process.env)) {
-      if (!val) continue;
-      if (key.endsWith('_REDIS_REST_URL') || key.endsWith('_KV_REST_API_URL')) {
-        const prefix = key.replace(/_URL$/, '');
-        const tok = process.env[`${prefix}_TOKEN`];
-        if (tok) {
-          url = val;
-          token = tok;
-          break;
-        }
-      }
-    }
-  }
-  if (!url || !token) return null;
-  return { url: url.replace(/\/$/, ''), token };
-}
-
-async function redisCmd(cfg, args) {
-  const res = await fetch(cfg.url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${cfg.token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(args),
-  });
-  if (!res.ok) {
-    throw new Error(`Redis HTTP ${res.status}`);
-  }
-  const data = await res.json();
-  if (data.error) throw new Error(data.error);
-  return data.result;
-}
 
 function parseHashArray(arr) {
   const out = {};
@@ -77,16 +35,12 @@ module.exports = async function handler(req, res) {
   }
 
   if (req.method === 'POST') {
-    let body = req.body;
-    if (typeof body === 'string') {
-      try {
-        body = JSON.parse(body);
-      } catch (_) {
-        return res.status(400).json({ error: 'Invalid JSON' });
-      }
+    const body = await readJsonBody(req);
+    if (!body) {
+      return res.status(400).json({ error: 'Invalid JSON' });
     }
-    const id = String((body && body.id) || '').trim();
-    const event = String((body && body.event) || '').trim();
+    const id = String(body.id || '').trim();
+    const event = String(body.event || '').trim();
 
     if (!/^\d{3}$/.test(id) || Number(id) < 1 || Number(id) > 500) {
       return res.status(400).json({ error: 'Invalid template id' });
