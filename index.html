@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <title>Gallerielle — Curated Website Templates</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -189,10 +191,12 @@
       .search-wrap { order: 2; flex: 1 0 100%; min-width: 0; max-width: 100%; margin-top: 2px; }
     }
     @media (max-width: 440px) {
-      .navbar-inner { padding: 10px 14px; gap: 8px; }
-      .brand-title { font-size: 1.42rem; }
-      .theme-btn { padding: 7px 10px; font-size: 0.78rem; }
-      .cta-dark-btn { padding: 8px 12px; font-size: 0.78rem; }
+      .navbar-inner { padding: 10px 14px; gap: 6px; }
+      .mobile-menu-btn { width: 34px; height: 34px; font-size: 1rem; }
+      .brand-title { font-size: 1.32rem; }
+      .nav-right { gap: 6px; }
+      .theme-btn { padding: 6px 9px; font-size: 0.76rem; }
+      .cta-dark-btn { padding: 7px 11px; font-size: 0.76rem; }
       .scope-btn { padding: 5px 8px; font-size: 0.78rem; }
     }
 
@@ -328,7 +332,7 @@
     }
     .grid.horizontal-line .shot-card { flex: 0 0 335px; scroll-snap-align: start; }
     @media (max-width: 1240px) { .grid:not(.horizontal-line) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 880px) { .grid:not(.horizontal-line) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .toolbar { flex-wrap: wrap; } .pro-badge { display: none; } }
+    @media (max-width: 880px) { .grid:not(.horizontal-line) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .toolbar { flex-wrap: wrap; } .h-filter-wrap { flex: 1 0 100%; width: 100%; } .toolbar-right { width: 100%; justify-content: space-between; } .pro-badge { display: none; } }
     @media (max-width: 560px) { .grid:not(.horizontal-line) { grid-template-columns: 1fr; padding: 0 18px; } .navbar-inner, .subhead, .toolbar, .strip-section, .pager-wrap, .brief-strip { padding-inline: 18px; } .strip-track { -webkit-mask-image: none; mask-image: none; padding: 4px 2px 10px; } }
 
     .shot-card { display: flex; flex-direction: column; gap: 9px; }
