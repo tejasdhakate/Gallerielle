@@ -281,7 +281,7 @@
             <div class="builder-card">
               <div>
                 <h2 style="font-family:var(--font-fancy);font-size:1.45rem;">Start a Project Brief</h2>
-                <p style="font-size:0.88rem;color:var(--muted);">Configure your requirements below to generate a clean email brief for <strong>tejasdhakate62@gmail.com</strong>.</p>
+                <p style="font-size:0.88rem;color:var(--muted);">Configure your requirements below to generate a clean email brief for <strong>indiantechstudio.official@gmail.com</strong>.</p>
               </div>
               <div class="field-grid">
                 <div>
@@ -345,7 +345,7 @@
               </div>
               <div id="briefPreview" class="brief-preview"></div>
               <div class="actions" style="margin-top:0;">
-                <a id="briefMailtoBtn" class="pill-btn primary" href="mailto:tejasdhakate62@gmail.com">Send Brief via Email ↗</a>
+                <a id="briefMailtoBtn" class="pill-btn primary" href="mailto:indiantechstudio.official@gmail.com">Send Brief via Email ↗</a>
                 <button id="briefCopyBtn" type="button" class="pill-btn">Copy Brief</button>
                 <a class="pill-btn" href="https://www.instagram.com/root.tejas/" target="_blank" rel="noopener noreferrer">DM @root.tejas ↗</a>
               </div>
@@ -446,7 +446,7 @@
         briefPreview.textContent = summary;
         const subject = encodeURIComponent('Project Brief: ' + briefType.value + ' (' + briefStyle.value + ')');
         const body = encodeURIComponent(summary);
-        briefMailto.href = 'mailto:tejasdhakate62@gmail.com?subject=' + subject + '&body=' + body;
+        briefMailto.href = 'mailto:indiantechstudio.official@gmail.com?subject=' + subject + '&body=' + body;
       }
       [briefType, briefStyle, briefTimeline, briefNotes].forEach(el => el.addEventListener('input', updateBrief));
       briefCopy.addEventListener('click', () => window.copyTextValue(briefPreview.textContent, briefCopy, '✓ Brief Copied'));

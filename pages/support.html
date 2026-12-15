@@ -263,11 +263,11 @@
             <div class="contact-banner">
               <div>
                 <div style="font-size:0.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">Official Support Email ID</div>
-                <div class="email-display">tejasdhakate62@gmail.com</div>
+                <div class="email-display">indiantechstudio.official@gmail.com</div>
               </div>
               <div class="actions" style="margin-top:0;">
-                <button type="button" class="pill-btn" onclick="copyTextValue('tejasdhakate62@gmail.com', this, '✓ Email Copied')">Copy Email</button>
-                <a class="pill-btn primary" href="mailto:tejasdhakate62@gmail.com?subject=Gallerielle%20Support%20Request">Email Support ↗</a>
+                <button type="button" class="pill-btn" onclick="copyTextValue('indiantechstudio.official@gmail.com', this, '✓ Email Copied')">Copy Email</button>
+                <a class="pill-btn primary" href="mailto:indiantechstudio.official@gmail.com?subject=Gallerielle%20Support%20Request">Email Support ↗</a>
               </div>
             </div>
 
@@ -292,7 +292,7 @@
                   <textarea id="supMsg" class="field-textarea" placeholder="Tell us how we can help..."></textarea>
                 </div>
                 <div class="actions" style="margin-top:0;">
-                  <a id="supMailtoBtn" class="pill-btn primary" href="mailto:tejasdhakate62@gmail.com">Open in Email App ↗</a>
+                  <a id="supMailtoBtn" class="pill-btn primary" href="mailto:indiantechstudio.official@gmail.com">Open in Email App ↗</a>
                   <button id="supCopyBtn" type="button" class="pill-btn">Copy Message</button>
                 </div>
               </div>
@@ -301,7 +301,7 @@
                 <div class="card">
                   <h3>Other Direct Channels</h3>
                   <ul>
-                    <li><strong>Email:</strong> <a href="mailto:tejasdhakate62@gmail.com" style="color:var(--accent);font-weight:600;">tejasdhakate62@gmail.com</a></li>
+                    <li><strong>Email:</strong> <a href="mailto:indiantechstudio.official@gmail.com" style="color:var(--accent);font-weight:600;">indiantechstudio.official@gmail.com</a></li>
                     <li><strong>Instagram:</strong> <a href="https://www.instagram.com/root.tejas/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">@root.tejas ↗</a></li>
                     <li><strong>Pinterest:</strong> <a href="https://pin.it/7wGmfhyP8" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">Gallerielle Inspiration Board ↗</a></li>
                   </ul>
@@ -411,7 +411,7 @@
       function updateSupportLinks() {
         const sub = encodeURIComponent('Gallerielle Support — ' + supTopic.value);
         const body = encodeURIComponent(buildSupportText());
-        supMailto.href = 'mailto:tejasdhakate62@gmail.com?subject=' + sub + '&body=' + body;
+        supMailto.href = 'mailto:indiantechstudio.official@gmail.com?subject=' + sub + '&body=' + body;
       }
       [supTopic, supTemplate, supMsg].forEach(el => el.addEventListener('input', updateSupportLinks));
       supCopy.addEventListener('click', () => window.copyTextValue(buildSupportText(), supCopy, '✓ Message Copied'));

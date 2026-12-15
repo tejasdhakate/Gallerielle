@@ -3,7 +3,7 @@ import os
 from urllib.parse import quote
 
 
-CONTACT_EMAIL = "tejasdhakate62@gmail.com"
+CONTACT_EMAIL = "indiantechstudio.official@gmail.com"
 INSTAGRAM_URL = "https://www.instagram.com/root.tejas/"
 PINTEREST_URL = "https://pin.it/7wGmfhyP8"
 
