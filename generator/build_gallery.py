@@ -1533,9 +1533,9 @@ def main():
       if (location.protocol !== 'file:' && (!currentUser || !currentUser.emailVerified)) {{
         pendingDownload = {{ idx, btnEl }};
         if (currentUser && !currentUser.emailVerified) {{
-          openAuthModal('verify', null, `Please verify your email address (${{currentUser.email}}) before downloading "${{p.name}}".`);
+          openAuthModal('verify', null, `Please verify your email address (${{currentUser.email}}) before downloading`);
         }} else {{
-          openAuthModal('signup', null, `Free previews are open to everyone. Create a verified account to download "${{p.name}}".`);
+          openAuthModal('signup', null, 'Free previews are open to everyone. Create a verified account to download');
         }}
         return;
       }}
