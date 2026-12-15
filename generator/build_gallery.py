@@ -89,44 +89,42 @@ def main():
       transition: background 0.2s ease, color 0.2s ease;
     }}
 
-    /* Dribbble-style Sticky Topbar */
+    /* Dribbble-style Sticky Topbar + Mega Menus + Mobile Drawer */
     .navbar {{
-      position: sticky; top: 0; z-index: 50;
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      position: sticky; top: 0; z-index: 60;
+      background: color-mix(in srgb, var(--bg) 95%, transparent);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }}
     .navbar-inner {{
       max-width: 1520px; margin: 0 auto; padding: 14px 32px;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }}
+    .nav-left-group {{ display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }}
+    .mobile-menu-btn {{
+      display: none; width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+      align-items: center; justify-content: center; cursor: pointer; font-size: 1.15rem; flex-shrink: 0;
     }}
     .brand {{
-      display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text);
-    }}
-    .brand-mark {{
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, #ea4c89, #f97316);
-      display: grid; place-items: center;
-      font-family: var(--font-fancy); font-style: italic; font-weight: 700; font-size: 1.08rem; color: #fff;
-      box-shadow: 0 6px 18px rgba(234, 76, 137, 0.25);
+      display: inline-flex; align-items: baseline; text-decoration: none; color: var(--text); flex-shrink: 0;
     }}
     .brand-title {{
       font-family: var(--font-fancy);
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1;
     }}
-    .brand-title em {{
-      font-style: italic;
-      font-weight: 500;
-      color: var(--accent);
-    }}
+    .brand-title em {{ font-style: italic; font-weight: 500; color: var(--accent); }}
+
+    /* Dribbble Pill Search Bar with Scope Dropdown + Circular Pink Button */
     .search-wrap {{
-      flex: 1; min-width: 240px; max-width: 520px;
-      display: flex; align-items: center; gap: 10px;
+      position: relative;
+      flex: 1; min-width: 220px; max-width: 470px;
+      display: flex; align-items: center; gap: 6px;
       background: var(--surface2); border: 1.5px solid transparent; border-radius: 999px;
-      padding: 10px 18px; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      padding: 5px 6px 5px 18px; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }}
     .search-wrap:focus-within {{
       background: var(--bg);
@@ -134,35 +132,144 @@ def main():
       box-shadow: 0 0 0 4px rgba(234, 76, 137, 0.10);
     }}
     .search-wrap input {{
-      border: none; background: transparent; outline: none; width: 100%;
-      font-family: var(--font-sans); font-size: 0.88rem; color: var(--text);
+      border: none; background: transparent; outline: none; width: 100%; min-width: 0;
+      font-family: var(--font-sans); font-size: 0.87rem; color: var(--text);
     }}
     .search-wrap input::placeholder {{ color: var(--muted); }}
-    .nav-right {{ display: flex; align-items: center; gap: 10px; }}
+    .scope-wrap {{ position: relative; flex-shrink: 0; }}
+    .scope-btn {{
+      border: none; background: transparent; color: var(--text); font-family: var(--font-sans);
+      font-size: 0.82rem; font-weight: 600; padding: 6px 10px; border-radius: 999px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }}
+    .scope-btn:hover {{ background: color-mix(in srgb, var(--text) 7%, transparent); }}
+    .scope-menu {{
+      position: absolute; top: calc(100% + 10px); right: 0; min-width: 150px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: var(--card-shadow-hover); padding: 6px; display: none; z-index: 80;
+    }}
+    .scope-wrap.open .scope-menu {{ display: block; }}
+    .scope-opt {{
+      width: 100%; text-align: left; border: none; background: transparent; color: var(--text);
+      font-family: var(--font-sans); font-size: 0.83rem; font-weight: 600; padding: 8px 12px;
+      border-radius: 9px; cursor: pointer; display: block;
+    }}
+    .scope-opt:hover, .scope-opt.active {{ background: var(--surface2); color: var(--accent); }}
+    .search-submit {{
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: var(--accent); color: #fff; display: grid; place-items: center;
+      cursor: pointer; flex-shrink: 0; transition: transform 0.15s ease, opacity 0.15s ease;
+    }}
+    .search-submit:hover {{ opacity: 0.92; transform: scale(1.03); }}
+
+    /* 4 Dribbble Top Nav Dropdowns */
+    .nav-menus {{ display: flex; align-items: center; gap: 4px; flex-shrink: 0; }}
+    .nav-dd {{ position: relative; }}
+    .nav-dd-btn {{
+      border: none; background: transparent; color: var(--text); font-family: var(--font-sans);
+      font-size: 0.88rem; font-weight: 600; padding: 9px 12px; border-radius: 999px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+      transition: color 0.15s ease;
+    }}
+    .nav-dd-btn:hover, .nav-dd.open .nav-dd-btn {{ color: var(--accent); }}
+    .nav-panel {{
+      position: absolute; top: calc(100% + 10px); left: 0; min-width: 280px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: 0 22px 54px rgba(13, 12, 34, 0.16); padding: 14px; display: none; z-index: 80;
+    }}
+    .nav-panel.wide {{ min-width: 390px; }}
+    .nav-dd.open .nav-panel {{ display: block; }}
+    .nav-item {{
+      display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; border-radius: 11px;
+      text-decoration: none; color: var(--text); transition: background 0.14s ease;
+    }}
+    .nav-item:hover {{ background: var(--surface2); }}
+    .nav-item strong {{ font-size: 0.86rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }}
+    .nav-item span {{ font-size: 0.77rem; color: var(--muted); }}
+    .nav-divider {{ height: 1px; background: var(--border); margin: 8px 6px; }}
+    .nav-social-row {{
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 12px 4px; font-size: 0.78rem; color: var(--muted); font-weight: 600;
+    }}
+    .nav-social-icons {{ display: flex; align-items: center; gap: 11px; }}
+    .nav-social-icons a {{ color: var(--text); display: inline-flex; transition: color 0.15s; }}
+    .nav-social-icons a:hover {{ color: var(--accent); }}
+
+    .nav-right {{ display: flex; align-items: center; gap: 10px; flex-shrink: 0; }}
     .theme-btn {{
       display: inline-flex; align-items: center; gap: 6px;
-      background: var(--surface2); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-      cursor: pointer; transition: border-color 0.15s;
+      background: transparent; color: var(--text); border: 1px solid transparent;
+      padding: 8px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s; white-space: nowrap;
     }}
-    .theme-btn:hover {{ border-color: var(--accent); }}
+    .theme-btn:hover {{ background: var(--surface2); border-color: var(--border); }}
+    .cta-dark-btn {{
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--text); color: var(--bg); border: 1px solid var(--text);
+      padding: 10px 20px; border-radius: 999px; font-family: var(--font-sans);
+      font-size: 0.85rem; font-weight: 700; cursor: pointer; text-decoration: none;
+      white-space: nowrap; transition: opacity 0.15s ease, transform 0.15s ease;
+    }}
+    .cta-dark-btn:hover {{ opacity: 0.88; transform: translateY(-1px); }}
+    .mobile-drawer {{
+      display: none; border-top: 1px solid var(--border); background: var(--bg);
+      padding: 16px 24px 20px; flex-direction: column; gap: 8px;
+    }}
+    .mobile-drawer.open {{ display: flex; }}
+    .mobile-drawer a {{
+      padding: 8px 4px; font-size: 0.92rem; font-weight: 600; color: var(--text); text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }}
+    @media (max-width: 1120px) {{
+      .nav-menus {{ display: none; }}
+      .mobile-menu-btn {{ display: inline-flex; }}
+    }}
+    @media (max-width: 680px) {{
+      .navbar-inner {{ padding: 12px 16px; gap: 10px; flex-wrap: wrap; }}
+      .search-wrap {{ order: 3; min-width: 100%; max-width: 100%; }}
+      .cta-dark-btn {{ padding: 8px 14px; font-size: 0.8rem; }}
+    }}
 
-    /* Compact Dribbble Tag Sub-Header (keeps 8-12 shots visible above the fold) */
+    /* Dribbble Soft-Pink Announcement Pill Banner */
+    .promo-wrap {{ max-width: 1520px; margin: 16px auto 0; padding: 0 32px; }}
+    .promo-banner {{
+      display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+      position: relative; background: #fdf4f8; color: var(--text);
+      border: 1px solid rgba(234, 76, 137, 0.14); border-radius: 999px;
+      padding: 10px 48px 10px 24px; font-size: 0.86rem; font-weight: 500; text-align: center;
+    }}
+    body.dark .promo-banner {{
+      background: rgba(234, 76, 137, 0.11); border-color: rgba(234, 76, 137, 0.24);
+    }}
+    .promo-cta {{
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none; transition: border-color 0.15s;
+    }}
+    .promo-cta:hover {{ border-color: var(--accent); color: var(--accent); }}
+    .promo-close {{
+      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; color: var(--muted); font-size: 1rem;
+      cursor: pointer; padding: 4px 6px; line-height: 1;
+    }}
+    .promo-close:hover {{ color: var(--text); }}
+
+    /* Centered Dribbble Tag Header */
     .subhead {{
-      max-width: 1520px; margin: 22px auto 0; padding: 0 32px;
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap;
+      max-width: 780px; margin: 28px auto 6px; padding: 0 24px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
     }}
     .subhead h1 {{
       font-family: var(--font-fancy);
-      font-size: clamp(1.7rem, 2.8vw, 2.35rem);
-      font-weight: 700; letter-spacing: -0.03em; line-height: 1.05;
+      font-size: clamp(2rem, 3.3vw, 2.7rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.08;
     }}
     .subhead h1 em {{ font-style: italic; font-weight: 500; color: var(--accent); }}
-    .subhead p {{ color: var(--muted); font-size: 0.9rem; margin-top: 4px; }}
-    .sub-count {{
-      font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);
-      background: var(--surface2); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
-    }}
+    .subhead p {{ color: var(--muted); font-size: 0.94rem; line-height: 1.55; max-width: 640px; }}
+    .subhead p a {{ color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }}
+    .subhead p a:hover {{ color: var(--accent); }}
+    @media (max-width: 560px) {{ .promo-wrap {{ padding: 0 18px; }} .promo-banner {{ border-radius: 16px; }} }}
 
     /* Dribbble-style Horizontal Scroll Filter Line */
     .toolbar {{
@@ -265,11 +372,22 @@ def main():
     .shot-iframe.loaded {{ opacity: 1; }}
     .shot-overlay {{
       position: absolute; inset: 0; z-index: 5;
-      background: linear-gradient(to top, rgba(13, 12, 34, 0.88) 0%, rgba(13, 12, 34, 0.14) 50%, transparent 100%);
+      background: linear-gradient(to top, rgba(13, 12, 34, 0.86) 0%, rgba(13, 12, 34, 0.14) 55%, transparent 100%);
       opacity: 0; transition: opacity 0.2s ease;
-      display: flex; align-items: flex-end; justify-content: space-between; padding: 14px; color: #fff;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 16px; color: #fff;
     }}
     .shot-frame:hover .shot-overlay {{ opacity: 1; }}
+    .shot-ov-title {{ font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+    .shot-ov-sub {{ font-size: 0.74rem; opacity: 0.82; }}
+    .ov-icon-row {{ display: flex; align-items: center; gap: 8px; flex-shrink: 0; }}
+    .ov-circle-btn {{
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: #ffffff; color: #0d0c22; display: grid; place-items: center;
+      cursor: pointer; text-decoration: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }}
+    .ov-circle-btn:hover {{ background: var(--accent); color: #ffffff; transform: translateY(-1px); }}
+    .ov-circle-btn.liked {{ color: var(--accent); }}
     .mini-btn {{
       background: #ffffff; color: #0d0c22; border: none; border-radius: 999px;
       padding: 6px 11px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
@@ -286,11 +404,18 @@ def main():
     .author-name {{ font-size: 0.86rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
     .pro-badge {{
       font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-      padding: 2px 5px; border-radius: 4px; background: #ccc; color: #fff; flex-shrink: 0;
+      padding: 2px 5px; border-radius: 4px; background: #9e9ea7; color: #fff; flex-shrink: 0;
     }}
-    body:not(.dark) .pro-badge {{ background: #9e9ea7; }}
+    .pro-badge.pro-plus {{ background: #0d0c22; color: #fff; }}
     body.dark .pro-badge {{ background: #27272a; color: #d4d4d8; }}
-    .meta-right {{ display: flex; align-items: center; gap: 7px; flex-shrink: 0; font-size: 0.76rem; color: var(--muted); font-weight: 600; }}
+    body.dark .pro-badge.pro-plus {{ background: #fafafa; color: #09090b; }}
+    .meta-right {{ display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 0.76rem; color: var(--muted); font-weight: 600; }}
+    .like-icon-btn {{
+      border: none; background: transparent; color: var(--muted); cursor: pointer;
+      display: inline-flex; align-items: center; padding: 3px; border-radius: 6px; transition: color 0.15s;
+    }}
+    .like-icon-btn:hover, .like-icon-btn.liked {{ color: var(--accent); }}
+    .like-icon-btn.liked svg {{ fill: var(--accent); stroke: var(--accent); }}
     .code-mono {{ font-family: var(--font-mono); font-size: 0.72rem; }}
     .zip-btn {{
       display: inline-flex; align-items: center; gap: 4px;
@@ -319,10 +444,70 @@ def main():
     .pg-btn.active {{ background: var(--text); color: var(--bg); border-color: var(--text); }}
     .pg-btn:disabled {{ opacity: 0.35; cursor: not-allowed; }}
 
+    /* Dribbble Stacked-Card Category Marquee Strip (Above Footer) */
+    .cat-marquee-wrap {{
+      width: 100%; overflow: hidden; margin: 18px 0 8px; padding: 18px 0 12px;
+    }}
+    .cat-marquee-track {{
+      display: flex; gap: 28px; overflow-x: auto; padding: 14px 32px 10px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }}
+    .cat-marquee-track::-webkit-scrollbar {{ display: none; }}
+    .cat-stack-card {{
+      flex: 0 0 212px; text-decoration: none; color: var(--text);
+      display: flex; flex-direction: column; gap: 12px; cursor: pointer;
+    }}
+    .cat-stack-box {{
+      position: relative; aspect-ratio: 4 / 3; transition: transform 0.2s ease;
+    }}
+    .cat-stack-card:hover .cat-stack-box {{ transform: translateY(-4px); }}
+    .cat-stack-l2, .cat-stack-l1 {{
+      position: absolute; inset: 0; border-radius: 10px; border: 2px solid var(--bg);
+      pointer-events: none;
+    }}
+    .cat-stack-l2 {{ transform: translate(8px, -10px); opacity: 0.75; z-index: 1; }}
+    .cat-stack-l1 {{ transform: translate(4px, -5px); opacity: 0.92; z-index: 2; }}
+    .cat-stack-img {{
+      position: relative; z-index: 3; width: 100%; height: 100%; object-fit: cover;
+      border-radius: 10px; border: 2px solid var(--bg); box-shadow: var(--card-shadow); display: block;
+    }}
+    .cat-stack-label {{ font-size: 0.88rem; font-weight: 600; color: var(--text); padding-left: 2px; }}
+
+    /* Floating Bottom Brief Toast & Back-to-Top */
+    .floating-toast {{
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 24px); z-index: 45;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 16px; box-shadow: 0 16px 44px rgba(13, 12, 34, 0.16);
+      padding: 12px 18px; display: flex; align-items: center; gap: 14px; max-width: min(680px, calc(100vw - 28px));
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
+    }}
+    .floating-toast.visible {{ opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }}
+    .toast-copy {{ font-size: 0.84rem; color: var(--muted); line-height: 1.35; }}
+    .toast-copy strong {{ color: var(--text); margin-right: 6px; }}
+    .toast-cta {{
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none; white-space: nowrap; flex-shrink: 0;
+    }}
+    .toast-cta:hover {{ border-color: var(--accent); color: var(--accent); }}
+    .toast-close {{
+      border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 2px 4px;
+    }}
+    .back-top-btn {{
+      position: fixed; right: 24px; bottom: 24px; z-index: 44;
+      width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); box-shadow: var(--card-shadow);
+      display: grid; place-items: center; cursor: pointer; font-size: 1rem; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+    }}
+    .back-top-btn.visible {{ opacity: 1; pointer-events: auto; }}
+    .back-top-btn:hover {{ border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }}
+    @media (max-width: 720px) {{ .floating-toast {{ display: none; }} }}
+
     /* Dribbble-style Footer */
     .site-footer {{
-      max-width: 1520px; margin: 24px auto 0; padding: 48px 32px 42px;
-      display: flex; flex-direction: column; gap: 42px;
+      max-width: 1520px; margin: 12px auto 0; padding: 40px 32px 42px;
+      display: flex; flex-direction: column; gap: 38px;
     }}
     .footer-top {{
       display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
@@ -383,24 +568,106 @@ def main():
 <body>
   <header class="navbar">
     <div class="navbar-inner">
-      <a href="#" class="brand">
-        <span class="brand-mark">G</span>
-        <span class="brand-title">Galler<em>ielle</em></span>
-      </a>
-      <div class="search-wrap">
-        <span style="opacity:0.55;">🔍</span>
-        <input id="searchInput" type="search" placeholder="Search templates, styles, industries..." />
+      <div class="nav-left-group">
+        <button id="mobileNavBtn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu">☰</button>
+        <a href="#" class="brand">
+          <span class="brand-title">Galler<em>ielle</em></span>
+        </a>
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="What are you looking for?" />
+          <div class="scope-wrap" id="scopeWrap">
+            <button id="scopeBtn" class="scope-btn" type="button"><span id="scopeLabel">Templates</span> ▾</button>
+            <div class="scope-menu" role="menu">
+              <button type="button" class="scope-opt active" data-scope="all">Templates</button>
+              <button type="button" class="scope-opt" data-scope="creators">Creators</button>
+              <button type="button" class="scope-opt" data-scope="styles">Architectures</button>
+            </div>
+          </div>
+          <button id="searchSubmitBtn" class="search-submit" type="button" aria-label="Search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+        <nav class="nav-menus" aria-label="Main navigation">
+          <div class="nav-dd">
+            <button type="button" class="nav-dd-btn">Explore ▾</button>
+            <div class="nav-panel">
+              <a href="#galleryGrid" class="nav-item" onclick="navFilterCat('all', event)"><strong>Discover All</strong><span>Browse the full curated showcase</span></a>
+              <a href="#featuredStrip" class="nav-item" onclick="scrollToFeatured(event)"><strong>Featured Strip</strong><span>Auto-scrolling architectural highlights</span></a>
+              <div class="nav-divider"></div>
+              <a href="#galleryGrid" class="nav-item" onclick="navFilterCat('UI/UX &amp; Product', event)"><strong>Product Design</strong></a>
+              <a href="#galleryGrid" class="nav-item" onclick="navFilterCat('SaaS &amp; Startup', event)"><strong>Web &amp; SaaS</strong></a>
+              <a href="#galleryGrid" class="nav-item" onclick="navFilterCat('Branding &amp; Agency', event)"><strong>Branding &amp; Agency</strong></a>
+              <a href="#galleryGrid" class="nav-item" onclick="navFilterCat('Development', event)"><strong>Developer Profiles</strong></a>
+              <a href="#galleryGrid" class="nav-item" onclick="navFilterCat('Shopping &amp; Store', event)"><strong>Shopping &amp; Store</strong></a>
+              <a href="#galleryGrid" class="nav-item" onclick="navFilterCat('Business &amp; Ads', event)"><strong>Business &amp; Ads</strong></a>
+            </div>
+          </div>
+          <div class="nav-dd">
+            <button type="button" class="nav-dd-btn">Hire Talent ▾</button>
+            <div class="nav-panel wide">
+              <a href="pages/hire-talent.html" class="nav-item"><strong>Start a Project Brief</strong><span>Get recommendations and custom web builds</span></a>
+              <a href="#galleryGrid" class="nav-item" onclick="navFilterCat('Development', event)"><strong>Browse Developers</strong><span>Explore standalone engineering portfolios</span></a>
+              <a href="#galleryGrid" class="nav-item" onclick="navFilterCat('Branding &amp; Agency', event)"><strong>Explore Studio Systems</strong><span>Agency &amp; visual identity showcases</span></a>
+              <div class="nav-divider"></div>
+              <a href="mailto:tejasdhakate62@gmail.com?subject=Hire%20Inquiry%20-%20Gallerielle" class="nav-item"><strong>Send Direct Email →</strong><span>tejasdhakate62@gmail.com</span></a>
+            </div>
+          </div>
+          <div class="nav-dd">
+            <button type="button" class="nav-dd-btn">Get Templates ▾</button>
+            <div class="nav-panel">
+              <a href="pages/for-designers.html" class="nav-item"><strong>For Designers</strong><span>Design tokens, responsive frames &amp; .zip guide</span></a>
+              <a href="pages/advertising.html" class="nav-item"><strong>Advertising &amp; Storefronts</strong><span>High-converting launch &amp; ad templates</span></a>
+              <a href="pages/tags.html" class="nav-item"><strong>Tags Directory</strong><span>Browse by industry &amp; architecture</span></a>
+              <a href="pages/resources.html" class="nav-item"><strong>Resources &amp; Hosting</strong><span>Deploy .zip bundles on Vercel &amp; Netlify</span></a>
+            </div>
+          </div>
+          <div class="nav-dd">
+            <button type="button" class="nav-dd-btn">Community ▾</button>
+            <div class="nav-panel">
+              <a href="pages/blog.html" class="nav-item"><strong>Blog</strong><span>Design guides, deployment playbooks &amp; tips</span></a>
+              <a href="pages/about.html" class="nav-item"><strong>About Gallerielle</strong><span>Story, craft &amp; open-source stack</span></a>
+              <a href="pages/support.html" class="nav-item"><strong>Help &amp; Support</strong><span>Direct email support &amp; troubleshooting</span></a>
+              <div class="nav-divider"></div>
+              <div class="nav-social-row">
+                <span>Follow Us</span>
+                <div class="nav-social-icons">
+                  <a href="https://www.instagram.com/root.tejas/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @root.tejas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                  <a href="https://pin.it/7wGmfhyP8" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.39.806-2.428 1.81-2.428.852 0 1.264.64 1.264 1.408 0 .858-.546 2.14-.828 3.33-.236.995.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.176-4.068-2.845 0-4.516 2.135-4.516 4.34 0 .859.331 1.781.745 2.281a.3.3 0 0 1 .069.288l-.278 1.133c-.044.183-.145.223-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.525-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></a>
+                  <a href="https://x.com/intent/tweet?text=Explore%20curated%20website%20templates%20on%20Gallerielle&amp;url=https%3A%2F%2Fgallerielle.vercel.app%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
       </div>
       <div class="nav-right">
         <button id="themeToggle" class="theme-btn" type="button">🌙 Dark</button>
+        <a href="pages/hire-talent.html" class="cta-dark-btn">Get Started</a>
       </div>
+    </div>
+    <div id="mobileNavDrawer" class="mobile-drawer" aria-label="Mobile menu">
+      <a href="pages/for-designers.html">For designers</a>
+      <a href="pages/hire-talent.html">Hire talent</a>
+      <a href="pages/inspiration.html">Inspiration</a>
+      <a href="pages/advertising.html">Advertising</a>
+      <a href="pages/blog.html">Blog</a>
+      <a href="pages/about.html">About</a>
+      <a href="pages/support.html">Support</a>
     </div>
   </header>
 
-  <section id="subheadTop" class="subhead">
-    <div>
-      <h1>Curated <em>Templates</em></h1>
+  <div id="promoWrap" class="promo-wrap">
+    <div class="promo-banner">
+      <span>🏷️</span>
+      <span>Standalone portfolio &amp; website templates with bundled images and instant <strong>.zip</strong> export.</span>
+      <a href="pages/inspiration.html" class="promo-cta">Explore Styles</a>
+      <button id="dismissPromo" class="promo-close" type="button" aria-label="Dismiss announcement">✕</button>
     </div>
+  </div>
+
+  <section id="subheadTop" class="subhead">
+    <h1>Portfolio &amp; Website <em>Templates</em></h1>
+    <p>Inspirational designs, developer profiles, SaaS launches, and storefront systems built ready to customize and deploy. Want another view? Browse our <a href="pages/tags.html">architecture tags</a>…</p>
   </section>
 
   <section class="toolbar">
@@ -511,6 +778,18 @@ def main():
     <div id="pagerBtns" class="pager-btns"></div>
   </nav>
 
+  <section class="cat-marquee-wrap" aria-label="Browse categories">
+    <div id="catMarqueeTrack" class="cat-marquee-track"></div>
+  </section>
+
+  <div id="floatingToast" class="floating-toast" role="region" aria-label="Custom website brief">
+    <span style="font-size:1.1rem;">📝</span>
+    <div class="toast-copy"><strong>Start a Project Brief</strong>Tell us what you need for your next custom website or portfolio.</div>
+    <a href="pages/hire-talent.html" class="toast-cta">Get Started</a>
+    <button id="closeToastBtn" type="button" class="toast-close" aria-label="Close prompt">✕</button>
+  </div>
+  <button id="backTopBtn" type="button" class="back-top-btn" aria-label="Back to top">↑</button>
+
   <footer class="site-footer">
     <div class="footer-top">
       <a href="#" class="footer-brand">Galler<em style="color:var(--accent);">ielle</em></a>
@@ -569,8 +848,33 @@ def main():
   <script>
     const PORTFOLIOS = {manifest_json};
     const PAGE_SIZE = 20;
-    let activeCat = 'all', activeLayout = 'all', searchTerm = '';
+    let activeCat = 'all', activeLayout = 'all', searchTerm = '', searchScope = 'all';
     let filtered = [...PORTFOLIOS], currentIdx = 0, currentPage = 1;
+    const likedSet = new Set();
+
+    window.navFilterCat = function(cat, e) {{
+      if (e) e.preventDefault();
+      document.querySelectorAll('.nav-dd.open').forEach(d => d.classList.remove('open'));
+      filterByCat(cat);
+      const target = document.getElementById('galleryGrid');
+      if (target) target.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+    }};
+
+    window.scrollToFeatured = function(e) {{
+      if (e) e.preventDefault();
+      document.querySelectorAll('.nav-dd.open').forEach(d => d.classList.remove('open'));
+      const strip = document.getElementById('featuredStrip');
+      if (strip) strip.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+    }};
+
+    window.toggleLikeShot = function(idx, btn, e) {{
+      if (e) e.stopPropagation();
+      if (likedSet.has(idx)) likedSet.delete(idx);
+      else likedSet.add(idx);
+      document.querySelectorAll(`[data-like-idx="${{idx}}"]`).forEach(el => {{
+        el.classList.toggle('liked', likedSet.has(idx));
+      }});
+    }};
 
     const grid = document.getElementById('galleryGrid');
     const featuredStrip = document.getElementById('featuredStrip');
@@ -797,6 +1101,8 @@ def main():
 
     function renderCard(p) {{
       const pal = p.palette;
+      const isLiked = likedSet.has(p.index);
+      const isProPlus = p.tone === 'dark';
       return `
         <article class="shot-card">
           <div class="shot-frame" onclick="openPreview(${{p.index}})" style="background:${{pal.bg}};">
@@ -807,14 +1113,20 @@ def main():
             </div>
             <iframe class="shot-iframe" data-src="templates/${{p.filename}}" scrolling="no" tabindex="-1" title="${{p.name}} preview"></iframe>
             <div class="shot-overlay">
-              <div>
-                <div style="font-weight:700;font-size:0.86rem;">${{p.role}}</div>
-                <div style="font-size:0.74rem;opacity:0.8;">${{p.city}}</div>
+              <div style="min-width:0;">
+                <div class="shot-ov-title">${{p.name}} — ${{p.role}}</div>
+                <div class="shot-ov-sub">${{p.city}}</div>
               </div>
-              <div style="display:flex;gap:6px;" onclick="event.stopPropagation()">
-                <button class="mini-btn accent" onclick="openPreview(${{p.index}})">Preview</button>
-                <button class="mini-btn" onclick="downloadTemplateZip(${{p.index}}, this)">↓ .zip</button>
-                <a class="mini-btn" href="templates/${{p.filename}}" target="_blank">Open ↗</a>
+              <div class="ov-icon-row" onclick="event.stopPropagation()">
+                <button class="ov-circle-btn" type="button" onclick="openPreview(${{p.index}})" title="Preview" aria-label="Preview template">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+                <button class="ov-circle-btn" type="button" onclick="downloadTemplateZip(${{p.index}}, this)" title="Download .zip" aria-label="Download template zip">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </button>
+                <a class="ov-circle-btn" href="templates/${{p.filename}}" target="_blank" title="Open full page" aria-label="Open full page">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
               </div>
             </div>
           </div>
@@ -822,9 +1134,12 @@ def main():
             <div class="author-left">
               <img class="av-img" src="${{p.portrait}}" onerror="this.onerror=null;this.src='${{p.portraitFallback}}'" alt="${{p.name}}" loading="lazy" />
               <span class="author-name">${{p.name}}</span>
-              <span class="pro-badge">${{p.layoutName}}</span>
+              <span class="pro-badge ${{isProPlus ? 'pro-plus' : ''}}">${{p.layoutName}}</span>
             </div>
             <div class="meta-right">
+              <button class="like-icon-btn ${{isLiked ? 'liked' : ''}}" data-like-idx="${{p.index}}" type="button" onclick="toggleLikeShot(${{p.index}}, this, event)" title="Save / Like" aria-label="Like template">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
               <button class="zip-btn" type="button" onclick="downloadTemplateZip(${{p.index}}, this)" title="Download ${{p.name}} template as .zip">↓ .zip</button>
             </div>
           </div>
@@ -881,7 +1196,13 @@ def main():
         if (activeCat !== 'all' && p.category !== activeCat) return false;
         if (activeLayout !== 'all' && p.layoutId !== activeLayout) return false;
         if (!q) return true;
-        return [p.name, p.role, p.specialty, p.city, p.layoutName, p.code, ...p.skills, ...p.projects].join(' ').toLowerCase().includes(q);
+        if (searchScope === 'creators') {{
+          return [p.name, p.role, p.city].join(' ').toLowerCase().includes(q);
+        }}
+        if (searchScope === 'styles') {{
+          return [p.layoutName, p.category, p.specialty].join(' ').toLowerCase().includes(q);
+        }}
+        return [p.name, p.role, p.specialty, p.city, p.layoutName, p.category, ...p.skills, ...p.projects].join(' ').toLowerCase().includes(q);
       }});
       currentPage = 1;
       renderPage();
@@ -942,6 +1263,95 @@ def main():
       applyFilters();
     }});
     document.getElementById('searchInput').addEventListener('input', e => {{ searchTerm = e.target.value; applyFilters(); }});
+    document.getElementById('searchSubmitBtn').addEventListener('click', () => {{
+      applyFilters();
+      document.getElementById('galleryGrid').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+    }});
+
+    // Top Nav Dropdowns, Search Scope & Mobile Drawer
+    const scopeWrap = document.getElementById('scopeWrap');
+    const scopeLabel = document.getElementById('scopeLabel');
+    document.getElementById('scopeBtn').addEventListener('click', e => {{
+      e.stopPropagation();
+      scopeWrap.classList.toggle('open');
+      document.querySelectorAll('.nav-dd.open').forEach(d => d.classList.remove('open'));
+    }});
+    document.querySelectorAll('.scope-opt').forEach(opt => {{
+      opt.addEventListener('click', () => {{
+        document.querySelectorAll('.scope-opt').forEach(o => o.classList.remove('active'));
+        opt.classList.add('active');
+        searchScope = opt.dataset.scope;
+        scopeLabel.textContent = opt.textContent;
+        scopeWrap.classList.remove('open');
+        applyFilters();
+      }});
+    }});
+
+    document.querySelectorAll('.nav-dd-btn').forEach(btn => {{
+      btn.addEventListener('click', e => {{
+        e.stopPropagation();
+        const parent = btn.parentElement;
+        const wasOpen = parent.classList.contains('open');
+        document.querySelectorAll('.nav-dd.open').forEach(d => d.classList.remove('open'));
+        scopeWrap.classList.remove('open');
+        if (!wasOpen) parent.classList.add('open');
+      }});
+    }});
+    document.addEventListener('click', () => {{
+      document.querySelectorAll('.nav-dd.open').forEach(d => d.classList.remove('open'));
+      scopeWrap.classList.remove('open');
+    }});
+
+    const mobileDrawer = document.getElementById('mobileNavDrawer');
+    document.getElementById('mobileNavBtn').addEventListener('click', () => {{
+      mobileDrawer.classList.toggle('open');
+    }});
+
+    document.getElementById('dismissPromo').addEventListener('click', () => {{
+      document.getElementById('promoWrap').style.display = 'none';
+    }});
+
+    // Render Dribbble-style Bottom Stacked-Card Category Marquee Strip
+    const CAT_STACKS = [
+      ['UI/UX & Product', 'Product Design', 'assets/project-brand-brochure.jpg', '#fce4ec', '#ede7f6'],
+      ['Development', 'Developer Profile', 'assets/work-desk-dark.jpg', '#e3efff', '#e8eaf6'],
+      ['SaaS & Startup', 'SaaS & Web', 'assets/project-saas-laptop.jpg', '#e8f5e9', '#e0f2f1'],
+      ['FinTech & AI', 'FinTech & AI', 'assets/project-fintech-phone.jpg', '#ede7f6', '#e3f2fd'],
+      ['Real Estate', 'Architecture & Realty', 'assets/editorial-terracotta-arch.jpg', '#fff3e0', '#fce4ec'],
+      ['Branding & Agency', 'Branding & Studio', 'assets/editorial-brutalist-mono.jpg', '#f3e5f5', '#e8eaf6'],
+      ['Shopping & Store', 'Commerce Stores', 'assets/abstract-glass-pastel.jpg', '#e0f7fa', '#fce4ec'],
+      ['Business & Ads', 'Business & Ads', 'assets/abstract-emerald-chrome.jpg', '#e8f5e9', '#fff8e1']
+    ];
+    const catMarqueeTrack = document.getElementById('catMarqueeTrack');
+    catMarqueeTrack.innerHTML = [...CAT_STACKS, ...CAT_STACKS].map(([cat, label, img, c1, c2]) => `
+      <a href="#galleryGrid" class="cat-stack-card" onclick="navFilterCat('${{cat.replace(/&/g, '&amp;')}}', event)">
+        <div class="cat-stack-box">
+          <div class="cat-stack-l2" style="background:${{c2}};"></div>
+          <div class="cat-stack-l1" style="background:${{c1}};"></div>
+          <img class="cat-stack-img" src="${{img}}" alt="${{label}}" loading="lazy" />
+        </div>
+        <span class="cat-stack-label">${{label}}</span>
+      </a>
+    `).join('');
+
+    let marqueeHover = false;
+    catMarqueeTrack.addEventListener('mouseenter', () => {{ marqueeHover = true; }});
+    catMarqueeTrack.addEventListener('mouseleave', () => {{ marqueeHover = false; }});
+
+    // Floating Project Brief Toast & Back-to-Top on Scroll
+    let toastDismissed = false;
+    const floatingToast = document.getElementById('floatingToast');
+    const backTopBtn = document.getElementById('backTopBtn');
+    document.getElementById('closeToastBtn').addEventListener('click', () => {{
+      toastDismissed = true;
+      floatingToast.classList.remove('visible');
+    }});
+    backTopBtn.addEventListener('click', () => window.scrollTo({{ top: 0, behavior: 'smooth' }}));
+    window.addEventListener('scroll', () => {{
+      const y = window.scrollY || window.pageYOffset;
+      backTopBtn.classList.toggle('visible', y > 460);
+      floatingToast.classList.toggle('visible', !toastDismissed && y > 380 && !modal.classList.contains('open'));
+    }}, {{ passive: true }});
 
     // Render Featured 30 Architectures horizontal scroll line (duplicated for seamless leftward loop)
     const featuredList = [...PORTFOLIOS.slice(300, 310), ...PORTFOLIOS.slice(100, 110), ...PORTFOLIOS.slice(0, 10)];
@@ -979,6 +1389,7 @@ def main():
     let manualPauseUntil = 0;
     let lastTs = 0;
     let carryX = 0;
+    let marqueeCarryX = 0;
     const SPEED_PX_PER_SEC = 34;
 
     const origScrollEl = window.scrollEl;
@@ -998,16 +1409,30 @@ def main():
       lastTs = ts;
 
       const modalOpen = modal.classList.contains('open');
-      if (!stripHoverPaused && !modalOpen && ts >= manualPauseUntil) {{
-        const half = featuredStrip.scrollWidth / 2;
-        if (half > featuredStrip.clientWidth) {{
-          carryX += SPEED_PX_PER_SEC * dt;
-          if (carryX >= 1) {{
-            const dx = Math.floor(carryX);
-            carryX -= dx;
-            featuredStrip.scrollLeft += dx;
-            if (featuredStrip.scrollLeft >= half) {{
-              featuredStrip.scrollLeft -= half;
+      if (!modalOpen) {{
+        if (!stripHoverPaused && ts >= manualPauseUntil) {{
+          const half = featuredStrip.scrollWidth / 2;
+          if (half > featuredStrip.clientWidth) {{
+            carryX += SPEED_PX_PER_SEC * dt;
+            if (carryX >= 1) {{
+              const dx = Math.floor(carryX);
+              carryX -= dx;
+              featuredStrip.scrollLeft += dx;
+              if (featuredStrip.scrollLeft >= half) {{
+                featuredStrip.scrollLeft -= half;
+              }}
+            }}
+          }}
+        }}
+        if (!marqueeHover) {{
+          const mHalf = catMarqueeTrack.scrollWidth / 2;
+          if (mHalf > catMarqueeTrack.clientWidth) {{
+            marqueeCarryX += 26 * dt;
+            if (marqueeCarryX >= 1) {{
+              const mdx = Math.floor(marqueeCarryX);
+              marqueeCarryX -= mdx;
+              catMarqueeTrack.scrollLeft += mdx;
+              if (catMarqueeTrack.scrollLeft >= mHalf) catMarqueeTrack.scrollLeft -= mHalf;
             }}
           }}
         }}
