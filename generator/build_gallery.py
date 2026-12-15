@@ -1,6 +1,8 @@
 import json
 import os
 
+from build_pages import build_section_pages
+
 
 def main():
     base_dir = r"C:\Users\tejas\.gemini\antigravity\scratch\portfolio-templates-100"
@@ -375,80 +377,7 @@ def main():
     }}
     .v-btn.active {{ background: var(--text); color: var(--bg); border-color: var(--text); }}
     .v-btn.primary {{ background: var(--accent); color: #fff; border-color: var(--accent); }}
-
-    /* Scroll target alignment under sticky header */
     #subheadTop, #categoryFilters, #featuredStrip, #galleryGrid {{ scroll-margin-top: 88px; }}
-    .strip-highlight {{ animation: stripPulse 1.3s ease; }}
-    @keyframes stripPulse {{
-      0% {{ box-shadow: 0 0 0 0 rgba(234, 76, 137, 0.35); border-radius: 14px; }}
-      50% {{ box-shadow: 0 0 0 8px rgba(234, 76, 137, 0.14); border-radius: 14px; }}
-      100% {{ box-shadow: none; }}
-    }}
-
-    /* Footer Directory & Support Info Modal */
-    .info-modal {{
-      position: fixed; inset: 0; background: rgba(13, 12, 34, 0.72); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; z-index: 120; padding: 18px;
-    }}
-    .info-modal.open {{ display: flex; }}
-    .info-dialog {{
-      width: 100%; max-width: 740px; max-height: 86vh; overflow-y: auto;
-      background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 22px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
-      padding: 24px 26px 26px;
-    }}
-    .info-head {{
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
-      padding-bottom: 14px; border-bottom: 1px solid var(--border);
-    }}
-    .info-eyebrow {{
-      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);
-    }}
-    .info-title {{
-      font-family: var(--font-fancy); font-size: 1.55rem; font-weight: 700;
-      letter-spacing: -0.02em; margin-top: 3px; line-height: 1.15;
-    }}
-    .info-tabs {{
-      display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 18px;
-    }}
-    .info-tab {{
-      border: 1px solid var(--border); background: var(--surface2); color: var(--muted);
-      padding: 6px 12px; border-radius: 999px; font-family: var(--font-sans);
-      font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
-    }}
-    .info-tab:hover {{ color: var(--text); border-color: var(--text); }}
-    .info-tab.active {{ background: var(--text); color: var(--bg); border-color: var(--text); }}
-    .info-body {{ display: flex; flex-direction: column; gap: 14px; font-size: 0.9rem; line-height: 1.55; color: var(--muted); }}
-    .info-lead {{ color: var(--text); font-size: 0.94rem; }}
-    .info-grid {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }}
-    @media (max-width: 620px) {{ .info-grid {{ grid-template-columns: 1fr; }} .info-dialog {{ padding: 20px 18px; }} }}
-    .info-card {{
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
-    }}
-    .info-card strong {{ color: var(--text); font-size: 0.92rem; }}
-    .info-card p {{ margin: 0; font-size: 0.83rem; color: var(--muted); line-height: 1.5; }}
-    .info-contact-box {{
-      background: var(--surface2); border: 1px solid var(--border); border-radius: 16px;
-      padding: 16px 18px; display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; flex-wrap: wrap;
-    }}
-    .info-email-val {{
-      font-family: var(--font-mono); font-size: 0.95rem; font-weight: 600; color: var(--text);
-      user-select: all;
-    }}
-    .info-actions {{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }}
-    .info-pill {{
-      display: inline-flex; align-items: center; gap: 6px;
-      border: 1px solid var(--border); background: var(--surface2); color: var(--text);
-      padding: 8px 14px; border-radius: 999px; font-family: var(--font-sans);
-      font-size: 0.8rem; font-weight: 600; cursor: pointer; text-decoration: none;
-      transition: all 0.15s ease;
-    }}
-    .info-pill:hover {{ border-color: var(--accent); color: var(--accent); }}
-    .info-pill.primary {{ background: var(--accent); color: #fff; border-color: var(--accent); }}
-    .info-pill.primary:hover {{ opacity: 0.92; color: #fff; }}
   </style>
 </head>
 <body>
@@ -586,13 +515,13 @@ def main():
     <div class="footer-top">
       <a href="#" class="footer-brand">Galler<em style="color:var(--accent);">ielle</em></a>
       <nav class="footer-links" aria-label="Footer navigation">
-        <a href="#for-designers" onclick="openInfo('designers', event)">For designers</a>
-        <a href="#hire-talent" onclick="openInfo('hire', event)">Hire talent</a>
-        <a href="#featuredStrip" onclick="goInspiration(event)">Inspiration</a>
-        <a href="#advertising" onclick="openInfo('advertising', event)">Advertising</a>
-        <a href="#blog" onclick="openInfo('blog', event)">Blog</a>
-        <a href="#about" onclick="openInfo('about', event)">About</a>
-        <a href="#support" onclick="openInfo('support', event)">Support</a>
+        <a href="pages/for-designers.html">For designers</a>
+        <a href="pages/hire-talent.html">Hire talent</a>
+        <a href="pages/inspiration.html">Inspiration</a>
+        <a href="pages/advertising.html">Advertising</a>
+        <a href="pages/blog.html">Blog</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/support.html">Support</a>
       </nav>
       <div class="footer-social" aria-label="Social links">
         <a href="https://x.com/intent/tweet?text=Explore%20curated%20website%20templates%20on%20Gallerielle&amp;url=https%3A%2F%2Fgallerielle.vercel.app%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
@@ -604,32 +533,18 @@ def main():
     <div class="footer-bottom">
       <div class="footer-bottom-group">
         <span>© 2026 Gallerielle</span>
-        <a href="#terms" onclick="openInfo('terms', event)">Terms</a>
-        <a href="#privacy" onclick="openInfo('privacy', event)">Privacy</a>
-        <a href="#cookies" onclick="openInfo('cookies', event)">Cookies</a>
+        <a href="pages/terms.html">Terms</a>
+        <a href="pages/privacy.html">Privacy</a>
+        <a href="pages/cookies.html">Cookies</a>
       </div>
       <div class="footer-bottom-group">
-        <a href="#categoryFilters" onclick="filterAndScroll('Development', event)">Jobs</a>
-        <a href="#categoryFilters" onclick="focusTags(event)">Tags</a>
-        <a href="#places" onclick="openInfo('places', event)">Places</a>
-        <a href="#resources" onclick="openInfo('resources', event)">Resources</a>
+        <a href="pages/jobs.html">Jobs</a>
+        <a href="pages/tags.html">Tags</a>
+        <a href="pages/places.html">Places</a>
+        <a href="pages/resources.html">Resources</a>
       </div>
     </div>
   </footer>
-
-  <div id="infoModal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
-    <div class="info-dialog">
-      <div class="info-head">
-        <div>
-          <div class="info-eyebrow" id="infoEyebrow">Gallerielle</div>
-          <h2 class="info-title" id="infoModalTitle">Details</h2>
-        </div>
-        <button id="closeInfoModal" type="button" class="v-btn" aria-label="Close modal">✕ Close</button>
-      </div>
-      <div class="info-tabs" id="infoTabs"></div>
-      <div class="info-body" id="infoBody"></div>
-    </div>
-  </div>
 
   <div id="viewerModal" class="viewer-modal" role="dialog" aria-modal="true">
     <div class="viewer-bar">
@@ -835,352 +750,6 @@ def main():
       if (btn) btn.click();
     }};
 
-    window.filterAndScroll = function(cat, e) {{
-      if (e) e.preventDefault();
-      closeInfo();
-      filterByCat(cat);
-      const target = document.getElementById('categoryFilters');
-      if (target) target.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
-    }};
-
-    window.filterLayoutAndScroll = function(layoutId, e) {{
-      if (e) e.preventDefault();
-      closeInfo();
-      const chip = document.querySelector(`#categoryFilters .chip[data-layout-chip="${{layoutId}}"]`);
-      if (chip) {{
-        chip.click();
-      }} else {{
-        activeCat = 'all';
-        activeLayout = layoutId;
-        layoutSelect.value = layoutId;
-        applyFilters();
-      }}
-      const target = document.getElementById('galleryGrid');
-      if (target) target.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
-    }};
-
-    window.filterCityAndScroll = function(city) {{
-      closeInfo();
-      activeCat = 'all';
-      activeLayout = 'all';
-      layoutSelect.value = 'all';
-      document.querySelectorAll('#categoryFilters .chip').forEach(b => b.classList.remove('active'));
-      const discover = document.querySelector('#categoryFilters .chip[data-cat="all"]');
-      if (discover) discover.classList.add('active');
-      const input = document.getElementById('searchInput');
-      if (input) input.value = city;
-      searchTerm = city;
-      applyFilters();
-      const target = document.getElementById('galleryGrid');
-      if (target) target.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
-    }};
-
-    window.goInspiration = function(e) {{
-      if (e) e.preventDefault();
-      closeInfo();
-      const strip = document.getElementById('featuredStrip');
-      if (strip) {{
-        strip.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
-        strip.classList.remove('strip-highlight');
-        void strip.offsetWidth;
-        strip.classList.add('strip-highlight');
-      }}
-    }};
-
-    window.focusTags = function(e) {{
-      if (e) e.preventDefault();
-      closeInfo();
-      filterByCat('all');
-      const input = document.getElementById('searchInput');
-      if (input) {{
-        input.value = '';
-        searchTerm = '';
-        applyFilters();
-      }}
-      const target = document.getElementById('categoryFilters');
-      if (target) target.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
-      setTimeout(() => {{ if (input) input.focus(); }}, 350);
-    }};
-
-    const CONTACT_EMAIL = 'tejasdhakate62@gmail.com';
-    const INFO_TABS = [
-      ['designers', 'For designers'],
-      ['hire', 'Hire talent'],
-      ['advertising', 'Advertising'],
-      ['blog', 'Blog'],
-      ['about', 'About'],
-      ['support', 'Support']
-    ];
-
-    window.copySupportEmail = async function(btn) {{
-      try {{
-        await navigator.clipboard.writeText(CONTACT_EMAIL);
-      }} catch (_) {{
-        const ta = document.createElement('textarea');
-        ta.value = CONTACT_EMAIL;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      }}
-      if (btn) {{
-        const orig = btn.textContent;
-        btn.textContent = '✓ Copied Email';
-        setTimeout(() => {{ btn.textContent = orig; }}, 1800);
-      }}
-    }};
-
-    const infoModal = document.getElementById('infoModal');
-    const infoEyebrow = document.getElementById('infoEyebrow');
-    const infoModalTitle = document.getElementById('infoModalTitle');
-    const infoTabs = document.getElementById('infoTabs');
-    const infoBody = document.getElementById('infoBody');
-
-    function buildInfoContent(key) {{
-      const cities = [...new Set(PORTFOLIOS.map(p => p.city).filter(Boolean))].sort();
-      const sections = {{
-        designers: {{
-          eyebrow: 'For Designers',
-          title: 'Crafted Website & Portfolio Systems',
-          html: `
-            <p class="info-lead">Every showcase on Gallerielle is a standalone, production-ready website with editorial typography, curated photography, responsive breakpoints, and instant <strong>.zip</strong> export.</p>
-            <div class="info-grid">
-              <div class="info-card">
-                <strong>Responsive Preview Built-In</strong>
-                <p>Click <em>Preview</em> on any card to inspect Desktop, Tablet (820px), and Mobile (400px) layouts before downloading.</p>
-              </div>
-              <div class="info-card">
-                <strong>Zero-Lock-In .zip Bundle</strong>
-                <p>Each download includes <code>index.html</code>, bundled local <code>assets/</code> images, and a clean deployment <code>README.txt</code>.</p>
-              </div>
-            </div>
-            <div class="info-actions">
-              <button type="button" class="info-pill primary" onclick="filterAndScroll('UI/UX &amp; Product')">Browse UI/UX &amp; Product →</button>
-              <button type="button" class="info-pill" onclick="filterAndScroll('Branding &amp; Agency')">Branding &amp; Agency</button>
-              <button type="button" class="info-pill" onclick="filterAndScroll('Visual &amp; 3D')">Visual &amp; Other</button>
-              <button type="button" class="info-pill" onclick="goInspiration()">Featured Inspiration</button>
-            </div>`
-        }},
-        hire: {{
-          eyebrow: 'Hire Talent',
-          title: 'Custom Portfolio & Web Engineering',
-          html: `
-            <p class="info-lead">Looking for a bespoke developer profile, SaaS launch page, or interactive showcase tailored to your brand? Reach out directly to Gallerielle creator <strong>Tejas Dhakate</strong>.</p>
-            <div class="info-contact-box">
-              <div>
-                <div style="font-size:0.75rem;color:var(--muted);margin-bottom:2px;">Direct Project Email</div>
-                <div class="info-email-val">${{CONTACT_EMAIL}}</div>
-              </div>
-              <div class="info-actions" style="margin-top:0;">
-                <button type="button" class="info-pill" onclick="copySupportEmail(this)">Copy Email</button>
-                <a class="info-pill primary" href="mailto:${{CONTACT_EMAIL}}?subject=Custom%20Website%20Inquiry%20-%20Gallerielle">Send Email ↗</a>
-              </div>
-            </div>
-            <div class="info-grid">
-              <div class="info-card">
-                <strong>Custom Template Tailoring</strong>
-                <p>Personal branding, developer profiles, dark-mode engineering consoles, and clean responsive landing pages.</p>
-              </div>
-              <div class="info-card">
-                <strong>Connect Directly</strong>
-                <p>Message via Instagram <a href="https://www.instagram.com/root.tejas/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">@root.tejas</a> or browse curated inspiration on <a href="https://pin.it/7wGmfhyP8" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">Pinterest</a>.</p>
-              </div>
-            </div>
-            <div class="info-actions">
-              <button type="button" class="info-pill" onclick="filterAndScroll('Development')">Browse Developer Profiles →</button>
-              <button type="button" class="info-pill" onclick="filterAndScroll('FinTech &amp; AI')">Browse FinTech &amp; AI</button>
-            </div>`
-        }},
-        advertising: {{
-          eyebrow: 'Advertising & Commerce',
-          title: 'High-Converting Ad & Brand Launch Templates',
-          html: `
-            <p class="info-lead">Explore dedicated business ad campaigns, product launch showcases, and e-commerce storefront templates engineered for clarity and conversion.</p>
-            <div class="info-actions">
-              <button type="button" class="info-pill primary" onclick="filterAndScroll('Business &amp; Ads')">Business &amp; Ads →</button>
-              <button type="button" class="info-pill" onclick="filterLayoutAndScroll('ad-campaign-hero')">Ad Campaign</button>
-              <button type="button" class="info-pill" onclick="filterLayoutAndScroll('brand-launch-ads')">Brand Launch Ads</button>
-              <button type="button" class="info-pill" onclick="filterAndScroll('Shopping &amp; Store')">Shopping &amp; Store</button>
-            </div>
-            <div class="info-contact-box">
-              <div>
-                <div style="font-size:0.75rem;color:var(--muted);margin-bottom:2px;">Sponsorships &amp; Featured Collaborations</div>
-                <div class="info-email-val">${{CONTACT_EMAIL}}</div>
-              </div>
-              <div class="info-actions" style="margin-top:0;">
-                <a class="info-pill" href="mailto:${{CONTACT_EMAIL}}?subject=Advertising%20Inquiry%20-%20Gallerielle">Contact for Ads ↗</a>
-              </div>
-            </div>`
-        }},
-        blog: {{
-          eyebrow: 'Blog & Notes',
-          title: 'Guides for Customizing & Launching Templates',
-          html: `
-            <div class="info-grid">
-              <div class="info-card">
-                <strong>Deploy a .zip Template Live in Minutes</strong>
-                <p>Download any template as a <code>.zip</code>, extract the folder, and drag it into Netlify Drop or push it to GitHub + Vercel with zero build tools needed.</p>
-                <div class="info-actions"><button type="button" class="info-pill" onclick="openInfo('resources')">Deployment Guide →</button></div>
-              </div>
-              <div class="info-card">
-                <strong>Picking the Right Architecture</strong>
-                <p>Use <em>Minimal Terminal</em> or <em>Dev System Arch</em> for engineering roles, <em>Editorial Monograph</em> for studios, and <em>SaaS Bento Aurora</em> for products.</p>
-                <div class="info-actions"><button type="button" class="info-pill" onclick="filterAndScroll('SaaS &amp; Startup')">Explore SaaS &amp; Startup →</button></div>
-              </div>
-              <div class="info-card">
-                <strong>Dark Mode &amp; Typography Craft</strong>
-                <p>Each template pairs expressive display serifs like <em>Fraunces</em> with crisp sans and monospace tokens tailored for readability across screens.</p>
-                <div class="info-actions"><button type="button" class="info-pill" onclick="filterAndScroll('UI/UX &amp; Product')">See Design Systems →</button></div>
-              </div>
-              <div class="info-card">
-                <strong>Follow Updates &amp; Daily Drops</strong>
-                <p>Catch new showcase reels, carousel breakdowns, and pins on Instagram and Pinterest.</p>
-                <div class="info-actions">
-                  <a class="info-pill" href="https://www.instagram.com/root.tejas/" target="_blank" rel="noopener noreferrer">@root.tejas ↗</a>
-                  <a class="info-pill" href="https://pin.it/7wGmfhyP8" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>
-                </div>
-              </div>
-            </div>`
-        }},
-        about: {{
-          eyebrow: 'About Gallerielle',
-          title: 'Curated Web Templates, Ready to Ship',
-          html: `
-            <p class="info-lead"><strong>Gallerielle</strong> is an open showcase gallery created by <strong>Tejas Dhakate</strong>, bringing together standalone website architectures across developer portfolios, creative studios, SaaS startups, advertising campaigns, and digital storefronts.</p>
-            <div class="info-grid">
-              <div class="info-card">
-                <strong>Self-Contained Architecture</strong>
-                <p>Every template runs cleanly with standard HTML, CSS, and JavaScript — no heavy frameworks or backend dependencies required.</p>
-              </div>
-              <div class="info-card">
-                <strong>Open Source &amp; Maintained</strong>
-                <p>Hosted live on Vercel and source-tracked on GitHub with direct single-template <code>.zip</code> packaging right inside your browser.</p>
-              </div>
-            </div>
-            <div class="info-actions">
-              <a class="info-pill primary" href="https://github.com/tejasdhakate/Gallerielle" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-              <a class="info-pill" href="https://www.instagram.com/root.tejas/" target="_blank" rel="noopener noreferrer">Instagram @root.tejas ↗</a>
-              <a class="info-pill" href="https://pin.it/7wGmfhyP8" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>
-              <button type="button" class="info-pill" onclick="openInfo('support')">Contact Support</button>
-            </div>`
-        }},
-        support: {{
-          eyebrow: 'Support & Contact',
-          title: 'Need Help? Get in Touch Directly',
-          html: `
-            <div class="info-contact-box">
-              <div>
-                <div style="font-size:0.75rem;color:var(--muted);margin-bottom:2px;">Official Support Email</div>
-                <div class="info-email-val">${{CONTACT_EMAIL}}</div>
-              </div>
-              <div class="info-actions" style="margin-top:0;">
-                <button type="button" class="info-pill" onclick="copySupportEmail(this)">Copy Email</button>
-                <a class="info-pill primary" href="mailto:${{CONTACT_EMAIL}}?subject=Gallerielle%20Support%20Request">Email Support ↗</a>
-              </div>
-            </div>
-            <div class="info-grid">
-              <div class="info-card">
-                <strong>Social &amp; Issue Tracker</strong>
-                <p>Message <a href="https://www.instagram.com/root.tejas/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">@root.tejas</a> on Instagram, check <a href="https://pin.it/7wGmfhyP8" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">Pinterest</a>, or open an issue on <a href="https://github.com/tejasdhakate/Gallerielle/issues" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">GitHub Issues ↗</a>.</p>
-              </div>
-              <div class="info-card">
-                <strong>.zip Download Tip</strong>
-                <p>For instant <code>.zip</code> bundling with images, browse via <code>gallerielle.vercel.app</code> or a local HTTP server (<code>python -m http.server</code>) rather than <code>file://</code>.</p>
-              </div>
-              <div class="info-card">
-                <strong>What’s Inside Each .zip</strong>
-                <p>Contains <code>index.html</code>, all referenced images inside <code>assets/</code>, and a quick-start <code>README.txt</code>.</p>
-              </div>
-              <div class="info-card">
-                <strong>Custom Requests &amp; Fixes</strong>
-                <p>Found a broken preview or need help customizing colors/fonts? Email <strong>${{CONTACT_EMAIL}}</strong> with the template name.</p>
-              </div>
-            </div>`
-        }},
-        terms: {{
-          eyebrow: 'Legal',
-          title: 'Terms of Use',
-          html: `
-            <p class="info-lead">Templates downloaded from Gallerielle may be customized and deployed for personal portfolios, client websites, and commercial launches.</p>
-            <div class="info-card">
-              <strong>Fair Use Guidelines</strong>
-              <p>You may edit layout, copy, colors, and deploy freely. Please do not redistribute unmodified template archives as a competing template marketplace.</p>
-            </div>
-            <div class="info-actions"><button type="button" class="info-pill" onclick="openInfo('support')">Questions? Contact Support</button></div>`
-        }},
-        privacy: {{
-          eyebrow: 'Legal',
-          title: 'Privacy Notice',
-          html: `
-            <p class="info-lead">Gallerielle requires no account sign-up, collects zero personal form submissions on this gallery page, and generates <code>.zip</code> downloads 100% locally in your browser.</p>
-            <div class="info-card">
-              <strong>Analytics &amp; Direct Contact</strong>
-              <p>Anonymous page-view telemetry is handled by Vercel Web Analytics. When you email <strong>${{CONTACT_EMAIL}}</strong>, your message is handled solely to reply to your inquiry.</p>
-            </div>`
-        }},
-        cookies: {{
-          eyebrow: 'Preferences',
-          title: 'Cookies & Local Storage',
-          html: `
-            <p class="info-lead">Gallerielle stays fast without ad-tracking cookies. Theme selection (Light / Dark mode) is stored strictly in your browser session.</p>
-            <div class="info-actions">
-              <button type="button" class="info-pill" onclick="localStorage.removeItem('gallerielle-theme');document.body.classList.remove('dark');document.getElementById('themeToggle').textContent='🌙 Dark';this.textContent='✓ Reset to Light Mode';">Reset Theme Preference</button>
-            </div>`
-        }},
-        places: {{
-          eyebrow: 'Directory',
-          title: 'Global Cities & Studios',
-          html: `
-            <p class="info-lead">Filter templates by the global studio cities featured across the curated showcase:</p>
-            <div class="info-actions">
-              ${{cities.map(c => `<button type="button" class="info-pill" onclick="filterCityAndScroll('${{c.replace(/'/g, "\\\\'")}}')">${{c}}</button>`).join('')}}
-            </div>`
-        }},
-        resources: {{
-          eyebrow: 'Resources',
-          title: 'Deployment & Typography Stack',
-          html: `
-            <div class="info-grid">
-              <div class="info-card">
-                <strong>Fast Static Hosting</strong>
-                <p>Deploy extracted <code>.zip</code> folders directly to <strong>Vercel</strong>, <strong>Netlify Drop</strong>, or <strong>GitHub Pages</strong> with zero build pipeline.</p>
-              </div>
-              <div class="info-card">
-                <strong>Typography &amp; Icons</strong>
-                <p>Uses Google Fonts (<code>Fraunces</code>, <code>Plus Jakarta Sans</code>, <code>JetBrains Mono</code>) and crisp inline vector icons.</p>
-              </div>
-            </div>
-            <div class="info-actions">
-              <a class="info-pill primary" href="https://github.com/tejasdhakate/Gallerielle" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
-              <button type="button" class="info-pill" onclick="openInfo('support')">Support &amp; Email</button>
-            </div>`
-        }}
-      }};
-      return sections[key] || sections.support;
-    }}
-
-    window.openInfo = function(key, e) {{
-      if (e) e.preventDefault();
-      const data = buildInfoContent(key);
-      infoEyebrow.textContent = data.eyebrow;
-      infoModalTitle.textContent = data.title;
-      infoTabs.innerHTML = INFO_TABS.map(([id, label]) =>
-        `<button type="button" class="info-tab ${{id === key ? 'active' : ''}}" onclick="openInfo('${{id}}')">${{label}}</button>`
-      ).join('');
-      infoBody.innerHTML = data.html;
-      infoModal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }};
-
-    window.closeInfo = function() {{
-      if (!infoModal.classList.contains('open')) return;
-      infoModal.classList.remove('open');
-      if (!modal.classList.contains('open')) document.body.style.overflow = '';
-    }};
-
-    document.getElementById('closeInfoModal').addEventListener('click', closeInfo);
-    infoModal.addEventListener('click', e => {{ if (e.target === infoModal) closeInfo(); }});
-
     document.getElementById('viewGridBtn').addEventListener('click', () => {{
       grid.classList.remove('horizontal-line');
       document.getElementById('viewGridBtn').classList.add('active');
@@ -1341,7 +910,6 @@ def main():
     document.getElementById('nextBtn').addEventListener('click', () => {{ currentIdx = (currentIdx + 1) % filtered.length; loadCurrent(); }});
     document.getElementById('closeViewer').addEventListener('click', () => {{ modal.classList.remove('open'); frame.src = 'about:blank'; document.body.style.overflow = ''; }});
     document.addEventListener('keydown', e => {{
-      if (e.key === 'Escape' && infoModal.classList.contains('open')) {{ closeInfo(); return; }}
       if (!modal.classList.contains('open')) return;
       if (e.key === 'Escape') document.getElementById('closeViewer').click();
       if (e.key === 'ArrowRight') document.getElementById('nextBtn').click();
@@ -1379,6 +947,32 @@ def main():
     // Render Featured 30 Architectures horizontal scroll line (duplicated for seamless leftward loop)
     const featuredList = [...PORTFOLIOS.slice(300, 310), ...PORTFOLIOS.slice(100, 110), ...PORTFOLIOS.slice(0, 10)];
     featuredStrip.innerHTML = [...featuredList, ...featuredList].map(renderCard).join('');
+
+    // Apply incoming filter query params when returning from section pages
+    const urlParams = new URLSearchParams(window.location.search);
+    const initCat = urlParams.get('cat');
+    const initLayout = urlParams.get('layout');
+    const initQuery = urlParams.get('q');
+    if (initLayout) {{
+      activeLayout = initLayout;
+      layoutSelect.value = initLayout;
+      const lChip = document.querySelector(`#categoryFilters .chip[data-layout-chip="${{initLayout}}"]`);
+      if (lChip) {{
+        activeCat = 'all';
+        document.querySelectorAll('#categoryFilters .chip').forEach(b => b.classList.remove('active'));
+        lChip.classList.add('active');
+      }}
+    }} else if (initCat) {{
+      activeCat = initCat;
+      document.querySelectorAll('#categoryFilters .chip').forEach(b => {{
+        b.classList.toggle('active', b.dataset.cat === initCat);
+      }});
+    }}
+    if (initQuery) {{
+      searchTerm = initQuery;
+      const searchBox = document.getElementById('searchInput');
+      if (searchBox) searchBox.value = initQuery;
+    }}
     applyFilters();
 
     // Smooth slow leftward (<-) auto-scroll ONLY on the featured horizontal strip
@@ -1428,7 +1022,8 @@ def main():
 """
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html_doc)
-    print(f"Rebuilt Dribbble-style Gallerielle gallery -> {out_path}")
+    section_files = build_section_pages(base_dir, portfolios)
+    print(f"Rebuilt Dribbble-style Gallerielle gallery -> {out_path} (+ {len(section_files)} section pages)")
 
 
 if __name__ == "__main__":
