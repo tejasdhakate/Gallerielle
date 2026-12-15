@@ -6,8 +6,6 @@ from urllib.parse import quote
 CONTACT_EMAIL = "tejasdhakate62@gmail.com"
 INSTAGRAM_URL = "https://www.instagram.com/root.tejas/"
 PINTEREST_URL = "https://pin.it/7wGmfhyP8"
-GITHUB_URL = "https://github.com/tejasdhakate/Gallerielle"
-ISSUES_URL = "https://github.com/tejasdhakate/Gallerielle/issues"
 
 X_SHARE_URL = (
     "https://x.com/intent/tweet?"
@@ -90,7 +88,7 @@ def render_page(
   <title>{page_title} — Gallerielle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <style>
     :root {{
@@ -103,7 +101,6 @@ def render_page(
       --accent: #ea4c89;
       --font-fancy: 'Fraunces', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
     }}
     body.dark {{
       --bg: #0f0f13;
@@ -119,7 +116,7 @@ def render_page(
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       transition: background 0.25s, color 0.25s;
       min-height: 100vh;
       display: flex;
@@ -173,7 +170,7 @@ def render_page(
       flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 44px 28px 68px;
     }}
     .hero-eyebrow {{
-      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+      font-size: 0.76rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);
       margin-bottom: 10px;
     }}
@@ -203,14 +200,10 @@ def render_page(
     .card h3 {{ font-size: 1rem; font-weight: 700; color: var(--text); }}
     .card p, .card li {{ font-size: 0.9rem; color: var(--muted); }}
     .card ul {{ padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }}
-    .card code {{
-      font-family: var(--font-mono); font-size: 0.82rem; background: var(--surface2);
-      padding: 2px 6px; border-radius: 6px; color: var(--text);
-    }}
 
     .step-num {{
-      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
-      color: var(--accent); letter-spacing: 0.06em;
+      font-size: 0.74rem; font-weight: 700;
+      color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase;
     }}
     .contact-banner {{
       background: var(--surface2); border: 1px solid var(--border); border-radius: 18px;
@@ -218,12 +211,11 @@ def render_page(
       gap: 18px; flex-wrap: wrap;
     }}
     .email-display {{
-      font-family: var(--font-mono); font-size: 1.05rem; font-weight: 600;
+      font-size: 1.06rem; font-weight: 700;
       color: var(--text); user-select: all; margin-top: 2px;
     }}
     .actions {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }}
 
-    /* Interactive Forms, Inspectors & Accordions */
     .builder-card {{
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
       padding: 26px 28px; display: flex; flex-direction: column; gap: 16px;
@@ -244,32 +236,51 @@ def render_page(
     .field-textarea {{ min-height: 92px; resize: vertical; line-height: 1.5; }}
     .brief-preview {{
       background: var(--surface2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 16px; font-family: var(--font-mono); font-size: 0.78rem;
-      color: var(--text); white-space: pre-wrap; line-height: 1.5;
+      padding: 14px 16px; font-size: 0.86rem;
+      color: var(--text); white-space: pre-wrap; line-height: 1.6;
     }}
 
-    .code-box {{
-      background: #0d0c22; color: #f5f5f7; border-radius: 14px; padding: 18px 20px;
-      font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.65;
-      overflow-x: auto; white-space: pre;
+    /* Editorial Story / Blog Feed */
+    .story-grid {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }}
+    @media (max-width: 780px) {{ .story-grid {{ grid-template-columns: 1fr; }} }}
+    .story-card {{
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }}
+    .story-card:hover {{ transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }}
+    .story-cover {{
+      width: 100%; height: 210px; object-fit: cover; display: block;
+    }}
+    .story-content {{ padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }}
+    .story-meta {{
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+    }}
+    .story-read {{ color: var(--muted); font-weight: 600; }}
+    .story-card h2 {{
+      font-family: var(--font-fancy); font-size: 1.32rem; font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.2; color: var(--text);
+    }}
+    .story-card p {{ font-size: 0.9rem; color: var(--muted); line-height: 1.6; }}
+
     .faq-list {{ display: flex; flex-direction: column; gap: 10px; }}
     .faq-item {{
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 18px; transition: border-color 0.15s;
+      padding: 15px 18px; transition: border-color 0.15s;
     }}
     .faq-item[open] {{ border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }}
     .faq-item summary {{
       cursor: pointer; font-weight: 700; font-size: 0.94rem; color: var(--text);
       list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }}
-    .faq-item summary::after {{ content: '+'; font-family: var(--font-mono); font-size: 1.1rem; color: var(--muted); }}
+    .faq-item summary::after {{ content: '+'; font-size: 1.15rem; color: var(--muted); }}
     .faq-item[open] summary::after {{ content: '−'; color: var(--accent); }}
     .faq-item p, .faq-item .faq-body {{
-      margin-top: 10px; font-size: 0.89rem; color: var(--muted); line-height: 1.6;
+      margin-top: 10px; font-size: 0.9rem; color: var(--muted); line-height: 1.6;
     }}
     .article-tag {{
-      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+      font-size: 0.72rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
     }}
 
@@ -420,36 +431,15 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
         for _, lname in architectures
     )
 
-    designers_js = """
-      const DESIGN_TABS = {
-        tree: `gallerielle-bundle/
-├── index.html        # Complete semantic layout, styles & interactions
-├── README.txt        # Template credits & 1-minute deployment notes
-└── assets/
-    ├── hero.jpg      # High-resolution focal photography
-    └── portrait.jpg  # Bundled profile / avatar imagery`,
-        tokens: `:root {
-  --bg: #ffffff;
-  --surface: #f8f7f4;
-  --text: #0d0c22;
-  --muted: #6e6d7a;
-  --accent: #ea4c89;
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-}`,
-        responsive: `@media (max-width: 1024px) { /* Tablet 820px frame adjustments */ }
-@media (max-width: 640px)  { /* Mobile 400px single-column stack */ }
-
-/* Tip: Click "Preview" on any card in the gallery
-   to test Desktop, Tablet, and Mobile live before exporting. */`
-      };
-      const codeBox = document.getElementById('designerCodeBox');
-      document.querySelectorAll('[data-dtab]').forEach(btn => {
+    story_filter_js = """
+      document.querySelectorAll('[data-story-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-dtab]').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('[data-story-filter]').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          codeBox.textContent = DESIGN_TABS[btn.dataset.dtab];
+          const tag = btn.dataset.storyFilter;
+          document.querySelectorAll('[data-story-item]').forEach(item => {
+            item.style.display = (tag === 'all' || item.dataset.storyItem === tag) ? '' : 'none';
+          });
         });
       });
     """
@@ -533,81 +523,93 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
     pages = [
         (
             "for-designers",
-            "For Designers",
-            "For Designers",
-            "Inspectable Layout Craft, Zero Build Overhead",
-            "Built for UI/UX designers, studio leads, and creative directors who want clean typography, structured grids, and immediate `.zip` exports.",
+            "For Designers — Design Journal",
+            "For Designers · Design Stories",
+            "Editorial Stories on Visual Craft & Portfolio Direction",
+            "Thoughtful essays and visual playbooks curated for designers, art directors, and creative studios shaping standout websites.",
             f"""
-            <div class="builder-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-                <div>
-                  <h2 style="font-family:var(--font-fancy);font-size:1.35rem;">Inside Every Downloaded Bundle</h2>
-                  <p style="font-size:0.88rem;color:var(--muted);">Switch tabs to inspect the exact folder layout, design tokens, and responsive rules.</p>
-                </div>
-                <div class="actions" style="margin-top:0;">
-                  <button type="button" class="pill-btn active" data-dtab="tree">Folder Structure</button>
-                  <button type="button" class="pill-btn" data-dtab="tokens">CSS Tokens</button>
-                  <button type="button" class="pill-btn" data-dtab="responsive">Breakpoints</button>
-                </div>
-              </div>
-              <pre id="designerCodeBox" class="code-box">gallerielle-bundle/
-├── index.html        # Complete semantic layout, styles &amp; interactions
-├── README.txt        # Template credits &amp; 1-minute deployment notes
-└── assets/
-    ├── hero.jpg      # High-resolution focal photography
-    └── portrait.jpg  # Bundled profile / avatar imagery</pre>
+            <div class="actions" style="margin-top:0;">
+              <button type="button" class="pill-btn active" data-story-filter="all">All Stories</button>
+              <button type="button" class="pill-btn" data-story-filter="direction">Visual Direction</button>
+              <button type="button" class="pill-btn" data-story-filter="typography">Typography</button>
+              <button type="button" class="pill-btn" data-story-filter="cases">Case Studies</button>
+              <button type="button" class="pill-btn" data-story-filter="pitch">Client Pitching</button>
             </div>
-            <div class="grid-3">
-              <div class="card">
-                <div class="step-num">01 / PREVIEW</div>
-                <h3>Desktop, Tablet &amp; Mobile</h3>
-                <p>Open any template card to switch between Desktop, Tablet (`820px`), and Mobile (`400px`) frames side by side.</p>
-              </div>
-              <div class="card">
-                <div class="step-num">02 / CUSTOMIZE</div>
-                <h3>Self-Contained CSS Variables</h3>
-                <p>Adjust surface tones, accent color, and Google Font pairings in one top CSS block—no framework compile step.</p>
-              </div>
-              <div class="card">
-                <div class="step-num">03 / PUBLISH</div>
-                <h3>Local Assets Included</h3>
-                <p>Images referenced in HTML are automatically packaged inside <code>assets/</code> with clean relative links.</p>
-              </div>
-            </div>
-            <div class="card">
-              <h3>Explore Designer-Focused Categories</h3>
-              <div class="actions">
-                <a class="pill-btn primary" href="{cat_link('UI/UX & Product')}">UI/UX &amp; Product →</a>
-                <a class="pill-btn" href="{cat_link('Branding & Agency')}">Branding &amp; Agency</a>
-                <a class="pill-btn" href="{cat_link('Visual & 3D')}">Visual &amp; Other</a>
-                <a class="pill-btn" href="{layout_link('awwwards-editorial')}">Editorial Showcase</a>
-              </div>
+
+            <div class="story-grid">
+              <article class="story-card" data-story-item="direction">
+                <img class="story-cover" src="../assets/editorial-terracotta-arch.jpg" alt="Architectural visual direction" loading="lazy" />
+                <div class="story-content">
+                  <div class="story-meta"><span>Visual Direction</span><span class="story-read">3 min read</span></div>
+                  <h2>Leading with Atmosphere Before Navigation</h2>
+                  <p>Strong portfolio sites set their mood within the first screen. Pairing expressive photography with calm negative space invites visitors to explore deeper instead of rushing past busy toolbars.</p>
+                  <div class="actions">
+                    <a class="pill-btn" href="{cat_link('Branding & Agency')}">Explore Studio Layouts →</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="story-card" data-story-item="typography">
+                <img class="story-cover" src="../assets/project-brand-brochure.jpg" alt="Editorial typography showcase" loading="lazy" />
+                <div class="story-content">
+                  <div class="story-meta"><span>Typography</span><span class="story-read">4 min read</span></div>
+                  <h2>Why Expressive Serifs Still Anchor Modern Portfolios</h2>
+                  <p>Mixing italic editorial headlines with crisp geometric body text gives digital work the tactile warmth of print magazines while staying clear across laptop and mobile screens.</p>
+                  <div class="actions">
+                    <a class="pill-btn" href="{cat_link('UI/UX & Product')}">Browse Product Design →</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="story-card" data-story-item="cases">
+                <img class="story-cover" src="../assets/project-saas-laptop.jpg" alt="Product case study presentation" loading="lazy" />
+                <div class="story-content">
+                  <div class="story-meta"><span>Case Studies</span><span class="story-read">5 min read</span></div>
+                  <h2>Framing Work Around Outcomes Instead of Lists</h2>
+                  <p>Clients remember measurable clarity—how a redesign lifted conversion or streamlined onboarding—more than long feature inventories. Present one crisp hero frame, key results, and responsive views.</p>
+                  <div class="actions">
+                    <a class="pill-btn" href="{layout_link('awwwards-editorial')}">See Editorial Showcases →</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="story-card" data-story-item="pitch">
+                <img class="story-cover" src="../assets/abstract-glass-pastel.jpg" alt="Brand identity moodboard" loading="lazy" />
+                <div class="story-content">
+                  <div class="story-meta"><span>Client Pitching</span><span class="story-read">3 min read</span></div>
+                  <h2>Turning Curated Foundations into Bespoke Brands</h2>
+                  <p>Great design teams rarely start from blank white rectangles. Using a proven layout rhythm lets you focus energy on custom photography, authentic storytelling, and distinct brand palettes.</p>
+                  <div class="actions">
+                    <a class="pill-btn" href="{cat_link('Visual & 3D')}">Browse Visual &amp; Other →</a>
+                  </div>
+                </div>
+              </article>
             </div>
             """,
-            designers_js,
+            story_filter_js,
         ),
         (
             "hire-talent",
             "Hire Talent",
             "Custom Web Studio",
             "Commission a Tailored Portfolio or Launch Site",
-            "Pick a visual direction from Gallerielle and build a focused project brief for custom design, branding, or frontend engineering with Tejas Dhakate.",
+            "Pick a visual direction from Gallerielle and build a focused project brief for custom design, branding, or launch-ready website creation with Tejas Dhakate.",
             f"""
             <div class="grid-3">
               <div class="card">
-                <div class="step-num">STEP 01</div>
+                <div class="step-num">Step 01</div>
                 <h3>Choose a Direction</h3>
-                <p>Pick any Gallerielle architecture as your visual starting point—editorial, terminal OS, SaaS bento, or commerce flagship.</p>
+                <p>Pick any Gallerielle style as your starting point—editorial studio, clean builder profile, startup showcase, or flagship store.</p>
               </div>
               <div class="card">
-                <div class="step-num">STEP 02</div>
+                <div class="step-num">Step 02</div>
                 <h3>Tailor Copy &amp; Identity</h3>
                 <p>Send your brief below with your brand colors, domain goals, and sections you need customized.</p>
               </div>
               <div class="card">
-                <div class="step-num">STEP 03</div>
-                <h3>Clean Static Delivery</h3>
-                <p>Receive fast, responsive HTML/CSS/JS ready to host on Vercel, Netlify, or your custom domain.</p>
+                <div class="step-num">Step 03</div>
+                <h3>Launch-Ready Delivery</h3>
+                <p>Receive a complete, responsive bespoke website tailored to your identity and ready to publish on your domain.</p>
               </div>
             </div>
 
@@ -621,14 +623,14 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
                   <label class="field-label" for="briefType">Project Type</label>
                   <select id="briefType" class="field-select">
                     <option value="Personal Portfolio Website">Personal Portfolio Website</option>
-                    <option value="Developer Profile &amp; Docs">Developer Profile &amp; Docs</option>
+                    <option value="Developer &amp; Builder Profile">Developer &amp; Builder Profile</option>
                     <option value="SaaS Product Launch Page">SaaS Product Launch Page</option>
                     <option value="Business Ad / Campaign Landing Page">Business Ad / Campaign Landing Page</option>
                     <option value="Boutique E-Commerce Storefront">Boutique E-Commerce Storefront</option>
                   </select>
                 </div>
                 <div>
-                  <label class="field-label" for="briefStyle">Reference Architecture</label>
+                  <label class="field-label" for="briefStyle">Reference Style</label>
                   <select id="briefStyle" class="field-select">
                     <option value="Let's decide together">Let's decide together</option>
                     {arch_options_html}
@@ -644,7 +646,7 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
                 </div>
                 <div>
                   <label class="field-label" for="briefNotes">Project Goals &amp; Notes</label>
-                  <input id="briefNotes" class="field-input" type="text" placeholder="e.g., Dark theme, 4 project case studies, custom domain..." />
+                  <input id="briefNotes" class="field-input" type="text" placeholder="e.g., Light minimal theme, 4 featured projects, custom domain..." />
                 </div>
               </div>
               <div id="briefPreview" class="brief-preview"></div>
@@ -656,7 +658,7 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
             </div>
 
             <div class="card">
-              <h3>Explore Live Engineering &amp; Studio Showcases</h3>
+              <h3>Explore Live Showcases</h3>
               <div class="actions">
                 <a class="pill-btn primary" href="{cat_link('Development')}">Developer Profiles →</a>
                 <a class="pill-btn" href="{cat_link('FinTech & AI')}">FinTech &amp; AI</a>
@@ -670,8 +672,8 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
             "inspiration",
             "Inspiration",
             "Inspiration",
-            "Visual Architectures & Layout Systems",
-            "Compare layout structures across editorial monographs, Swiss brutalist grids, developer terminals, and luxury showcases before diving into the gallery.",
+            "Visual Styles & Creative Directions",
+            "Compare visual approaches across editorial monographs, Swiss grid layouts, bold storefronts, and luxury showcases before diving into the gallery.",
             f"""
             <div class="actions">
               <a class="pill-btn primary" href="../index.html#featuredStrip">Jump to Live Horizontal Showcase →</a>
@@ -684,13 +686,13 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
                 <div class="actions"><a class="pill-btn" href="{layout_link('architectural-monograph')}">Explore Style →</a></div>
               </div>
               <div class="card">
-                <h3>Developer Terminal OS</h3>
-                <p>Monospace status bars, system architecture blocks, and dark-mode consoles engineered for technical builders.</p>
+                <h3>Modern Builder Console</h3>
+                <p>Focused dark surfaces, crisp typography hierarchy, and compact project highlights built for technical specialists.</p>
                 <div class="actions"><a class="pill-btn" href="{layout_link('dev-terminal-os')}">Explore Style →</a></div>
               </div>
               <div class="card">
-                <h3>SaaS Bento Aurora</h3>
-                <p>Soft ambient gradients, modular bento metrics, and crisp product frames for software teams.</p>
+                <h3>Startup Bento Aurora</h3>
+                <p>Soft ambient gradients, modular feature cards, and crisp product frames for modern software teams.</p>
                 <div class="actions"><a class="pill-btn" href="{layout_link('saas-bento-aurora')}">Explore Style →</a></div>
               </div>
               <div class="card">
@@ -699,13 +701,13 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
                 <div class="actions"><a class="pill-btn" href="{layout_link('realestate-luxury')}">Explore Style →</a></div>
               </div>
               <div class="card">
-                <h3>Esports &amp; Gaming HUD</h3>
-                <p>Bold neon-accented UI cards, tournament stats, and high-energy typography built for gaming brands.</p>
+                <h3>Esports &amp; Gaming</h3>
+                <p>Bold high-energy accent cards, tournament highlights, and dynamic visuals crafted for gaming brands.</p>
                 <div class="actions"><a class="pill-btn" href="{layout_link('gaming-esports')}">Explore Style →</a></div>
               </div>
               <div class="card">
                 <h3>Swiss Brutalist</h3>
-                <p>Strict hairline rules, oversized grotesk indices, and disciplined grid clarity with zero clutter.</p>
+                <p>Clean geometric balance, bold headline scale, and disciplined grid clarity with zero clutter.</p>
                 <div class="actions"><a class="pill-btn" href="{layout_link('swiss-brutalist')}">Explore Style →</a></div>
               </div>
             </div>
@@ -717,12 +719,12 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
             "Advertising",
             "Advertising & Commerce",
             "High-Converting Ad Campaigns & Brand Storefronts",
-            "Purpose-built launch pages and commercial storefront architectures designed around clear offers, social proof, and fast checkout paths.",
+            "Purpose-built launch pages and commercial storefront layouts designed around clear offers, social proof, and fast purchase paths.",
             f"""
             <div class="grid-2">
               <div class="card">
                 <h2>Campaign &amp; Ad Hero Layouts</h2>
-                <p>Structured with high-contrast offer hooks, performance proof strips, visual product spotlights, and crisp call-to-action flows.</p>
+                <p>Structured with high-contrast offer hooks, performance highlights, visual product spotlights, and crisp call-to-action flows.</p>
                 <div class="actions">
                   <a class="pill-btn primary" href="{cat_link('Business & Ads')}">Business &amp; Ads →</a>
                   <a class="pill-btn" href="{layout_link('ad-campaign-hero')}">Ad Campaign</a>
@@ -766,36 +768,35 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
             "blog",
             "Blog",
             "Gallerielle Journal",
-            "Playbooks, Guides & Release Notes",
-            "Practical walkthroughs on deploying static bundles, selecting the right architecture, and refining visual typography.",
+            "Stories, Guides & Creative Notes",
+            "Practical insights on choosing the right layout style, crafting compelling showcases, and launching your personal brand online.",
             f"""
             <div class="actions" style="margin-top:0;">
               <button type="button" class="pill-btn active" data-blog-filter="all">All Guides</button>
-              <button type="button" class="pill-btn" data-blog-filter="deploy">Deployment</button>
-              <button type="button" class="pill-btn" data-blog-filter="arch">Architecture</button>
-              <button type="button" class="pill-btn" data-blog-filter="craft">Visual Craft</button>
+              <button type="button" class="pill-btn" data-blog-filter="launch">Launching</button>
+              <button type="button" class="pill-btn" data-blog-filter="style">Layout Choice</button>
+              <button type="button" class="pill-btn" data-blog-filter="craft">Color &amp; Mood</button>
             </div>
             <div class="faq-list">
-              <details class="faq-item" data-blog-item="deploy" open>
-                <summary><span><span class="article-tag">Deployment</span> — Publish Any Downloaded .zip Live in Under a Minute</span></summary>
+              <details class="faq-item" data-blog-item="launch" open>
+                <summary><span><span class="article-tag">Launching</span> — From Template Download to Live Personal Website</span></summary>
                 <div class="faq-body">
-                  <p>1. Click <code>↓ .zip</code> on any card in Gallerielle to download a self-contained folder containing <code>index.html</code> and bundled <code>assets/</code>.</p>
-                  <p>2. Extract the archive on your device and open <code>index.html</code> to update your name, role, bio, and links.</p>
-                  <p>3. Drag the extracted folder straight onto <strong>Netlify Drop</strong>, or push to GitHub and import into <strong>Vercel</strong> with zero build commands.</p>
+                  <p>1. Preview any template across desktop, tablet, and mobile views to confirm the pacing fits your work.</p>
+                  <p>2. Click the download button to save the complete package with matched imagery ready to personalize.</p>
+                  <p>3. Swap in your portrait, project stories, and contact details, then publish directly to your custom domain.</p>
                 </div>
               </details>
-              <details class="faq-item" data-blog-item="arch">
-                <summary><span><span class="article-tag">Architecture</span> — Matching Website Structure to Your Work</span></summary>
+              <details class="faq-item" data-blog-item="style">
+                <summary><span><span class="article-tag">Layout Choice</span> — Matching Website Structure to Your Discipline</span></summary>
                 <div class="faq-body">
-                  <p>Software engineers and backend architects typically convert best with high-signal layouts like <em>Dev Terminal OS</em> and <em>DevTools API</em>, where system metrics and project stacks sit above the fold.</p>
-                  <p>Creative directors and studios shine with editorial pacing in <em>Editorial Monograph</em> and <em>Awwwards Editorial</em>, while founders and product teams get higher clarity with <em>SaaS Bento Aurora</em>.</p>
+                  <p>Technical builders and consultants often convert best with clean, high-clarity profiles where featured metrics and core capabilities appear right away.</p>
+                  <p>Creative directors and boutiques benefit from magazine pacing in our editorial collections, while growing startups communicate product value fastest with modular card layouts.</p>
                 </div>
               </details>
               <details class="faq-item" data-blog-item="craft">
-                <summary><span><span class="article-tag">Visual Craft</span> — Pairing Display Serifs with Functional Dark Mode</span></summary>
+                <summary><span><span class="article-tag">Color &amp; Mood</span> — Balancing Light &amp; Dark Themes Without Losing Contrast</span></summary>
                 <div class="faq-body">
-                  <p>Pairing italic display serifs like <em>Fraunces</em> with geometric sans UI text (<em>Plus Jakarta Sans</em>) creates warmth without sacrificing scannability across long project tables or cards.</p>
-                  <p>Keeping dark surfaces slightly warm (`#0f0f13` / `#18181f`) preserves border definition and avoids harsh pure-black contrast glare.</p>
+                  <p>Subtle surface warmth pairs naturally with expressive display typography, keeping visual photography vibrant while headlines stay effortless to scan on every screen size.</p>
                 </div>
               </details>
             </div>
@@ -806,29 +807,29 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
             "about",
             "About",
             "About Gallerielle",
-            "Independent Web Template Gallery & Studio",
-            "Gallerielle is curated and built by Tejas Dhakate so creators, developers, and teams can inspect live website systems and download clean starter bundles immediately.",
+            "Curated Web Design Gallery & Creative Studio",
+            "Gallerielle is curated and built by Tejas Dhakate so designers, founders, and creators can discover inspiring website layouts and download ready starter packages immediately.",
             f"""
             <div class="grid-3">
               <div class="card">
-                <h3>Self-Contained Stack</h3>
-                <p>Built cleanly with standard HTML, CSS, and vanilla JavaScript—free from complex build pipelines or locked-in frameworks.</p>
+                <h3>Refined Craft</h3>
+                <p>Every showcase balances expressive display typography, curated photography, and clean visual storytelling.</p>
               </div>
               <div class="card">
                 <h3>Zero Friction Preview</h3>
-                <p>Test responsive frames directly in the showcase and export single-template `.zip` packages without sign-up gates.</p>
+                <p>Test responsive frames across desktop, tablet, and mobile directly in the gallery before downloading.</p>
               </div>
               <div class="card">
                 <h3>Continuous Curation</h3>
-                <p>Maintained with clean layout diversity spanning engineering consoles, luxury real estate, storefronts, and editorial monographs.</p>
+                <p>Built with rich style diversity spanning personal portfolios, luxury real estate, digital stores, and editorial studios.</p>
               </div>
             </div>
             <div class="card">
-              <h2>Maintainer &amp; Open Source Repository</h2>
-              <p>Created and maintained by <strong>Tejas Dhakate</strong>. Source code is hosted on GitHub and deployed live on Vercel.</p>
+              <h2>Curated by Tejas Dhakate</h2>
+              <p>Designed to help creative professionals and modern brands launch memorable digital presences quickly without unnecessary complexity.</p>
               <div class="actions">
-                <a class="pill-btn primary" href="{GITHUB_URL}" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
-                <a class="pill-btn" href="hire-talent.html">Start Custom Project</a>
+                <a class="pill-btn primary" href="hire-talent.html">Start Custom Project →</a>
+                <a class="pill-btn" href="for-designers.html">Design Stories</a>
                 <a class="pill-btn" href="support.html">Support &amp; Contact</a>
               </div>
             </div>
@@ -840,7 +841,7 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
             "Support",
             "Support & Contact",
             "Direct Support & Help Center",
-            "Have a question about customizing a template, reporting a broken link, or requesting help? Reach out directly or browse common answers below.",
+            "Have a question about customizing a template, reporting an issue, or requesting help? Reach out directly or browse common answers below.",
             f"""
             <div class="contact-banner">
               <div>
@@ -861,13 +862,13 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
                   <select id="supTopic" class="field-select">
                     <option value="Template Question">Template Question</option>
                     <option value="Custom Modification Help">Custom Modification Help</option>
-                    <option value="Report Visual Bug">Report Visual Bug</option>
+                    <option value="Report Visual Issue">Report Visual Issue</option>
                     <option value="General Feedback">General Feedback</option>
                   </select>
                 </div>
                 <div>
                   <label class="field-label" for="supTemplate">Template Name or Section (optional)</label>
-                  <input id="supTemplate" class="field-input" type="text" placeholder="e.g., Bento OS / Aurelia Studio" />
+                  <input id="supTemplate" class="field-input" type="text" placeholder="e.g., Aurelia Studio / Executive Split" />
                 </div>
                 <div>
                   <label class="field-label" for="supMsg">Message</label>
@@ -883,7 +884,7 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
                 <div class="card">
                   <h3>Other Direct Channels</h3>
                   <ul>
-                    <li><strong>GitHub Issues:</strong> <a href="{ISSUES_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">Open an issue or bug report ↗</a></li>
+                    <li><strong>Email:</strong> <a href="mailto:{CONTACT_EMAIL}" style="color:var(--accent);font-weight:600;">{CONTACT_EMAIL}</a></li>
                     <li><strong>Instagram:</strong> <a href="{INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">@root.tejas ↗</a></li>
                     <li><strong>Pinterest:</strong> <a href="{PINTEREST_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">Gallerielle Inspiration Board ↗</a></li>
                   </ul>
@@ -893,15 +894,15 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
                   <input id="faqSearch" class="field-input" type="search" placeholder="Search support answers..." />
                   <div id="supportFaqList" class="faq-list" style="margin-top:6px;">
                     <details class="faq-item">
-                      <summary>How do I edit text, colors, and images after downloading a .zip?</summary>
-                      <p>Unzip the folder, open <code>index.html</code> in any code editor, update the top CSS color variables and copy, and replace files inside <code>assets/</code>.</p>
+                      <summary>How can I customize text, colors, and photos after downloading?</summary>
+                      <p>Each downloaded template package includes clean layout files and bundled photography ready for you to swap in your brand name, portrait, project stories, and colors before publishing.</p>
                     </details>
                     <details class="faq-item">
-                      <summary>Can I deploy these templates for personal or commercial work?</summary>
+                      <summary>Can I use these templates for personal or commercial client work?</summary>
                       <p>Yes—templates are free to customize and publish for personal portfolios, studio sites, and commercial client launches.</p>
                     </details>
                     <details class="faq-item">
-                      <summary>How do I preview Tablet and Mobile views?</summary>
+                      <summary>How do I preview Tablet and Mobile layouts?</summary>
                       <p>Click <strong>Preview</strong> on any template card in the main gallery and use the <strong>Desktop</strong>, <strong>Tablet</strong>, or <strong>Mobile</strong> buttons in the top bar.</p>
                     </details>
                   </div>
@@ -921,7 +922,7 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
             <div class="grid-2">
               <div class="card">
                 <h3>Permitted Use</h3>
-                <p>You are free to download, customize, edit text/colors/images, and deploy templates for personal portfolios, client projects, and commercial launches.</p>
+                <p>You are free to download, customize, edit text, colors, and imagery, and publish templates for personal portfolios, client websites, and commercial launches.</p>
               </div>
               <div class="card">
                 <h3>Restrictions</h3>
@@ -941,7 +942,7 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
             <div class="grid-2">
               <div class="card">
                 <h3>Privacy &amp; Direct Inquiries</h3>
-                <p>Gallerielle requires no account sign-up and collects no personal profile data when browsing or downloading templates. Information shared when emailing <code>{CONTACT_EMAIL}</code> is used solely to respond to your message.</p>
+                <p>Gallerielle requires no account sign-up and collects no personal profile data when browsing or downloading templates. Information shared when emailing <strong>{CONTACT_EMAIL}</strong> is used solely to respond to your message.</p>
               </div>
               <div class="card">
                 <h3>Cookie Information</h3>
@@ -960,17 +961,17 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
             f"""
             <div class="grid-2">
               <div class="card">
-                <h3>Software &amp; Systems Engineers</h3>
-                <p>Highlight APIs, open-source tooling, benchmark telemetry, and engineering architecture.</p>
+                <h3>Engineers &amp; Builders</h3>
+                <p>Highlight notable projects, core expertise, and clean personal branding with clarity.</p>
                 <div class="actions">
                   <a class="pill-btn primary" href="{cat_link('Development')}">Developer Profiles →</a>
-                  <a class="pill-btn" href="{layout_link('devtools-console')}">DevTools API</a>
-                  <a class="pill-btn" href="{layout_link('dev-system-arch')}">System Architecture</a>
+                  <a class="pill-btn" href="{layout_link('devtools-console')}">DevTools Console</a>
+                  <a class="pill-btn" href="{layout_link('dev-system-arch')}">Systems Engineer</a>
                 </div>
               </div>
               <div class="card">
                 <h3>Product Designers &amp; Creative Leads</h3>
-                <p>Present UX case studies, visual identity systems, and flagship digital campaigns.</p>
+                <p>Present visual case studies, brand identity systems, and flagship digital campaigns.</p>
                 <div class="actions">
                   <a class="pill-btn primary" href="{cat_link('UI/UX & Product')}">UI/UX &amp; Product →</a>
                   <a class="pill-btn" href="{cat_link('Branding & Agency')}">Branding &amp; Agency</a>
@@ -984,8 +985,8 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
             "tags",
             "Tags Directory",
             "Directory",
-            "Browse by Industry & Architecture Tag",
-            "Select any category or layout architecture tag below to filter the live gallery immediately.",
+            "Browse by Industry & Style Tag",
+            "Select any category or visual style tag below to filter the live gallery immediately.",
             f"""
             <div class="card">
               <h3>Categories</h3>
@@ -994,7 +995,7 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
               </div>
             </div>
             <div class="card">
-              <h3>Architectures</h3>
+              <h3>Visual Styles</h3>
               <div class="actions">
                 {"".join(f'<a class="pill-btn" href="{layout_link(lid)}">{lname}</a>' for lid, lname in architectures)}
               </div>
@@ -1021,24 +1022,24 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
         (
             "resources",
             "Resources",
-            "Developer Resources",
-            "Hosting, Typography & Technical Stack",
-            "Everything powering Gallerielle templates and the fastest ways to take your downloaded bundle online.",
+            "Creative Resources",
+            "Brand Guides, Typography & Launch Checklists",
+            "Essential checklists and creative guidance to help personalize your template and take it live cleanly.",
             f"""
             <div class="grid-3">
               <div class="card">
-                <h3>Vercel / Netlify Drop</h3>
-                <p>Unzip your download and publish static HTML folders globally with free SSL in seconds.</p>
+                <h3>Pre-Launch Checklist</h3>
+                <p>Update your headline, swap in high-contrast portrait photography, test desktop and mobile previews, and verify your contact links.</p>
               </div>
               <div class="card">
-                <h3>Typography Stack</h3>
-                <p>Built on Google Fonts: <code>Fraunces</code>, <code>Plus Jakarta Sans</code>, and <code>JetBrains Mono</code>.</p>
+                <h3>Curated Typography</h3>
+                <p>Built around refined editorial display and clean sans-serif pairings designed for clarity and personality.</p>
               </div>
               <div class="card">
-                <h3>Open Source Code</h3>
-                <p>Explore the generator scripts and templates directly on GitHub.</p>
+                <h3>Need Bespoke Branding?</h3>
+                <p>Collaborate directly on custom visual direction, tailored sections, and complete site launches.</p>
                 <div class="actions">
-                  <a class="pill-btn primary" href="{GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+                  <a class="pill-btn primary" href="hire-talent.html">Start Project Brief →</a>
                 </div>
               </div>
             </div>

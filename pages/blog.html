@@ -6,7 +6,7 @@
   <title>Blog — Gallerielle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <style>
     :root {
@@ -19,7 +19,6 @@
       --accent: #ea4c89;
       --font-fancy: 'Fraunces', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
     }
     body.dark {
       --bg: #0f0f13;
@@ -35,7 +34,7 @@
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       transition: background 0.25s, color 0.25s;
       min-height: 100vh;
       display: flex;
@@ -89,7 +88,7 @@
       flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 44px 28px 68px;
     }
     .hero-eyebrow {
-      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+      font-size: 0.76rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);
       margin-bottom: 10px;
     }
@@ -119,14 +118,10 @@
     .card h3 { font-size: 1rem; font-weight: 700; color: var(--text); }
     .card p, .card li { font-size: 0.9rem; color: var(--muted); }
     .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-    .card code {
-      font-family: var(--font-mono); font-size: 0.82rem; background: var(--surface2);
-      padding: 2px 6px; border-radius: 6px; color: var(--text);
-    }
 
     .step-num {
-      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
-      color: var(--accent); letter-spacing: 0.06em;
+      font-size: 0.74rem; font-weight: 700;
+      color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase;
     }
     .contact-banner {
       background: var(--surface2); border: 1px solid var(--border); border-radius: 18px;
@@ -134,12 +129,11 @@
       gap: 18px; flex-wrap: wrap;
     }
     .email-display {
-      font-family: var(--font-mono); font-size: 1.05rem; font-weight: 600;
+      font-size: 1.06rem; font-weight: 700;
       color: var(--text); user-select: all; margin-top: 2px;
     }
     .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
 
-    /* Interactive Forms, Inspectors & Accordions */
     .builder-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
       padding: 26px 28px; display: flex; flex-direction: column; gap: 16px;
@@ -160,32 +154,51 @@
     .field-textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
     .brief-preview {
       background: var(--surface2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px 16px; font-family: var(--font-mono); font-size: 0.78rem;
-      color: var(--text); white-space: pre-wrap; line-height: 1.5;
+      padding: 14px 16px; font-size: 0.86rem;
+      color: var(--text); white-space: pre-wrap; line-height: 1.6;
     }
 
-    .code-box {
-      background: #0d0c22; color: #f5f5f7; border-radius: 14px; padding: 18px 20px;
-      font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.65;
-      overflow-x: auto; white-space: pre;
+    /* Editorial Story / Blog Feed */
+    .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 780px) { .story-grid { grid-template-columns: 1fr; } }
+    .story-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .story-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+    .story-cover {
+      width: 100%; height: 210px; object-fit: cover; display: block;
+    }
+    .story-content { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .story-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+    }
+    .story-read { color: var(--muted); font-weight: 600; }
+    .story-card h2 {
+      font-family: var(--font-fancy); font-size: 1.32rem; font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.2; color: var(--text);
+    }
+    .story-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
     .faq-list { display: flex; flex-direction: column; gap: 10px; }
     .faq-item {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 18px; transition: border-color 0.15s;
+      padding: 15px 18px; transition: border-color 0.15s;
     }
     .faq-item[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
     .faq-item summary {
       cursor: pointer; font-weight: 700; font-size: 0.94rem; color: var(--text);
       list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .faq-item summary::after { content: '+'; font-family: var(--font-mono); font-size: 1.1rem; color: var(--muted); }
+    .faq-item summary::after { content: '+'; font-size: 1.15rem; color: var(--muted); }
     .faq-item[open] summary::after { content: '−'; color: var(--accent); }
     .faq-item p, .faq-item .faq-body {
-      margin-top: 10px; font-size: 0.89rem; color: var(--muted); line-height: 1.6;
+      margin-top: 10px; font-size: 0.9rem; color: var(--muted); line-height: 1.6;
     }
     .article-tag {
-      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+      font-size: 0.72rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
     }
 
@@ -243,37 +256,36 @@
 
   <main>
     <div class="hero-eyebrow">Gallerielle Journal</div>
-    <h1>Playbooks, Guides & Release Notes</h1>
-    <p class="lead">Practical walkthroughs on deploying static bundles, selecting the right architecture, and refining visual typography.</p>
+    <h1>Stories, Guides & Creative Notes</h1>
+    <p class="lead">Practical insights on choosing the right layout style, crafting compelling showcases, and launching your personal brand online.</p>
     <div class="section-body">
       
             <div class="actions" style="margin-top:0;">
               <button type="button" class="pill-btn active" data-blog-filter="all">All Guides</button>
-              <button type="button" class="pill-btn" data-blog-filter="deploy">Deployment</button>
-              <button type="button" class="pill-btn" data-blog-filter="arch">Architecture</button>
-              <button type="button" class="pill-btn" data-blog-filter="craft">Visual Craft</button>
+              <button type="button" class="pill-btn" data-blog-filter="launch">Launching</button>
+              <button type="button" class="pill-btn" data-blog-filter="style">Layout Choice</button>
+              <button type="button" class="pill-btn" data-blog-filter="craft">Color &amp; Mood</button>
             </div>
             <div class="faq-list">
-              <details class="faq-item" data-blog-item="deploy" open>
-                <summary><span><span class="article-tag">Deployment</span> — Publish Any Downloaded .zip Live in Under a Minute</span></summary>
+              <details class="faq-item" data-blog-item="launch" open>
+                <summary><span><span class="article-tag">Launching</span> — From Template Download to Live Personal Website</span></summary>
                 <div class="faq-body">
-                  <p>1. Click <code>↓ .zip</code> on any card in Gallerielle to download a self-contained folder containing <code>index.html</code> and bundled <code>assets/</code>.</p>
-                  <p>2. Extract the archive on your device and open <code>index.html</code> to update your name, role, bio, and links.</p>
-                  <p>3. Drag the extracted folder straight onto <strong>Netlify Drop</strong>, or push to GitHub and import into <strong>Vercel</strong> with zero build commands.</p>
+                  <p>1. Preview any template across desktop, tablet, and mobile views to confirm the pacing fits your work.</p>
+                  <p>2. Click the download button to save the complete package with matched imagery ready to personalize.</p>
+                  <p>3. Swap in your portrait, project stories, and contact details, then publish directly to your custom domain.</p>
                 </div>
               </details>
-              <details class="faq-item" data-blog-item="arch">
-                <summary><span><span class="article-tag">Architecture</span> — Matching Website Structure to Your Work</span></summary>
+              <details class="faq-item" data-blog-item="style">
+                <summary><span><span class="article-tag">Layout Choice</span> — Matching Website Structure to Your Discipline</span></summary>
                 <div class="faq-body">
-                  <p>Software engineers and backend architects typically convert best with high-signal layouts like <em>Dev Terminal OS</em> and <em>DevTools API</em>, where system metrics and project stacks sit above the fold.</p>
-                  <p>Creative directors and studios shine with editorial pacing in <em>Editorial Monograph</em> and <em>Awwwards Editorial</em>, while founders and product teams get higher clarity with <em>SaaS Bento Aurora</em>.</p>
+                  <p>Technical builders and consultants often convert best with clean, high-clarity profiles where featured metrics and core capabilities appear right away.</p>
+                  <p>Creative directors and boutiques benefit from magazine pacing in our editorial collections, while growing startups communicate product value fastest with modular card layouts.</p>
                 </div>
               </details>
               <details class="faq-item" data-blog-item="craft">
-                <summary><span><span class="article-tag">Visual Craft</span> — Pairing Display Serifs with Functional Dark Mode</span></summary>
+                <summary><span><span class="article-tag">Color &amp; Mood</span> — Balancing Light &amp; Dark Themes Without Losing Contrast</span></summary>
                 <div class="faq-body">
-                  <p>Pairing italic display serifs like <em>Fraunces</em> with geometric sans UI text (<em>Plus Jakarta Sans</em>) creates warmth without sacrificing scannability across long project tables or cards.</p>
-                  <p>Keeping dark surfaces slightly warm (`#0f0f13` / `#18181f`) preserves border definition and avoids harsh pure-black contrast glare.</p>
+                  <p>Subtle surface warmth pairs naturally with expressive display typography, keeping visual photography vibrant while headlines stay effortless to scan on every screen size.</p>
                 </div>
               </details>
             </div>
