@@ -55,7 +55,6 @@ def render_page(
     footer_bottom_left = [
         ("terms", "Terms"),
         ("privacy", "Privacy"),
-        ("cookies", "Cookies"),
     ]
     footer_bottom_right = [
         ("jobs", "Jobs"),
@@ -616,35 +615,19 @@ def build_section_pages(base_dir: str, portfolios: list) -> list:
         ),
         (
             "privacy",
-            "Privacy Policy",
+            "Privacy & Cookie Policy",
             "Legal",
-            "Privacy Notice",
-            "Gallerielle is built to respect your privacy with zero account registration and local in-browser ZIP packaging.",
+            "Privacy & Cookie Notice",
+            "Standard privacy and cookie guidelines explaining how Gallerielle handles site functionality, analytics, and direct inquiries.",
             f"""
             <div class="grid-2">
               <div class="card">
-                <h3>No Accounts or Tracking Forms</h3>
-                <p>Browsing templates, filtering architectures, and generating <code>.zip</code> archives happen completely inside your browser without logins or databases.</p>
+                <h3>Privacy &amp; Direct Inquiries</h3>
+                <p>Gallerielle requires no account sign-up and collects no personal profile data when browsing or downloading templates. Information shared when emailing <code>{CONTACT_EMAIL}</code> is used solely to respond to your message.</p>
               </div>
               <div class="card">
-                <h3>Web Analytics &amp; Email</h3>
-                <p>Aggregate traffic metrics run via Vercel Web Analytics. Emails sent to <code>{CONTACT_EMAIL}</code> are used strictly to answer your request.</p>
-              </div>
-            </div>
-            """,
-        ),
-        (
-            "cookies",
-            "Cookies & Storage",
-            "Preferences",
-            "Cookies & Local Storage",
-            "Gallerielle uses minimal browser storage solely to remember your Light or Dark theme preference.",
-            """
-            <div class="card">
-              <h3>Stored Browser Preference</h3>
-              <p>Key: <code>gallerielle-theme</code> (values: <code>light</code> or <code>dark</code>). Zero third-party advertising cookies are set by Gallerielle.</p>
-              <div class="actions">
-                <button type="button" class="pill-btn primary" onclick="localStorage.removeItem('gallerielle-theme');document.body.classList.remove('dark');document.getElementById('themeToggle').textContent='🌙 Dark';this.textContent='✓ Theme Preference Cleared';">Clear Theme Preference</button>
+                <h3>Cookie Information</h3>
+                <p>Gallerielle uses only essential functional cookies for smooth site navigation and display preferences, along with aggregate traffic metrics to monitor overall site performance. No third-party advertising cookies or cross-site tracking profiles are used.</p>
               </div>
             </div>
             """,

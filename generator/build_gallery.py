@@ -535,7 +535,6 @@ def main():
         <span>© 2026 Gallerielle</span>
         <a href="pages/terms.html">Terms</a>
         <a href="pages/privacy.html">Privacy</a>
-        <a href="pages/cookies.html">Cookies</a>
       </div>
       <div class="footer-bottom-group">
         <a href="pages/jobs.html">Jobs</a>
