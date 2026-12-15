@@ -121,7 +121,7 @@ def main():
     /* Dribbble Pill Search Bar with Scope Dropdown + Circular Pink Button */
     .search-wrap {{
       position: relative;
-      flex: 1; min-width: 220px; max-width: 470px;
+      flex: 1; min-width: 250px; max-width: 450px;
       display: flex; align-items: center; gap: 6px;
       background: var(--surface2); border: 1.5px solid transparent; border-radius: 999px;
       padding: 5px 6px 5px 18px; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
@@ -136,7 +136,7 @@ def main():
       font-family: var(--font-sans); font-size: 0.87rem; color: var(--text);
     }}
     .search-wrap input::placeholder {{ color: var(--muted); }}
-    .scope-wrap {{ position: relative; flex-shrink: 0; }}
+    .scope-wrap {{ position: relative; flex-shrink: 0; border-left: 1px solid var(--border); padding-left: 6px; margin-left: 2px; }}
     .scope-btn {{
       border: none; background: transparent; color: var(--text); font-family: var(--font-sans);
       font-size: 0.82rem; font-weight: 600; padding: 6px 10px; border-radius: 999px;
@@ -220,7 +220,7 @@ def main():
       padding: 8px 4px; font-size: 0.92rem; font-weight: 600; color: var(--text); text-decoration: none;
       border-bottom: 1px solid var(--border);
     }}
-    @media (max-width: 1120px) {{
+    @media (max-width: 1260px) {{
       .nav-menus {{ display: none; }}
       .mobile-menu-btn {{ display: inline-flex; }}
     }}
@@ -281,7 +281,9 @@ def main():
     }}
     .filter-pills {{
       display: flex; gap: 6px; align-items: center; overflow-x: auto; scroll-behavior: smooth;
-      scrollbar-width: none; -ms-overflow-style: none; padding: 2px 4px; flex: 1;
+      scrollbar-width: none; -ms-overflow-style: none; padding: 2px 24px 2px 12px; flex: 1;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 26px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 26px), transparent 100%);
     }}
     .filter-pills::-webkit-scrollbar {{ display: none; }}
     .scroll-arrow {{
@@ -291,34 +293,40 @@ def main():
     }}
     .scroll-arrow:hover {{ border-color: var(--text); background: var(--surface2); }}
     .chip {{
+      height: 36px; display: inline-flex; align-items: center;
       border: 1px solid transparent; background: transparent; color: var(--text);
-      padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      padding: 0 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
       cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: background 0.15s, color 0.15s;
     }}
     .chip:hover {{ background: var(--surface2); }}
     .chip.active {{ background: var(--surface2); color: var(--text); border-color: var(--border); }}
     .toolbar-right {{ display: flex; align-items: center; gap: 10px; flex-shrink: 0; }}
     .view-toggle {{
-      display: inline-flex; background: var(--surface2); border: 1px solid var(--border);
+      height: 36px; display: inline-flex; align-items: center; background: var(--surface2); border: 1px solid var(--border);
       border-radius: 10px; padding: 3px; gap: 3px;
     }}
     .vt-btn {{
+      height: 28px; display: inline-flex; align-items: center;
       border: none; background: transparent; color: var(--muted); font-family: var(--font-sans);
-      font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+      font-size: 0.78rem; font-weight: 600; padding: 0 11px; border-radius: 7px; cursor: pointer;
     }}
     .vt-btn.active {{ background: var(--bg); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }}
-    .arch-select {{
-      appearance: none; -webkit-appearance: none;
-      background: var(--bg); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 34px 8px 14px; font-family: var(--font-sans); font-size: 0.84rem; font-weight: 600;
-      cursor: pointer; outline: none;
-      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
-      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
-      background-size: 5px 5px, 5px 5px;
-      background-repeat: no-repeat;
+    .select-wrap {{
+      position: relative; display: inline-flex; align-items: center; height: 36px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      transition: border-color 0.15s;
     }}
-    .arch-select:focus {{ border-color: var(--accent); }}
+    .select-wrap:focus-within {{ border-color: var(--accent); }}
+    .arch-select {{
+      appearance: none; -webkit-appearance: none; -moz-appearance: none;
+      background: transparent; color: var(--text); border: none; height: 100%;
+      padding: 0 32px 0 14px; font-family: var(--font-sans); font-size: 0.83rem; font-weight: 600;
+      cursor: pointer; outline: none;
+    }}
+    .arch-select option {{ background: var(--bg); color: var(--text); }}
+    .select-chevron {{
+      position: absolute; right: 11px; pointer-events: none; color: var(--muted);
+    }}
 
     /* Horizontal Scroll Template Line (Featured Row) */
     .strip-section {{
@@ -332,11 +340,12 @@ def main():
     }}
     .strip-track {{
       display: flex; gap: 22px; overflow-x: auto;
-      padding: 4px 2px 14px;
-      scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+      padding: 4px 18px 10px 4px;
+      scrollbar-width: none; -ms-overflow-style: none;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 28px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 28px), transparent 100%);
     }}
-    .strip-track::-webkit-scrollbar {{ height: 6px; }}
-    .strip-track::-webkit-scrollbar-thumb {{ background: var(--border); border-radius: 999px; }}
+    .strip-track::-webkit-scrollbar {{ display: none; }}
     .strip-track .shot-card {{ flex: 0 0 315px; }}
 
     /* 4-Column Dribbble Shot Grid + Horizontal Line Mode */
@@ -361,6 +370,7 @@ def main():
       cursor: pointer; box-shadow: var(--card-shadow);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
     }}
+    body.dark .shot-frame {{ border-color: rgba(255, 255, 255, 0.14); }}
     .shot-frame:hover {{ transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }}
     .shot-bg-fallback {{
       position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 16px;
@@ -429,7 +439,7 @@ def main():
 
     /* Pagination */
     .pager-wrap {{
-      max-width: 1520px; margin: 12px auto 64px; padding: 24px 32px 0;
+      max-width: 1520px; margin: 12px auto 34px; padding: 24px 32px 0;
       border-top: 1px solid var(--border);
       display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap;
     }}
@@ -442,72 +452,65 @@ def main():
     }}
     .pg-btn:hover:not(:disabled) {{ border-color: var(--text); }}
     .pg-btn.active {{ background: var(--text); color: var(--bg); border-color: var(--text); }}
-    .pg-btn:disabled {{ opacity: 0.35; cursor: not-allowed; }}
+    .pg-btn:disabled {{ opacity: 0.5; cursor: not-allowed; }}
 
-    /* Dribbble Stacked-Card Category Marquee Strip (Above Footer) */
+    /* Inline Studio Brief Callout (Never covers cards or footer) */
+    .brief-strip {{
+      max-width: 1520px; margin: 0 auto 20px; padding: 0 32px;
+    }}
+    .brief-strip-card {{
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px 24px; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+    }}
+    .brief-strip-copy {{ display: flex; align-items: center; gap: 12px; font-size: 0.9rem; color: var(--muted); }}
+    .brief-strip-copy strong {{ color: var(--text); }}
+
+    /* Dribbble Stacked-Card Category Marquee Strip (Uniform 4:3 above footer) */
     .cat-marquee-wrap {{
-      width: 100%; overflow: hidden; margin: 18px 0 8px; padding: 18px 0 12px;
+      width: 100%; overflow: hidden; margin: 10px 0 4px; padding: 12px 0 6px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
     }}
     .cat-marquee-track {{
-      display: flex; gap: 28px; overflow-x: auto; padding: 14px 32px 10px;
+      display: flex; align-items: flex-start; gap: 26px; overflow-x: auto; padding: 14px 32px 6px;
       scrollbar-width: none; -ms-overflow-style: none;
     }}
     .cat-marquee-track::-webkit-scrollbar {{ display: none; }}
     .cat-stack-card {{
       flex: 0 0 212px; text-decoration: none; color: var(--text);
-      display: flex; flex-direction: column; gap: 12px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 11px; cursor: pointer;
     }}
     .cat-stack-box {{
-      position: relative; aspect-ratio: 4 / 3; transition: transform 0.2s ease;
+      position: relative; width: 212px; height: 159px; flex-shrink: 0; transition: transform 0.2s ease;
     }}
     .cat-stack-card:hover .cat-stack-box {{ transform: translateY(-4px); }}
     .cat-stack-l2, .cat-stack-l1 {{
       position: absolute; inset: 0; border-radius: 10px; border: 2px solid var(--bg);
       pointer-events: none;
     }}
-    .cat-stack-l2 {{ transform: translate(8px, -10px); opacity: 0.75; z-index: 1; }}
-    .cat-stack-l1 {{ transform: translate(4px, -5px); opacity: 0.92; z-index: 2; }}
+    .cat-stack-l2 {{ transform: translate(8px, -10px); opacity: 0.78; z-index: 1; }}
+    .cat-stack-l1 {{ transform: translate(4px, -5px); opacity: 0.94; z-index: 2; }}
     .cat-stack-img {{
-      position: relative; z-index: 3; width: 100%; height: 100%; object-fit: cover;
+      position: relative; z-index: 3; width: 212px; height: 159px; object-fit: cover;
       border-radius: 10px; border: 2px solid var(--bg); box-shadow: var(--card-shadow); display: block;
     }}
     .cat-stack-label {{ font-size: 0.88rem; font-weight: 600; color: var(--text); padding-left: 2px; }}
 
-    /* Floating Bottom Brief Toast & Back-to-Top */
-    .floating-toast {{
-      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 24px); z-index: 45;
-      background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 16px; box-shadow: 0 16px 44px rgba(13, 12, 34, 0.16);
-      padding: 12px 18px; display: flex; align-items: center; gap: 14px; max-width: min(680px, calc(100vw - 28px));
-      opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
-    }}
-    .floating-toast.visible {{ opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }}
-    .toast-copy {{ font-size: 0.84rem; color: var(--muted); line-height: 1.35; }}
-    .toast-copy strong {{ color: var(--text); margin-right: 6px; }}
-    .toast-cta {{
-      background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      padding: 7px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-      text-decoration: none; white-space: nowrap; flex-shrink: 0;
-    }}
-    .toast-cta:hover {{ border-color: var(--accent); color: var(--accent); }}
-    .toast-close {{
-      border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 2px 4px;
-    }}
     .back-top-btn {{
-      position: fixed; right: 20px; bottom: 20px; z-index: 44;
-      width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border);
+      position: fixed; right: 20px; bottom: 16px; z-index: 44;
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
       background: var(--bg); color: var(--text); box-shadow: var(--card-shadow);
       display: grid; place-items: center; cursor: pointer; font-size: 1rem; font-weight: 700;
       opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
     }}
     .back-top-btn.visible {{ opacity: 1; pointer-events: auto; }}
     .back-top-btn:hover {{ border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }}
-    @media (max-width: 720px) {{ .floating-toast {{ display: none; }} }}
 
-    /* Dribbble-style Footer */
+    /* Symmetric Dribbble-style Footer */
     .site-footer {{
-      max-width: 1520px; margin: 12px auto 0; padding: 40px 84px 48px 32px;
-      display: flex; flex-direction: column; gap: 38px;
+      max-width: 1520px; margin: 12px auto 0; padding: 36px 32px 68px;
+      display: flex; flex-direction: column; gap: 34px;
     }}
     .footer-top {{
       display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
@@ -666,7 +669,7 @@ def main():
 
   <section id="subheadTop" class="subhead">
     <h1>Portfolio &amp; Website <em>Templates</em></h1>
-    <p>Inspirational designs, developer profiles, startup launches, and storefront systems ready to customize and launch. Want another view? Browse our <a href="pages/tags.html">style tags</a>…</p>
+    <p>Inspirational designs, developer profiles, startup launches, and storefront systems ready to personalize and launch. Want another view? Browse our <a href="pages/tags.html">style tags</a>.</p>
   </section>
 
   <section class="toolbar">
@@ -722,41 +725,44 @@ def main():
     <div class="toolbar-right">
       <div class="view-toggle" role="group" aria-label="Layout view mode">
         <button class="vt-btn active" id="viewGridBtn" type="button">Grid</button>
-        <button class="vt-btn" id="viewLineBtn" type="button">Horizontal Line</button>
+        <button class="vt-btn" id="viewLineBtn" type="button">Row</button>
       </div>
-      <select id="layoutSelect" class="arch-select" aria-label="Filter by layout style">
-        <option value="all">All Styles</option>
-        <option value="fintech-vault">FinTech Vault</option>
-        <option value="ai-agent-studio">AI Copilot Lab</option>
-        <option value="edtech-academy">EdTech Academy</option>
-        <option value="medtech-clinic">MedTech Clinic</option>
-        <option value="realestate-luxury">Luxury Realty</option>
-        <option value="gaming-esports">Esports HUD</option>
-        <option value="culinary-bistro">Culinary Bistro</option>
-        <option value="devtools-console">DevTools API</option>
-        <option value="music-festival">Sound &amp; Label</option>
-        <option value="climate-impact">Climate Impact</option>
-        <option value="ad-campaign-hero">Ad Campaign</option>
-        <option value="brand-launch-ads">Product Launch Ad</option>
-        <option value="commerce-flagship">Commerce Store</option>
-        <option value="commerce-editorial">Boutique Shop</option>
-        <option value="dev-terminal-os">Dev Shell OS</option>
-        <option value="dev-system-arch">Systems Engineer</option>
-        <option value="kinetic-studio">Kinetic Studio</option>
-        <option value="hospitality-editorial">Hospitality &amp; Arch</option>
-        <option value="saas-bento-aurora">Aurora SaaS</option>
-        <option value="creator-media-hub">Creator Media</option>
-        <option value="bento-engineer">Bento OS</option>
-        <option value="awwwards-editorial">Awwwards Editorial</option>
-        <option value="swiss-brutalist">Swiss Grid</option>
-        <option value="minimal-terminal">Minimal Terminal</option>
-        <option value="split-sticky">Sticky Split</option>
-        <option value="gradient-saas">Gradient SaaS</option>
-        <option value="dark-spotlight">Dark Spotlight</option>
-        <option value="architectural-monograph">Monograph</option>
-        <option value="curved-executive">Executive Split</option>
-        <option value="poster-agency">Poster Agency</option>
-      </select>
+      <div class="select-wrap">
+        <select id="layoutSelect" class="arch-select" aria-label="Filter by layout style">
+          <option value="all">All Styles</option>
+          <option value="fintech-vault">FinTech Vault</option>
+          <option value="ai-agent-studio">AI Copilot Lab</option>
+          <option value="edtech-academy">EdTech Academy</option>
+          <option value="medtech-clinic">MedTech Clinic</option>
+          <option value="realestate-luxury">Luxury Realty</option>
+          <option value="gaming-esports">Esports HUD</option>
+          <option value="culinary-bistro">Culinary Bistro</option>
+          <option value="devtools-console">DevTools API</option>
+          <option value="music-festival">Sound &amp; Label</option>
+          <option value="climate-impact">Climate Impact</option>
+          <option value="ad-campaign-hero">Ad Campaign</option>
+          <option value="brand-launch-ads">Product Launch Ad</option>
+          <option value="commerce-flagship">Commerce Store</option>
+          <option value="commerce-editorial">Boutique Shop</option>
+          <option value="dev-terminal-os">Dev Shell OS</option>
+          <option value="dev-system-arch">Systems Engineer</option>
+          <option value="kinetic-studio">Kinetic Studio</option>
+          <option value="hospitality-editorial">Hospitality &amp; Arch</option>
+          <option value="saas-bento-aurora">Aurora SaaS</option>
+          <option value="creator-media-hub">Creator Media</option>
+          <option value="bento-engineer">Bento OS</option>
+          <option value="awwwards-editorial">Awwwards Editorial</option>
+          <option value="swiss-brutalist">Swiss Grid</option>
+          <option value="minimal-terminal">Minimal Terminal</option>
+          <option value="split-sticky">Sticky Split</option>
+          <option value="gradient-saas">Gradient SaaS</option>
+          <option value="dark-spotlight">Dark Spotlight</option>
+          <option value="architectural-monograph">Monograph</option>
+          <option value="curved-executive">Executive Split</option>
+          <option value="poster-agency">Poster Agency</option>
+        </select>
+        <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
     </div>
   </section>
 
@@ -777,16 +783,20 @@ def main():
     <div id="pagerBtns" class="pager-btns"></div>
   </nav>
 
+  <section class="brief-strip" aria-label="Custom website project brief">
+    <div class="brief-strip-card">
+      <div class="brief-strip-copy">
+        <span style="font-size:1.15rem;">📝</span>
+        <div><strong>Need a custom portfolio or brand site?</strong> Pick any visual style above and send a tailored project brief in seconds.</div>
+      </div>
+      <a href="pages/hire-talent.html" class="cta-dark-btn">Start a Project Brief →</a>
+    </div>
+  </section>
+
   <section class="cat-marquee-wrap" aria-label="Browse categories">
     <div id="catMarqueeTrack" class="cat-marquee-track"></div>
   </section>
 
-  <div id="floatingToast" class="floating-toast" role="region" aria-label="Custom website brief">
-    <span style="font-size:1.1rem;">📝</span>
-    <div class="toast-copy"><strong>Start a Project Brief</strong>Tell us what you need for your next custom website or portfolio.</div>
-    <a href="pages/hire-talent.html" class="toast-cta">Get Started</a>
-    <button id="closeToastBtn" type="button" class="toast-close" aria-label="Close prompt">✕</button>
-  </div>
   <button id="backTopBtn" type="button" class="back-top-btn" aria-label="Back to top">↑</button>
 
   <footer class="site-footer">
@@ -1094,7 +1104,18 @@ def main():
           ifr.src = ifr.dataset.src;
         }}
       }});
-    }}, {{ rootMargin: '400px 0px' }});
+    }}, {{ rootMargin: '1100px 0px' }});
+
+    const stripObserver = new IntersectionObserver((entries) => {{
+      entries.forEach(entry => {{
+        const ifr = entry.target.querySelector('.shot-iframe');
+        if (!ifr) return;
+        if (entry.isIntersecting && !ifr.getAttribute('src')) {{
+          ifr.onload = () => ifr.classList.add('loaded');
+          ifr.src = ifr.dataset.src;
+        }}
+      }});
+    }}, {{ root: featuredStrip, rootMargin: '0px 420px' }});
 
     function renderCard(p) {{
       const pal = p.palette;
@@ -1103,16 +1124,16 @@ def main():
       return `
         <article class="shot-card">
           <div class="shot-frame" onclick="openPreview(${{p.index}})" style="background:${{pal.bg}};">
-            <div class="shot-bg-fallback" style="background:linear-gradient(160deg, ${{pal.bg}}, ${{pal.surface2}});color:${{pal.text}};">
-              <span style="font-family:var(--font-mono);font-size:0.68rem;opacity:0.65;">${{p.layoutName}}</span>
-              <div style="font-family:var(--font-fancy);font-size:1.3rem;font-weight:700;">${{p.name}}</div>
-              <span></span>
+            <div class="shot-bg-fallback" style="background:linear-gradient(155deg, ${{pal.bg}}, ${{pal.surface2}});color:${{pal.text}};">
+              <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;opacity:0.75;">${{p.layoutName}}</span>
+              <div style="font-family:var(--font-fancy);font-size:1.35rem;font-weight:700;line-height:1.15;">${{p.name}}</div>
+              <span style="font-size:0.75rem;opacity:0.7;">${{p.role}}</span>
             </div>
             <iframe class="shot-iframe" data-src="templates/${{p.filename}}" scrolling="no" tabindex="-1" title="${{p.name}} preview"></iframe>
             <div class="shot-overlay">
               <div style="min-width:0;">
                 <div class="shot-ov-title">${{p.name}} — ${{p.role}}</div>
-                <div class="shot-ov-sub">${{p.city}}</div>
+                <div class="shot-ov-sub">${{p.layoutName}} · ${{p.city}}</div>
               </div>
               <div class="ov-icon-row" onclick="event.stopPropagation()">
                 <button class="ov-circle-btn" type="button" onclick="openPreview(${{p.index}})" title="Preview" aria-label="Preview template">
@@ -1131,7 +1152,7 @@ def main():
             <div class="author-left">
               <img class="av-img" src="${{p.portrait}}" onerror="this.onerror=null;this.src='${{p.portraitFallback}}'" alt="${{p.name}}" loading="lazy" />
               <span class="author-name">${{p.name}}</span>
-              <span class="pro-badge ${{isProPlus ? 'pro-plus' : ''}}">${{p.layoutName}}</span>
+              <span class="pro-badge ${{isProPlus ? 'pro-plus' : ''}}" title="${{p.layoutName}}">${{isProPlus ? 'PRO+' : 'PRO'}}</span>
             </div>
             <div class="meta-right">
               <button class="like-icon-btn ${{isLiked ? 'liked' : ''}}" data-like-idx="${{p.index}}" type="button" onclick="toggleLikeShot(${{p.index}}, this, event)" title="Save / Like" aria-label="Like template">
@@ -1159,7 +1180,17 @@ def main():
       }} else {{
         grid.innerHTML = slice.map(renderCard).join('');
         scaleIframes();
-        document.querySelectorAll('.shot-frame').forEach(el => observer.observe(el));
+        grid.querySelectorAll('.shot-frame').forEach((el, idx) => {{
+          if (idx < 8) {{
+            const ifr = el.querySelector('.shot-iframe');
+            if (ifr && !ifr.getAttribute('src')) {{
+              ifr.onload = () => ifr.classList.add('loaded');
+              ifr.src = ifr.dataset.src;
+            }}
+          }} else {{
+            observer.observe(el);
+          }}
+        }});
       }}
 
       renderPagination(total, totalPages);
@@ -1207,15 +1238,23 @@ def main():
 
     window.addEventListener('resize', scaleIframes);
 
+    let viewerList = filtered;
     window.openPreview = function(idx) {{
-      currentIdx = Math.max(0, filtered.findIndex(x => x.index === idx));
+      const pos = filtered.findIndex(x => x.index === idx);
+      if (pos >= 0) {{
+        viewerList = filtered;
+        currentIdx = pos;
+      }} else {{
+        viewerList = PORTFOLIOS;
+        currentIdx = Math.max(0, PORTFOLIOS.findIndex(x => x.index === idx));
+      }}
       loadCurrent();
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
     }};
 
     function loadCurrent() {{
-      const p = filtered[currentIdx] || PORTFOLIOS[0];
+      const p = viewerList[currentIdx] || PORTFOLIOS[0];
       const url = 'templates/' + p.filename;
       frame.src = url;
       viewerTitle.textContent = `${{p.name}} — ${{p.role}} (${{p.layoutName}})`;
@@ -1223,8 +1262,8 @@ def main():
       downloadZipModalBtn.onclick = () => downloadTemplateZip(p.index, downloadZipModalBtn);
     }}
 
-    document.getElementById('prevBtn').addEventListener('click', () => {{ currentIdx = (currentIdx - 1 + filtered.length) % filtered.length; loadCurrent(); }});
-    document.getElementById('nextBtn').addEventListener('click', () => {{ currentIdx = (currentIdx + 1) % filtered.length; loadCurrent(); }});
+    document.getElementById('prevBtn').addEventListener('click', () => {{ currentIdx = (currentIdx - 1 + viewerList.length) % viewerList.length; loadCurrent(); }});
+    document.getElementById('nextBtn').addEventListener('click', () => {{ currentIdx = (currentIdx + 1) % viewerList.length; loadCurrent(); }});
     document.getElementById('closeViewer').addEventListener('click', () => {{ modal.classList.remove('open'); frame.src = 'about:blank'; document.body.style.overflow = ''; }});
     document.addEventListener('keydown', e => {{
       if (!modal.classList.contains('open')) return;
@@ -1335,28 +1374,24 @@ def main():
     catMarqueeTrack.addEventListener('mouseenter', () => {{ marqueeHover = true; }});
     catMarqueeTrack.addEventListener('mouseleave', () => {{ marqueeHover = false; }});
 
-    // Floating Project Brief Toast & Back-to-Top on Scroll (hides cleanly before footer)
-    let toastDismissed = false;
-    const floatingToast = document.getElementById('floatingToast');
+    // Back-to-Top on Scroll
     const backTopBtn = document.getElementById('backTopBtn');
-    const footerEl = document.querySelector('.site-footer');
-    document.getElementById('closeToastBtn').addEventListener('click', () => {{
-      toastDismissed = true;
-      floatingToast.classList.remove('visible');
-    }});
     backTopBtn.addEventListener('click', () => window.scrollTo({{ top: 0, behavior: 'smooth' }}));
     function updateScrollUI() {{
       const y = window.scrollY || window.pageYOffset;
-      const nearFooter = footerEl ? footerEl.getBoundingClientRect().top < window.innerHeight - 16 : false;
-      backTopBtn.classList.toggle('visible', y > 460);
-      floatingToast.classList.toggle('visible', !toastDismissed && y > 380 && !nearFooter && !modal.classList.contains('open'));
+      backTopBtn.classList.toggle('visible', y > 460 && !modal.classList.contains('open'));
     }}
     window.addEventListener('scroll', updateScrollUI, {{ passive: true }});
-    window.addEventListener('resize', updateScrollUI);
 
-    // Render Featured 30 Architectures horizontal scroll line (duplicated for seamless leftward loop)
-    const featuredList = [...PORTFOLIOS.slice(300, 310), ...PORTFOLIOS.slice(100, 110), ...PORTFOLIOS.slice(0, 10)];
+    // Render Featured 12 distinct Architectures horizontal scroll line (duplicated for seamless leftward loop)
+    const featuredList = [
+      PORTFOLIOS[0], PORTFOLIOS[10], PORTFOLIOS[20], PORTFOLIOS[30],
+      PORTFOLIOS[100], PORTFOLIOS[120], PORTFOLIOS[160], PORTFOLIOS[200],
+      PORTFOLIOS[240], PORTFOLIOS[280], PORTFOLIOS[360], PORTFOLIOS[400]
+    ].filter(Boolean);
     featuredStrip.innerHTML = [...featuredList, ...featuredList].map(renderCard).join('');
+    scaleIframes();
+    featuredStrip.querySelectorAll('.shot-frame').forEach(el => stripObserver.observe(el));
 
     // Apply incoming filter query params when returning from section pages
     const urlParams = new URLSearchParams(window.location.search);

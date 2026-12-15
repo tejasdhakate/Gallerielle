@@ -189,7 +189,22 @@
       document.querySelectorAll('[data-hover-preview]').forEach(r => r.classList.remove('active'));
       row.classList.add('active');
       if (previewSlot) {
-        previewSlot.innerHTML = '<img src="' + row.dataset.img + '" onerror="this.onerror=null;this.src='' + row.dataset.fb + ''" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"><div class="aww-cap"><span>' + row.dataset.cat + '</span><strong>' + row.dataset.metric + '</strong></div>';
+        previewSlot.textContent = '';
+        const pImg = document.createElement('img');
+        pImg.src = row.dataset.img || '';
+        pImg.alt = '';
+        pImg.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+        pImg.onerror = function() { this.onerror = null; this.src = row.dataset.fb || ''; };
+        const cap = document.createElement('div');
+        cap.className = 'aww-cap';
+        const sp = document.createElement('span');
+        sp.textContent = row.dataset.cat || '';
+        const st = document.createElement('strong');
+        st.textContent = row.dataset.metric || '';
+        cap.appendChild(sp);
+        cap.appendChild(st);
+        previewSlot.appendChild(pImg);
+        previewSlot.appendChild(cap);
       }
     });
   });
