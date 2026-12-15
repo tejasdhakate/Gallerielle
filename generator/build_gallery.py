@@ -662,6 +662,45 @@ def main():
     }}
     .auth-submit:hover {{ opacity: 0.92; }}
     .auth-submit:disabled {{ opacity: 0.6; cursor: wait; }}
+    .auth-google-btn {{
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 999px; font-family: var(--font-sans);
+      font-size: 0.86rem; font-weight: 700; cursor: pointer; margin-top: 14px;
+      transition: background 0.15s, border-color 0.15s;
+    }}
+    .auth-google-btn:hover {{ background: var(--surface2); border-color: var(--text); }}
+    .auth-divider {{
+      display: flex; align-items: center; gap: 10px; margin: 14px 0 4px;
+      font-size: 0.74rem; color: var(--muted); font-weight: 600; text-transform: uppercase;
+    }}
+    .auth-divider::before, .auth-divider::after {{
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }}
+    .auth-ok {{
+      display: none; padding: 9px 12px; border-radius: 10px; font-size: 0.81rem; font-weight: 600;
+      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+    }}
+    .auth-ok.show {{ display: block; }}
+    body.dark .auth-ok {{ background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3); }}
+    .auth-forgot {{
+      border: none; background: transparent; color: var(--muted); font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; align-self: flex-end; text-decoration: underline; text-underline-offset: 2px;
+    }}
+    .auth-forgot:hover {{ color: var(--accent); }}
+    .auth-verify-box {{ display: none; flex-direction: column; gap: 12px; margin-top: 14px; }}
+    .auth-verify-box.show {{ display: flex; }}
+    .auth-verify-card {{
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; font-size: 0.86rem; color: var(--muted); line-height: 1.5;
+    }}
+    .auth-verify-card strong {{ color: var(--text); }}
+    .auth-secondary-btn {{
+      width: 100%; border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+      padding: 10px 14px; border-radius: 999px; font-family: var(--font-sans);
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: border-color 0.15s;
+    }}
+    .auth-secondary-btn:hover {{ border-color: var(--accent); color: var(--accent); }}
   </style>
 </head>
 <body>
@@ -963,26 +1002,47 @@ def main():
         <button id="closeAuthModal" type="button" class="v-btn" aria-label="Close">✕</button>
       </div>
       <div id="authNotice" class="auth-notice" style="display:none;"></div>
-      <div class="auth-tabs" role="tablist">
-        <button type="button" id="authTabSignup" class="auth-tab active" onclick="switchAuthMode('signup')">Create Account</button>
-        <button type="button" id="authTabLogin" class="auth-tab" onclick="switchAuthMode('login')">Log in</button>
+
+      <div id="authVerifyBox" class="auth-verify-box">
+        <div class="auth-verify-card">
+          We sent a verification link to <strong id="verifyEmailText"></strong>. Open your inbox (or spam folder), click the Firebase link, and then press confirm below.
+        </div>
+        <div id="verifyErr" class="auth-err"></div>
+        <div id="verifyOk" class="auth-ok"></div>
+        <button id="checkVerifiedBtn" type="button" class="auth-submit">I’ve Verified — Continue</button>
+        <button id="resendVerifyBtn" type="button" class="auth-secondary-btn">Resend Verification Email</button>
+        <button type="button" class="auth-forgot" style="align-self:center;" onclick="logoutUser()">Use a different account</button>
       </div>
-      <form id="authForm" class="auth-form">
-        <div class="auth-field" id="authNameWrap">
-          <label for="authName">Full Name</label>
-          <input id="authName" type="text" autocomplete="name" placeholder="Your name" />
+
+      <div id="authFormsWrap">
+        <button id="googleAuthBtn" type="button" class="auth-google-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.2 14.7 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12S6.6 21.8 12 21.8c6.9 0 9.6-4.8 9.6-7.3 0-.5-.1-.9-.1-1.3H12z"/><path fill="#4285F4" d="M21.6 14.5c0-.5-.1-.9-.1-1.3H12v3.9h5.5c-.3 1.5-1.2 2.6-2.5 3.4l3.8 2.9c2.2-2 3.5-5 3.5-8.9z" opacity=".9"/></svg>
+          <span>Continue with Google</span>
+        </button>
+        <div class="auth-divider">or</div>
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="authTabSignup" class="auth-tab active" onclick="switchAuthMode('signup')">Create Account</button>
+          <button type="button" id="authTabLogin" class="auth-tab" onclick="switchAuthMode('login')">Log in</button>
         </div>
-        <div class="auth-field">
-          <label for="authEmail">Email Address</label>
-          <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
-        </div>
-        <div class="auth-field">
-          <label for="authPassword">Password</label>
-          <input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimum 6 characters" />
-        </div>
-        <div id="authErr" class="auth-err"></div>
-        <button id="authSubmitBtn" type="submit" class="auth-submit">Create Free Account</button>
-      </form>
+        <form id="authForm" class="auth-form">
+          <div class="auth-field" id="authNameWrap">
+            <label for="authName">Full Name</label>
+            <input id="authName" type="text" autocomplete="name" placeholder="Your name" />
+          </div>
+          <div class="auth-field">
+            <label for="authEmail">Email Address</label>
+            <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div class="auth-field">
+            <label for="authPassword">Password</label>
+            <input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimum 6 characters" />
+          </div>
+          <button type="button" id="forgotPassBtn" class="auth-forgot" style="display:none;">Forgot password?</button>
+          <div id="authErr" class="auth-err"></div>
+          <div id="authOk" class="auth-ok"></div>
+          <button id="authSubmitBtn" type="submit" class="auth-submit">Create Free Account</button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -998,20 +1058,30 @@ def main():
     const authModal = document.getElementById('authModal');
     const authNavSlot = document.getElementById('authNavSlot');
     const authErr = document.getElementById('authErr');
+    const authOk = document.getElementById('authOk');
     const authNotice = document.getElementById('authNotice');
     const authSubmitBtn = document.getElementById('authSubmitBtn');
     const authNameInput = document.getElementById('authName');
     const authEmailInput = document.getElementById('authEmail');
     const authPassInput = document.getElementById('authPassword');
+    const authFormsWrap = document.getElementById('authFormsWrap');
+    const authVerifyBox = document.getElementById('authVerifyBox');
+    const verifyErr = document.getElementById('verifyErr');
+    const verifyOk = document.getElementById('verifyOk');
+    const forgotPassBtn = document.getElementById('forgotPassBtn');
 
     function renderAuthNav() {{
-      if (currentUser && currentUser.name) {{
-        const first = currentUser.name.split(' ')[0];
-        const initial = currentUser.name.trim().charAt(0).toUpperCase() || 'U';
+      if (currentUser && currentUser.email) {{
+        const display = currentUser.name || currentUser.email.split('@')[0];
+        const first = display.split(' ')[0];
+        const initial = display.trim().charAt(0).toUpperCase() || 'U';
+        const badgeHtml = currentUser.emailVerified
+          ? `<span>${{first}}</span>`
+          : `<button type="button" class="logout-chip" style="color:var(--accent);border-color:var(--accent);" onclick="openAuthModal('verify')">Verify email</button>`;
         authNavSlot.innerHTML = `
           <div class="user-pill" title="${{currentUser.email}}">
             <span class="user-avatar-dot">${{initial}}</span>
-            <span>${{first}}</span>
+            ${{badgeHtml}}
             <button type="button" class="logout-chip" onclick="logoutUser()">Sign out</button>
           </div>
         `;
@@ -1025,23 +1095,37 @@ def main():
 
     window.switchAuthMode = function(mode) {{
       authMode = mode;
+      const isVerify = mode === 'verify';
       const isSignup = mode === 'signup';
+      authFormsWrap.style.display = isVerify ? 'none' : 'block';
+      authVerifyBox.classList.toggle('show', isVerify);
+      verifyErr.classList.remove('show');
+      verifyOk.classList.remove('show');
+      authErr.classList.remove('show');
+      authOk.classList.remove('show');
+      if (isVerify) {{
+        document.getElementById('authModalTitle').textContent = 'Verify your email';
+        document.getElementById('authSubtitle').textContent = 'One quick click in your inbox unlocks downloads permanently.';
+        document.getElementById('verifyEmailText').textContent = (currentUser && currentUser.email) || authEmailInput.value.trim();
+        return;
+      }}
       document.getElementById('authTabSignup').classList.toggle('active', isSignup);
       document.getElementById('authTabLogin').classList.toggle('active', !isSignup);
       document.getElementById('authNameWrap').style.display = isSignup ? '' : 'none';
       authNameInput.required = isSignup;
+      forgotPassBtn.style.display = isSignup ? 'none' : 'inline-block';
       document.getElementById('authModalTitle').textContent = isSignup ? 'Create free account' : 'Welcome back';
       document.getElementById('authSubtitle').textContent = isSignup
-        ? 'Unlock instant template downloads across every design style.'
+        ? 'Verify your email once to unlock instant template downloads.'
         : 'Sign in to continue downloading template packages.';
       authSubmitBtn.textContent = isSignup ? 'Create Free Account' : 'Log in';
-      authErr.classList.remove('show');
     }};
 
     window.openAuthModal = function(mode, e, noticeText) {{
       if (e) e.preventDefault();
       if (mobileDrawer) mobileDrawer.classList.remove('open');
-      switchAuthMode(mode || 'signup');
+      const targetMode = mode || (currentUser && !currentUser.emailVerified ? 'verify' : 'signup');
+      switchAuthMode(targetMode);
       if (noticeText) {{
         authNotice.textContent = noticeText;
         authNotice.style.display = 'block';
@@ -1050,9 +1134,11 @@ def main():
       }}
       authModal.classList.add('open');
       document.body.style.overflow = 'hidden';
-      setTimeout(() => {{
-        (authMode === 'signup' ? authNameInput : authEmailInput).focus();
-      }}, 80);
+      if (targetMode !== 'verify') {{
+        setTimeout(() => {{
+          (targetMode === 'signup' ? authNameInput : authEmailInput).focus();
+        }}, 80);
+      }}
     }};
 
     window.closeAuthModal = function() {{
@@ -1060,26 +1146,33 @@ def main():
       if (!modal.classList.contains('open')) document.body.style.overflow = '';
     }};
 
-    async function hydrateAuth() {{
-      if (location.protocol === 'file:') return;
-      try {{
-        const res = await fetch('/api/auth', {{ cache: 'no-store' }});
-        if (!res.ok) return;
-        const data = await res.json();
-        currentUser = data && data.authenticated ? data.user : null;
-        renderAuthNav();
-      }} catch (_) {{}}
-    }}
+    window.onFirebaseUserChanged = function(fbUser) {{
+      if (fbUser) {{
+        currentUser = {{
+          uid: fbUser.uid,
+          name: fbUser.displayName || (fbUser.email ? fbUser.email.split('@')[0] : 'Member'),
+          email: fbUser.email || '',
+          emailVerified: !!fbUser.emailVerified,
+        }};
+      }} else {{
+        currentUser = null;
+      }}
+      renderAuthNav();
+      if (currentUser && currentUser.emailVerified && pendingDownload && authModal.classList.contains('open')) {{
+        const queued = pendingDownload;
+        pendingDownload = null;
+        closeAuthModal();
+        window.downloadTemplateZip(queued.idx, queued.btnEl);
+      }}
+    }};
 
     window.logoutUser = async function() {{
-      try {{
-        await fetch('/api/auth', {{
-          method: 'POST',
-          headers: {{ 'Content-Type': 'application/json' }},
-          body: JSON.stringify({{ action: 'logout' }}),
-        }});
-      }} catch (_) {{}}
+      if (window.FB_AUTH_API) {{
+        try {{ await window.FB_AUTH_API.logout(); }} catch (_) {{}}
+      }}
       currentUser = null;
+      pendingDownload = null;
+      closeAuthModal();
       renderAuthNav();
     }};
 
@@ -1097,31 +1190,36 @@ def main():
     document.getElementById('authForm').addEventListener('submit', async e => {{
       e.preventDefault();
       authErr.classList.remove('show');
+      authOk.classList.remove('show');
+      if (!window.FB_AUTH_API) {{
+        authErr.textContent = 'Verification service is still loading. Please try again in a second.';
+        authErr.classList.add('show');
+        return;
+      }}
       authSubmitBtn.disabled = true;
       authSubmitBtn.textContent = authMode === 'signup' ? 'Creating account…' : 'Signing in…';
       try {{
-        const payload = {{
-          action: authMode,
-          name: authNameInput.value.trim(),
-          email: authEmailInput.value.trim(),
-          password: authPassInput.value,
-        }};
-        const res = await fetch('/api/auth', {{
-          method: 'POST',
-          headers: {{ 'Content-Type': 'application/json' }},
-          body: JSON.stringify(payload),
-        }});
-        const data = await res.json();
-        if (!res.ok || !data.authenticated) {{
-          throw new Error((data && data.error) || 'Could not sign in. Please try again.');
+        let user;
+        if (authMode === 'signup') {{
+          user = await window.FB_AUTH_API.signup(
+            authNameInput.value.trim(),
+            authEmailInput.value.trim(),
+            authPassInput.value
+          );
+        }} else {{
+          user = await window.FB_AUTH_API.login(
+            authEmailInput.value.trim(),
+            authPassInput.value
+          );
         }}
-        currentUser = data.user;
-        renderAuthNav();
-        const queued = pendingDownload;
-        pendingDownload = null;
-        closeAuthModal();
-        if (queued) {{
-          window.downloadTemplateZip(queued.idx, queued.btnEl);
+        window.onFirebaseUserChanged(user);
+        if (!user.emailVerified) {{
+          switchAuthMode('verify');
+        }} else {{
+          const queued = pendingDownload;
+          pendingDownload = null;
+          closeAuthModal();
+          if (queued) window.downloadTemplateZip(queued.idx, queued.btnEl);
         }}
       }} catch (err) {{
         authErr.textContent = err.message || 'Authentication failed.';
@@ -1129,6 +1227,89 @@ def main():
       }} finally {{
         authSubmitBtn.disabled = false;
         authSubmitBtn.textContent = authMode === 'signup' ? 'Create Free Account' : 'Log in';
+      }}
+    }});
+
+    document.getElementById('googleAuthBtn').addEventListener('click', async () => {{
+      authErr.classList.remove('show');
+      authOk.classList.remove('show');
+      if (!window.FB_AUTH_API) return;
+      try {{
+        const user = await window.FB_AUTH_API.googleLogin();
+        window.onFirebaseUserChanged(user);
+        const queued = pendingDownload;
+        pendingDownload = null;
+        closeAuthModal();
+        if (queued) window.downloadTemplateZip(queued.idx, queued.btnEl);
+      }} catch (err) {{
+        authErr.textContent = err.message || 'Google sign-in failed.';
+        authErr.classList.add('show');
+      }}
+    }});
+
+    document.getElementById('checkVerifiedBtn').addEventListener('click', async () => {{
+      verifyErr.classList.remove('show');
+      verifyOk.classList.remove('show');
+      if (!window.FB_AUTH_API) return;
+      const btn = document.getElementById('checkVerifiedBtn');
+      btn.disabled = true;
+      btn.textContent = 'Checking…';
+      try {{
+        const user = await window.FB_AUTH_API.checkVerified();
+        window.onFirebaseUserChanged(user);
+        if (user && user.emailVerified) {{
+          const queued = pendingDownload;
+          pendingDownload = null;
+          closeAuthModal();
+          if (queued) window.downloadTemplateZip(queued.idx, queued.btnEl);
+        }} else {{
+          verifyErr.textContent = 'Email is not verified yet. Please click the verification link in your email inbox (check Spam too).';
+          verifyErr.classList.add('show');
+        }}
+      }} catch (err) {{
+        verifyErr.textContent = err.message || 'Could not check verification status.';
+        verifyErr.classList.add('show');
+      }} finally {{
+        btn.disabled = false;
+        btn.textContent = 'I’ve Verified — Continue';
+      }}
+    }});
+
+    document.getElementById('resendVerifyBtn').addEventListener('click', async () => {{
+      verifyErr.classList.remove('show');
+      verifyOk.classList.remove('show');
+      if (!window.FB_AUTH_API) return;
+      const btn = document.getElementById('resendVerifyBtn');
+      btn.disabled = true;
+      try {{
+        await window.FB_AUTH_API.resendVerify();
+        verifyOk.textContent = '✓ Fresh verification email sent! Check your inbox.';
+        verifyOk.classList.add('show');
+      }} catch (err) {{
+        verifyErr.textContent = err.message || 'Could not resend email.';
+        verifyErr.classList.add('show');
+      }} finally {{
+        setTimeout(() => {{ btn.disabled = false; }}, 3000);
+      }}
+    }});
+
+    forgotPassBtn.addEventListener('click', async () => {{
+      authErr.classList.remove('show');
+      authOk.classList.remove('show');
+      const email = authEmailInput.value.trim();
+      if (!email) {{
+        authErr.textContent = 'Enter your email address above first, then click Forgot password.';
+        authErr.classList.add('show');
+        return;
+      }}
+      if (!window.FB_AUTH_API) return;
+      try {{
+        await window.FB_AUTH_API.resetPassword(email);
+        authOk.textContent = '✓ Password reset email sent to ' + email;
+        authOk.classList.add('show');
+      }} catch (err) {{
+        authErr.textContent = err.message || 'Could not send reset email.';
+        authErr.classList.add('show');
       }}
     }});
 
@@ -1349,9 +1530,13 @@ def main():
     window.downloadTemplateZip = async function(idx, btnEl) {{
       const p = PORTFOLIOS.find(item => item.index === idx);
       if (!p) return;
-      if (!currentUser && location.protocol !== 'file:') {{
+      if (location.protocol !== 'file:' && (!currentUser || !currentUser.emailVerified)) {{
         pendingDownload = {{ idx, btnEl }};
-        openAuthModal('signup', null, `Free previews are open to everyone. Create a free account to download "${{p.name}}".`);
+        if (currentUser && !currentUser.emailVerified) {{
+          openAuthModal('verify', null, `Please verify your email address (${{currentUser.email}}) before downloading "${{p.name}}".`);
+        }} else {{
+          openAuthModal('signup', null, `Free previews are open to everyone. Create a verified account to download "${{p.name}}".`);
+        }}
         return;
       }}
       const origHTML = btnEl ? btnEl.innerHTML : '';
@@ -1813,7 +1998,6 @@ def main():
     }}
     applyFilters();
     syncLayoutLabel();
-    hydrateAuth();
     hydrateStats();
 
     // Smooth slow leftward (<-) auto-scroll ONLY on the featured horizontal strip
@@ -1872,6 +2056,107 @@ def main():
       requestAnimationFrame(autoTick);
     }}
     requestAnimationFrame(autoTick);
+  </script>
+
+  <script type="module">
+    import {{ initializeApp }} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {{ getAnalytics }} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import {{
+      getAuth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      updateProfile,
+      sendEmailVerification,
+      sendPasswordResetEmail,
+      signInWithPopup,
+      GoogleAuthProvider,
+      signOut,
+      reload
+    }} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {{}}; /* loaded from /api/firebase-config */
+
+    const app = initializeApp(firebaseConfig);
+    try {{ getAnalytics(app); }} catch (_) {{}}
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    function friendlyFbError(err) {{
+      const code = (err && err.code) || '';
+      const map = {{
+        'auth/email-already-in-use': 'An account already exists with this email. Please log in instead.',
+        'auth/invalid-email': 'Please enter a valid email address.',
+        'auth/weak-password': 'Password must be at least 6 characters.',
+        'auth/invalid-credential': 'Incorrect email or password.',
+        'auth/wrong-password': 'Incorrect password.',
+        'auth/user-not-found': 'No account found with that email.',
+        'auth/too-many-requests': 'Too many attempts. Please wait a moment and try again.',
+        'auth/popup-closed-by-user': 'Google sign-in popup was closed.',
+        'auth/unauthorized-domain': 'This domain must be added in Firebase Console → Authentication → Authorized domains.',
+        'auth/operation-not-allowed': 'This sign-in method is not enabled yet in Firebase Console.',
+      }};
+      return new Error(map[code] || (err && err.message) || 'Authentication failed.');
+    }}
+
+    window.FB_AUTH_API = {{
+      async signup(name, email, password) {{
+        try {{
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (name) await updateProfile(cred.user, {{ displayName: name }});
+          await sendEmailVerification(cred.user);
+          return cred.user;
+        }} catch (err) {{
+          throw friendlyFbError(err);
+        }}
+      }},
+      async login(email, password) {{
+        try {{
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          if (!cred.user.emailVerified) {{
+            try {{ await sendEmailVerification(cred.user); }} catch (_) {{}}
+          }}
+          return cred.user;
+        }} catch (err) {{
+          throw friendlyFbError(err);
+        }}
+      }},
+      async googleLogin() {{
+        try {{
+          const cred = await signInWithPopup(auth, googleProvider);
+          return cred.user;
+        }} catch (err) {{
+          throw friendlyFbError(err);
+        }}
+      }},
+      async checkVerified() {{
+        if (!auth.currentUser) return null;
+        await reload(auth.currentUser);
+        return auth.currentUser;
+      }},
+      async resendVerify() {{
+        if (!auth.currentUser) throw new Error('No signed-in user.');
+        try {{
+          await sendEmailVerification(auth.currentUser);
+        }} catch (err) {{
+          throw friendlyFbError(err);
+        }}
+      }},
+      async resetPassword(email) {{
+        try {{
+          await sendPasswordResetEmail(auth, email);
+        }} catch (err) {{
+          throw friendlyFbError(err);
+        }}
+      }},
+      async logout() {{
+        await signOut(auth);
+      }}
+    }};
+
+    onAuthStateChanged(auth, (user) => {{
+      if (window.onFirebaseUserChanged) window.onFirebaseUserChanged(user);
+    }});
   </script>
 </body>
 </html>
