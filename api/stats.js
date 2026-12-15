@@ -1,14 +1,28 @@
 const HASH_KEY = 'gallerielle:stats';
 
 function getRedisConfig() {
-  const url =
+  let url =
     process.env.UPSTASH_REDIS_REST_URL ||
     process.env.KV_REST_API_URL ||
     '';
-  const token =
+  let token =
     process.env.UPSTASH_REDIS_REST_TOKEN ||
     process.env.KV_REST_API_TOKEN ||
     '';
+  if (!url || !token) {
+    for (const [key, val] of Object.entries(process.env)) {
+      if (!val) continue;
+      if (key.endsWith('_REDIS_REST_URL') || key.endsWith('_KV_REST_API_URL')) {
+        const prefix = key.replace(/_URL$/, '');
+        const tok = process.env[`${prefix}_TOKEN`];
+        if (tok) {
+          url = val;
+          token = tok;
+          break;
+        }
+      }
+    }
+  }
   if (!url || !token) return null;
   return { url: url.replace(/\/$/, ''), token };
 }
