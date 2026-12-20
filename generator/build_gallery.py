@@ -12,6 +12,19 @@ def main():
     with open(data_path, "r", encoding="utf-8") as f:
         portfolios = json.load(f)
 
+    # Interleave across all 30 layoutId architectures so every page displays distinct designs
+    layout_buckets = {}
+    for p in portfolios:
+        layout_buckets.setdefault(p["layoutId"], []).append(p)
+    layout_order = list(layout_buckets.keys())
+    interleaved = []
+    max_bucket_len = max(len(v) for v in layout_buckets.values())
+    for step in range(max_bucket_len):
+        for lid in layout_order:
+            bucket = layout_buckets[lid]
+            if step < len(bucket):
+                interleaved.append(bucket[step])
+
     manifest = [
         {
             "index": p["index"],
@@ -37,7 +50,7 @@ def main():
             "stats": p["stats"][:2],
             "email": p["email"],
         }
-        for p in portfolios
+        for p in interleaved
     ]
 
     manifest_json = json.dumps(manifest, ensure_ascii=False)
@@ -1964,12 +1977,15 @@ def main():
     }}
     window.addEventListener('scroll', updateScrollUI, {{ passive: true }});
 
-    // Render Featured 12 distinct Architectures horizontal scroll line (duplicated for seamless leftward loop)
-    const featuredList = [
-      PORTFOLIOS[0], PORTFOLIOS[10], PORTFOLIOS[20], PORTFOLIOS[30],
-      PORTFOLIOS[100], PORTFOLIOS[120], PORTFOLIOS[160], PORTFOLIOS[200],
-      PORTFOLIOS[240], PORTFOLIOS[280], PORTFOLIOS[360], PORTFOLIOS[400]
-    ].filter(Boolean);
+    // Render Featured 12 strictly distinct Architectures horizontal scroll line (duplicated for seamless leftward loop)
+    const featuredLayouts = [
+      'bento-engineer', 'ai-agent-studio', 'commerce-flagship', 'fintech-vault',
+      'awwwards-editorial', 'gaming-esports', 'hospitality-editorial', 'saas-bento-aurora',
+      'culinary-bistro', 'kinetic-studio', 'realestate-luxury', 'music-festival'
+    ];
+    const featuredList = featuredLayouts
+      .map(lid => PORTFOLIOS.find(p => p.layoutId === lid))
+      .filter(Boolean);
     featuredStrip.innerHTML = [...featuredList, ...featuredList].map(renderCard).join('');
     scaleIframes();
     featuredStrip.querySelectorAll('.shot-frame').forEach(el => stripObserver.observe(el));
