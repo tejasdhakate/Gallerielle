@@ -48,7 +48,9 @@ def img_tag(src: str, fallback: str, alt: str = "", cls: str = "", style: str = 
 
 
 def get_project_photo(proj: dict, p: dict) -> tuple:
-    # Prime stride ensures all 4 projects inside any template and across neighbors get distinct images
+    if proj.get("image"):
+        return proj["image"], proj.get("imageFallback", "assets/project-saas-laptop.jpg")
+    # Fallback pool only when no per-project unique image is assigned
     idx = (proj["visualSeed"] + p["index"] * 5) % len(SCENE_POOL)
     return SCENE_POOL[idx]
 

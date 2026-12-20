@@ -3,6 +3,7 @@ import json
 import os
 from extended_layouts import EXTENDED_JS, EXTENDED_RENDERERS
 from extended_layouts_301_500 import NICHE_301_JS, NICHE_301_RENDERERS
+from motion_graphics import MOTION_GRAPHICS_CSS, MOTION_GRAPHICS_HTML, MOTION_GRAPHICS_JS
 from ui_mockups import SHARED_VISUAL_CSS, get_project_photo, img_tag, render_project_visual, resolve_src
 
 SHARED_JS = """
@@ -951,18 +952,19 @@ RENDERERS = {
 
 
 def build_html_document(p: dict) -> str:
+    mg_cls = f"mg-style-{p['index'] % 5}"
     if p["layoutId"] in NICHE_301_RENDERERS:
         body_html, css = NICHE_301_RENDERERS[p["layoutId"]](p)
         extra_js = NICHE_301_JS
-        body_cls = f' class="anim-{p.get("animation", "hud-skew")}"'
+        body_cls = f' class="anim-{p.get("animation", "hud-skew")} {mg_cls}"'
     elif p["layoutId"] in EXTENDED_RENDERERS:
         body_html, css = EXTENDED_RENDERERS[p["layoutId"]](p)
         extra_js = EXTENDED_JS
-        body_cls = f' class="anim-{p.get("animation", "reveal-up")}"'
+        body_cls = f' class="anim-{p.get("animation", "reveal-up")} {mg_cls}"'
     else:
         body_html, css = RENDERERS[p["layoutId"]](p)
         extra_js = ""
-        body_cls = ""
+        body_cls = f' class="{mg_cls}"'
     title = f"{p['name']} — {p['role']} (#{p['code']})"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -974,13 +976,15 @@ def build_html_document(p: dict) -> str:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="{p['fonts']['url']}" rel="stylesheet" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
-  <style>{css}</style>
+  <style>{css}{MOTION_GRAPHICS_CSS}</style>
 </head>
 <body{body_cls}>
+  {MOTION_GRAPHICS_HTML}
   {body_html}
   {common_modal_html()}
   {SHARED_JS}
   {extra_js}
+  {MOTION_GRAPHICS_JS}
 </body>
 </html>
 """

@@ -803,7 +803,7 @@ def main():
   <div id="promoWrap" class="promo-wrap">
     <div class="promo-banner">
       <span>🏷️</span>
-      <span>Every template preview is completely free — create a free account to unlock instant <strong>.zip</strong> downloads.</span>
+      <span>Every template preview is completely free — create a free account to unlock instant template downloads.</span>
       <a href="pages/inspiration.html" class="promo-cta">Explore Styles</a>
       <button id="dismissPromo" class="promo-close" type="button" aria-label="Dismiss announcement">✕</button>
     </div>
@@ -986,7 +986,7 @@ def main():
         <button class="v-btn" data-size="tablet">Tablet</button>
         <button class="v-btn" data-size="mobile">Mobile</button>
         <a id="openDirectLink" href="#" target="_blank" class="v-btn">Open Full Page ↗</a>
-        <button id="downloadZipModalBtn" type="button" class="v-btn primary">↓ Download .zip</button>
+        <button id="downloadZipModalBtn" type="button" class="v-btn primary">Download</button>
         <button id="closeViewer" class="v-btn">✕ Close</button>
       </div>
     </div>
@@ -1546,7 +1546,7 @@ def main():
       const isCardZipBtn = btnEl && btnEl.classList.contains('zip-btn');
       if (btnEl) {{
         btnEl.disabled = true;
-        btnEl.textContent = isCardZipBtn ? '…' : 'Zipping…';
+        btnEl.textContent = isCardZipBtn ? '…' : 'Preparing…';
       }}
       try {{
         const res = await fetch('templates/' + p.filename);
@@ -1705,7 +1705,7 @@ def main():
                 <button class="ov-circle-btn" type="button" onclick="openPreview(${{p.index}})" title="Preview" aria-label="Preview template">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
-                <button class="ov-circle-btn" type="button" onclick="downloadTemplateZip(${{p.index}}, this)" title="Download .zip" aria-label="Download template zip">
+                <button class="ov-circle-btn" type="button" onclick="downloadTemplateZip(${{p.index}}, this)" title="Download" aria-label="Download template">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 </button>
                 <a class="ov-circle-btn" href="templates/${{p.filename}}" target="_blank" onclick="recordView('${{p.code}}')" title="Open full page" aria-label="Open full page">
@@ -1729,7 +1729,7 @@ def main():
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 <span data-stat-code="${{p.code}}" data-stat-metric="views">${{fmtStat(st.views)}}</span>
               </span>
-              <button class="zip-btn" type="button" onclick="downloadTemplateZip(${{p.index}}, this)" title="Download ${{p.name}} (.zip)">↓ <span data-stat-code="${{p.code}}" data-stat-metric="downloads">${{fmtStat(st.downloads)}}</span></button>
+              <button class="zip-btn" type="button" onclick="downloadTemplateZip(${{p.index}}, this)" title="Download ${{p.name}}">↓ <span data-stat-code="${{p.code}}" data-stat-metric="downloads">${{fmtStat(st.downloads)}}</span></button>
             </div>
           </div>
         </article>
