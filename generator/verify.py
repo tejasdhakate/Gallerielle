@@ -36,7 +36,7 @@ def main():
         assert html.escape(p["name"]) in txt
         assert "<svg" not in txt, f"Unexpected SVG in {p['filename']}"
         local_refs = re.findall(r"\.\./assets/([^\s\"'\\]+)", txt)
-        remote_refs = re.findall(r"https://images\.unsplash\.com/photo-[^\s\"'\\]+", txt)
+        remote_refs = re.findall(r"https://(?:images\.unsplash\.com/photo-|pd\.w\.org/)[^\s\"'\\]+", txt)
         assert len(local_refs) + len(remote_refs) >= 1, f"No images found in {p['filename']}"
         for ref in local_refs:
             assert ref in assets, f"Missing asset {ref} in {p['filename']}"
