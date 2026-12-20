@@ -156,7 +156,17 @@
     .bento-case-copy p { color: var(--muted); margin-bottom: 22px; }
     .bento-case-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; }
     .bento-case-foot strong { color: var(--accent); }
-    @media (max-width: 900px) { .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: span 12; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
+    
+        .bento-grid { grid-template-columns: 360px 1fr; }
+        .t-photo { grid-column: 1; grid-row: 1; min-height: 280px; }
+        .t-clock { grid-column: 1; grid-row: 2; }
+        .t-intro { grid-column: 2; grid-row: 1; min-height: 280px; }
+        .t-heat { grid-column: 2; grid-row: 2; }
+        .t-stack { grid-column: 1 / span 2; }
+        .bento-work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+        .bento-work-grid .bento-case { grid-template-columns: 1fr; margin-bottom: 0; }
+        
+    @media (max-width: 900px) { .bento-grid, .bento-work-grid { grid-template-columns: 1fr !important; } .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: auto !important; grid-row: auto !important; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -457,7 +467,7 @@
           </div>
           <div>
             <p style="color:var(--muted);max-width:600px;margin-bottom:20px;">Turning complex enterprise workflows into intuitive, measurable product experiences. Over the past 11 years, I have partnered with founders, CTOs, and creative studios across Tokyo to ship 83+ production products.</p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@rohan.de.vries.design">Copy Email</button></div>
+            <div class="bento-cta-row" style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@rohan.de.vries.design">Copy Email</button></div>
           </div>
         </div>
         <div class="tile t-photo">
@@ -483,7 +493,7 @@
           <h2 style="font-size:2.1rem;">Selected Architecture & Products</h2>
           <span class="mono-tag">Click row to inspect</span>
         </div>
-        <article class="bento-case " data-project-card data-title="Obsidian Carbon" data-cat="Data Visualization" data-year="2023" data-metric="Series A closed" data-summary="Satellite emissions dashboard with crisp geospatial layers and ESG exports.">
+        <div class="bento-work-grid"><article class="bento-case " data-project-card data-title="Obsidian Carbon" data-cat="Data Visualization" data-year="2023" data-metric="Series A closed" data-summary="Satellite emissions dashboard with crisp geospatial layers and ESG exports.">
           <div class="bento-case-vis"><div class="vis-ui vis-terminal">
   <div class="vis-bar"><span></span><span></span><span></span><em>obsidian-carbon.ts</em></div>
   <pre class="vis-code"><code><span class="c-kw">import</span> { EdgeMesh } <span class="c-kw">from</span> <span class="c-str">'@core/runtime'</span>;
@@ -521,7 +531,7 @@
           </div>
         </article><article class="bento-case " data-project-card data-title="Prism Botanical" data-cat="Headless Commerce" data-year="2025" data-metric="+64% AOV" data-summary="Editorial storefront with diagnostic ritual builder and zero-latency checkout.">
           <div class="bento-case-vis"><div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1579660701808-0d7f4338a389?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Prism Botanical" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1580458148403-75e2ec1a43ee?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Prism Botanical" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
   <span class="vis-corner">+64% AOV</span>
 </div></div>
           <div class="bento-case-copy">
@@ -532,7 +542,7 @@
           </div>
         </article><article class="bento-case row-rev" data-project-card data-title="Horizon AI" data-cat="SaaS Platform" data-year="2026" data-metric="3.4x retention" data-summary="Unified spatial workspace for citation graphs, streaming synthesis, and docs.">
           <div class="bento-case-vis"><div class="vis-split-photo">
-  <img src="https://images.unsplash.com/photo-1550728643-f75241203c65?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Horizon AI" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1550684695-978224641a11?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Horizon AI" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
   <div class="vis-split-badge">
     <small>SaaS Platform / 2026</small>
     <strong>3.4x retention</strong>
@@ -544,7 +554,7 @@
             <p>Unified spatial workspace for citation graphs, streaming synthesis, and docs.</p>
             <div class="bento-case-foot"><strong>3.4x retention</strong><span>Inspect Case Study ↗</span></div>
           </div>
-        </article>
+        </article></div>
       </section>
       <footer style="margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:0.88rem;">
         <span>© 2026 Rohan De Vries</span><span>Helios Bio · Halcyon Media · Pulse Health</span>

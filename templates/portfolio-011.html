@@ -156,7 +156,19 @@
     .bento-case-copy p { color: var(--muted); margin-bottom: 22px; }
     .bento-case-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; }
     .bento-case-foot strong { color: var(--accent); }
-    @media (max-width: 900px) { .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: span 12; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
+    
+        .bento-grid { grid-template-columns: 320px 1fr 270px; align-items: stretch; }
+        .t-photo { grid-column: 1; grid-row: 1 / span 3; min-height: 440px; }
+        .t-intro { grid-column: 2; grid-row: 1 / span 3; min-height: 440px; }
+        .t-clock { grid-column: 3; grid-row: 1; }
+        .t-stack { grid-column: 3; grid-row: 2; }
+        .t-heat { grid-column: 3; grid-row: 3; }
+        .heat-grid { grid-template-columns: repeat(10, 1fr); }
+        .bento-work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .bento-work-grid .bento-case { grid-template-columns: 1fr; margin-bottom: 0; }
+        .bento-work-grid .bento-case.row-rev .bento-case-vis { order: 0; }
+        
+    @media (max-width: 900px) { .bento-grid, .bento-work-grid { grid-template-columns: 1fr !important; } .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: auto !important; grid-row: auto !important; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -457,7 +469,7 @@
           </div>
           <div>
             <p style="color:var(--muted);max-width:600px;margin-bottom:20px;">Architecting human-centered software ecosystems for AI, healthcare, and climate tech. Over the past 14 years, I have partnered with founders, CTOs, and creative studios across San Francisco to ship 58+ production products.</p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@lukas.nasser.design">Copy Email</button></div>
+            <div class="bento-cta-row" style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@lukas.nasser.design">Copy Email</button></div>
           </div>
         </div>
         <div class="tile t-photo">
@@ -483,7 +495,7 @@
           <h2 style="font-size:2.1rem;">Selected Architecture & Products</h2>
           <span class="mono-tag">Click row to inspect</span>
         </div>
-        <article class="bento-case " data-project-card data-title="Cobalt Institutional" data-cat="Web Terminal" data-year="2025" data-metric="$180M volume" data-summary="Sub-second order book analytics with keyboard-first dark-mode ergonomics.">
+        <div class="bento-work-grid"><article class="bento-case " data-project-card data-title="Cobalt Institutional" data-cat="Web Terminal" data-year="2025" data-metric="$180M volume" data-summary="Sub-second order book analytics with keyboard-first dark-mode ergonomics.">
           <div class="bento-case-vis"><div class="vis-ui vis-dash">
   <div class="vis-dash-top">
     <div><small>Web Terminal · 2025</small><strong>Cobalt Institutional</strong></div>
@@ -521,7 +533,7 @@
           </div>
         </article><article class="bento-case " data-project-card data-title="Atlas Botanical" data-cat="Headless Commerce" data-year="2023" data-metric="+64% AOV" data-summary="Editorial storefront with diagnostic ritual builder and zero-latency checkout.">
           <div class="bento-case-vis"><div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1490245104593-326313f18b73?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Atlas Botanical" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1591972729866-028644a72183?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Atlas Botanical" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
   <span class="vis-corner">+64% AOV</span>
 </div></div>
           <div class="bento-case-copy">
@@ -532,7 +544,7 @@
           </div>
         </article><article class="bento-case row-rev" data-project-card data-title="Pollen Architecture" data-cat="Editorial Web" data-year="2024" data-metric="Awwwards SOTD" data-summary="Interactive digital monograph and spatial archive for a Zurich practice.">
           <div class="bento-case-vis"><div class="vis-split-photo">
-  <img src="https://images.unsplash.com/photo-1591972729866-028644a72183?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Pollen Architecture" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1587063299203-df4831fea510?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Pollen Architecture" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
   <div class="vis-split-badge">
     <small>Editorial Web / 2024</small>
     <strong>Awwwards SOTD</strong>
@@ -544,7 +556,7 @@
             <p>Interactive digital monograph and spatial archive for a Zurich practice.</p>
             <div class="bento-case-foot"><strong>Awwwards SOTD</strong><span>Inspect Case Study ↗</span></div>
           </div>
-        </article>
+        </article></div>
       </section>
       <footer style="margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:0.88rem;">
         <span>© 2026 Lukas Nasser</span><span>Oakhaven Capital · Northstar Ventures · Verge Architecture</span>

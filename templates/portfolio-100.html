@@ -132,18 +132,20 @@
     .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
     .p-modal-body p { color: var(--muted); }
     
-    .pa-band { background: var(--accent); padding: 36px 0 60px; }
+    .pa-band { background: var(--accent); padding: 34px 0 56px; color: #fff; }
     .pa-sheet { background: var(--surface); color: var(--text); border-radius: 26px; padding: 38px; box-shadow: 0 30px 70px rgba(0,0,0,0.22); }
-    .pa-hero { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 32px; align-items: center; margin-top: 28px; }
-    .pa-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
-    .pa-hero img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
+    .pa-poster-hero { padding: 34px 0 12px; display: flex; flex-direction: column; gap: 18px; }
+    .pa-poster-hero h1 { font-size: clamp(2.8rem, 6.2vw, 5.2rem); line-height: 0.96; letter-spacing: -0.03em; }
+    .pa-meta-bar { display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: center; padding-top: 20px; border-top: 1px solid var(--border); }
+    .pa-meta-bar img { width: 96px; height: 96px; border-radius: 18px; object-fit: cover; }
     .pa-f { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
     .pa-f.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .pa-asym { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .pa-asym > :first-child { grid-column: span 3; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; }
     .pa-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; }
     .pa-form { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 32px; margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
     .pa-form input, .pa-form textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; margin-bottom: 12px; }
-    @media (max-width: 860px) { .pa-hero, .grid-2, .pa-form { grid-template-columns: 1fr; } .pa-sheet { padding: 24px; } }
+    @media (max-width: 860px) { .pa-meta-bar, .pa-asym, .pa-asym > :first-child, .pa-form { grid-template-columns: 1fr; } .pa-asym > :first-child { grid-column: span 1; } .pa-sheet { padding: 24px; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -434,35 +436,36 @@
     <section class="pa-band">
       <div class="container">
         <div class="pa-sheet">
-          <nav style="display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--border);">
+          <nav style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border);">
             <strong style="font-family:var(--font-display);font-size:1.2rem;">Valentina Laurent®</strong>
             <button class="btn-primary" data-copy-email="hello@valentina.laurent.design">Work Together</button>
           </nav>
-          <div class="pa-hero">
-            <div>
-              <span style="font-weight:700;color:var(--accent);font-size:0.85rem;">Design Engineer · Tokyo, Japan</span>
-              <h1 style="margin:12px 0 16px;">Where Swiss grid discipline intersects with expressive digital storytelling.</h1>
-              <p style="color:var(--muted);">After leading product and design initiatives in Tokyo, I now collaborate directly with select teams on high-impact launches.</p>
+          <div class="pa-poster-hero">
+            <span style="font-weight:700;color:var(--accent);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;">Design Engineer · Tokyo, Japan</span>
+            <h1>Where Swiss grid discipline intersects with expressive digital storytelling.</h1>
+            <div class="pa-meta-bar">
+              <img src="https://images.unsplash.com/photo-1545690239-cb44542023ae?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Valentina Laurent" onerror="this.onerror=null;this.src='../assets/portrait-female-studio.jpg'" />
+              <p style="color:var(--muted);margin:0;">After leading product and design initiatives in Tokyo, I now collaborate directly with select teams on high-impact launches.</p>
+              <a href="#posterWork" class="btn-primary">Explore Archive ↓</a>
             </div>
-            <img src="https://images.unsplash.com/photo-1558072844-b2e8b546d415?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Valentina Laurent" onerror="this.onerror=null;this.src='../assets/portrait-female-studio.jpg'" />
           </div>
         </div>
       </div>
     </section>
-    <main class="container" style="padding:52px 0;">
+    <main id="posterWork" class="container" style="padding:52px 0;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:22px;">
         <h2 style="font-size:2rem;">Selected Case Studies</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="pa-f active" data-filter-btn="all">All</button><button class="pa-f" data-filter-btn="Brand &amp; Product">Brand &amp; Product</button><button class="pa-f" data-filter-btn="Desktop WebApp">Desktop WebApp</button><button class="pa-f" data-filter-btn="Headless Commerce">Headless Commerce</button><button class="pa-f" data-filter-btn="Web Experience">Web Experience</button></div>
       </div>
-      <div class="grid-2"><article class="pa-card" data-project-card data-title="Solstice OS" data-cat="Brand &amp; Product" data-year="2026" data-metric="$4.2M raised" data-summary="Complete visual identity, interactive product tour, and investor portal.">
+      <div class="pa-asym"><article class="pa-card" data-project-card data-title="Solstice OS" data-cat="Brand &amp; Product" data-year="2026" data-metric="$4.2M raised" data-summary="Complete visual identity, interactive product tour, and investor portal.">
       <div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1571241419809-b49d176baeb1?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Solstice OS" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1581614061451-54c1dab54fb1?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Solstice OS" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
   <span class="vis-corner">$4.2M raised</span>
 </div>
       <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Brand &amp; Product</span><span>$4.2M raised</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Solstice OS</h3><p style="color:var(--muted);font-size:0.9rem;">Complete visual identity, interactive product tour, and investor portal.</p></div>
     </article><article class="pa-card" data-project-card data-title="Summit Browser" data-cat="Desktop WebApp" data-year="2023" data-metric="120k creators" data-summary="Low-latency WebAudio synthesizer with modular patch routing and dark glass UI.">
       <div class="vis-split-photo">
-  <img src="https://images.unsplash.com/photo-1548567117-fbedda888178?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Summit Browser" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1548940763-74a2717257ba?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Summit Browser" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
   <div class="vis-split-badge">
     <small>Desktop WebApp / 2023</small>
     <strong>120k creators</strong>
@@ -471,7 +474,7 @@
       <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Desktop WebApp</span><span>120k creators</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Summit Browser</h3><p style="color:var(--muted);font-size:0.9rem;">Low-latency WebAudio synthesizer with modular patch routing and dark glass UI.</p></div>
     </article><article class="pa-card" data-project-card data-title="Grove Boutique" data-cat="Web Experience" data-year="2024" data-metric="+72% direct" data-summary="Atmospheric editorial storytelling and friction-free 3-step suite booking.">
       <div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1571493318994-058cd6fec5bf?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Grove Boutique" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1568502351174-39d1055aa275?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Grove Boutique" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
   <span class="vis-corner">+72% direct</span>
 </div>
       <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Web Experience</span><span>+72% direct</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Grove Boutique</h3><p style="color:var(--muted);font-size:0.9rem;">Atmospheric editorial storytelling and friction-free 3-step suite booking.</p></div>

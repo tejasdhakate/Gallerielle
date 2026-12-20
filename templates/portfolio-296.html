@@ -66,16 +66,17 @@
 
     
     .ce-top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
-    .ce-hero { padding: 48px 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    .ce-hero { padding: 42px 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: center; }
     .ce-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
-    .ce-banner { aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; }
+    .ce-banner { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; }
     .ce-banner img { width: 100%; height: 100%; object-fit: cover; }
-    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin: 32px 0 60px; }
+    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin: 28px 0 60px; }
+    .ce-grid > :nth-child(even) { margin-top: 32px; }
     .ce-item { cursor: pointer; }
     .ce-img { aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; border: 1px solid var(--border); }
     .ce-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
     .ce-item:hover .ce-img img { transform: scale(1.04); }
-    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } .ce-grid > :nth-child(even) { margin-top: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -369,35 +370,36 @@
         <button id="openCartBtn" type="button" class="btn-primary">🛒 Bag (0)</button>
       </header>
       <section class="ce-hero">
+        <div class="ce-banner"><img src="https://pd.w.org/2026/04/90869e64044a36ec5.52234802-1024x768.jpg" alt="Bespoke Studio" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" /></div>
         <div>
           <span style="color:var(--accent);font-size:0.78rem;letter-spacing:0.14em;font-weight:700;">LOOKBOOK · TOKYO</span>
           <h1 style="margin:12px 0 18px;">Thoughtfully engineered everyday objects, small-batch apparel, and tactile essentials.</h1>
           <p style="color:var(--muted);margin-bottom:22px;">Shipped worldwide from our Tokyo studio with complimentary express delivery, 30-day returns, and lifetime repair care.</p>
+          <a href="#ceGrid" class="btn-ghost">Browse Editions ↓</a>
         </div>
-        <div class="ce-banner"><img src="https://pd.w.org/2025/04/593680dc179604729.29437037-1024x908.jpeg" alt="Bespoke Studio" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" /></div>
       </section>
-      <section class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Acetate Sun Frames v2 (Bespoke)" data-cat="Eyewear" data-year="2024" data-metric="$165" data-summary="Hand-finished Italian Mazzucchelli acetate with polarized CR-39 lenses.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/04/14768091b01b1d216.97954211-1024x576.jpg" alt="Acetate Sun Frames v2 (Bespoke)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Acetate Sun Frames v2 (Bespoke)</h3><span style="color:var(--muted);font-size:0.84rem;">$165</span></div>
+      <section id="ceGrid" class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Acetate Sun Frames v2 (Bespoke)" data-cat="Eyewear" data-year="2024" data-metric="$165" data-summary="Hand-finished Italian Mazzucchelli acetate with polarized CR-39 lenses.">
+      <div class="ce-img"><img src="https://pd.w.org/2026/04/89469e603b671d9b6.41645258-1024x768.jpg" alt="Acetate Sun Frames v2 (Bespoke)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Acetate Sun Frames v2 (Bespoke)</h3><span style="color:var(--muted);font-size:0.82rem;">$165</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Acetate Sun Frames v2 (Bespoke)" data-price="$165">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Crossbody Utility Bag · Bespoke" data-cat="Carry" data-year="2025" data-metric="$195" data-summary="Waterproof ballistic nylon sling with magnetic Fidlock quick-release.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/04/4368072f7e9cdeb2.45723815-1024x768.jpeg" alt="Crossbody Utility Bag · Bespoke" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Crossbody Utility Bag · Bespoke</h3><span style="color:var(--muted);font-size:0.84rem;">$195</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2026/04/95569db98bd187700.92356598-1024x768.jpg" alt="Crossbody Utility Bag · Bespoke" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Crossbody Utility Bag · Bespoke</h3><span style="color:var(--muted);font-size:0.82rem;">$195</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Crossbody Utility Bag · Bespoke" data-price="$195">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Chrono Field Watch v2 (Bespoke)" data-cat="Accessories" data-year="2026" data-metric="$265" data-summary="Brushed 316L titanium case with sapphire crystal and 100m resistance.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/04/566680728ff3019f9.77659072-1024x768.jpeg" alt="Chrono Field Watch v2 (Bespoke)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Chrono Field Watch v2 (Bespoke)</h3><span style="color:var(--muted);font-size:0.84rem;">$265</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2026/04/23169d78e16ec2a26.65221400-1024x768.jpeg" alt="Chrono Field Watch v2 (Bespoke)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Chrono Field Watch v2 (Bespoke)</h3><span style="color:var(--muted);font-size:0.82rem;">$265</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Chrono Field Watch v2 (Bespoke)" data-price="$265">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Ceramic Pour-Over Set v2 (Bespoke)" data-cat="Home &amp; Coffee" data-year="2024" data-metric="$88" data-summary="Hand-thrown stoneware dripper and double-wall tasting carafe.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/04/94368059f6a2446c0.63918156-1024x577.jpg" alt="Ceramic Pour-Over Set v2 (Bespoke)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Ceramic Pour-Over Set v2 (Bespoke)</h3><span style="color:var(--muted);font-size:0.84rem;">$88</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2026/04/86369d4431eb7ae66.05056359-1024x986.jpg" alt="Ceramic Pour-Over Set v2 (Bespoke)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Ceramic Pour-Over Set v2 (Bespoke)</h3><span style="color:var(--muted);font-size:0.82rem;">$88</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Ceramic Pour-Over Set v2 (Bespoke)" data-price="$88">+ Bag</button>
       </div>
     </article></section>

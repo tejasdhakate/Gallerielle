@@ -239,7 +239,7 @@ def _item_attrs(pr: dict) -> str:
     return f'data-project-card data-title="{html.escape(pr["title"])}" data-cat="{html.escape(pr["category"])}" data-year="{html.escape(pr["year"])}" data-metric="{html.escape(pr["metric"])}" data-summary="{html.escape(pr["summary"])}"'
 
 
-# 11. AD CAMPAIGN HERO (Business Ads & Performance Marketing)
+# 11. AD CAMPAIGN HERO (Full-Width ROAS Comparison Stage + 1-Wide + 3-Col Campaign Breakdown)
 def render_ad_campaign_hero(p: dict) -> str:
     cards = ""
     for pr in p["projects"]:
@@ -249,25 +249,26 @@ def render_ad_campaign_hero(p: dict) -> str:
         </article>'''
     css = _base_ext_css(p) + """
     .ad-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--border); }
-    .ad-hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; padding: 56px 0 44px; }
-    .ad-hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.4rem); margin: 14px 0; }
-    .ad-roas-box { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px; }
-    .roas-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .ad-stage { padding: 48px 0 36px; display: flex; flex-direction: column; gap: 22px; }
+    .ad-stage h1 { font-size: clamp(2.8rem, 5.8vw, 4.8rem); max-width: 920px; }
+    .ad-roas-ribbon { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 22px; }
+    .roas-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .roas-tab { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-weight: 600; cursor: pointer; }
     .roas-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .roas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .roas-grid strong { display: block; font-size: 1.6rem; font-family: var(--font-display); color: var(--accent); }
+    .roas-grid strong { display: block; font-size: 1.7rem; font-family: var(--font-display); color: var(--accent); }
     .roas-grid span { font-size: 0.78rem; color: var(--muted); }
-    .ad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 36px 0 56px; }
+    .ad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 28px 0 56px; }
+    .ad-grid > :first-child { grid-column: span 3; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; }
     .ad-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; cursor: pointer; }
-    .ad-img { position: relative; aspect-ratio: 16/10; overflow: hidden; }
+    .ad-img { position: relative; aspect-ratio: 16/10; overflow: hidden; height: 100%; }
     .ad-img img { width: 100%; height: 100%; object-fit: cover; }
     .ad-img span { position: absolute; top: 14px; right: 14px; background: var(--accent); color: #fff; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
     .ad-body { padding: 22px 24px; }
     .ad-body small { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.74rem; }
-    .ad-body h3 { font-size: 1.35rem; margin: 6px 0; }
+    .ad-body h3 { font-size: 1.3rem; margin: 6px 0; }
     .ad-body p { color: var(--muted); font-size: 0.9rem; }
-    @media (max-width: 860px) { .ad-hero, .ad-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .ad-roas-ribbon, .ad-grid, .ad-grid > :first-child { grid-template-columns: 1fr; } .ad-grid > :first-child { grid-column: span 1; } }
     """
     return f"""
     <div class="container">
@@ -275,21 +276,25 @@ def render_ad_campaign_hero(p: dict) -> str:
         <strong style="font-family:var(--font-display);font-size:1.25rem;">{html.escape(p['name'])}</strong>
         <button class="btn-primary" data-copy-email="{html.escape(p['email'])}">Launch Ad Audit</button>
       </header>
-      <section class="ad-hero">
-        <div>
-          <span style="color:var(--accent);font-weight:700;font-size:0.84rem;text-transform:uppercase;">{html.escape(p['role'])} · {html.escape(p['cityShort'])}</span>
-          <h1>Turn Ad Spend Into <span style="color:var(--accent);" data-count-target="{html.escape(p['stats'][0]['value'])}">{html.escape(p['stats'][0]['value'])}</span> ROAS.</h1>
-          <p style="color:var(--muted);margin-bottom:24px;max-width:540px;">{html.escape(p['tagline'])} {html.escape(p['bio'])}</p>
+      <section class="ad-stage">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+          <div>
+            <span style="color:var(--accent);font-weight:700;font-size:0.84rem;text-transform:uppercase;">{html.escape(p['role'])} · {html.escape(p['cityShort'])}</span>
+            <h1>Turn Ad Spend Into <span style="color:var(--accent);" data-count-target="{html.escape(p['stats'][0]['value'])}">{html.escape(p['stats'][0]['value'])}</span> ROAS.</h1>
+          </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#campaigns" class="btn-primary">See Campaigns</a><button class="btn-ghost" data-copy-email="{html.escape(p['email'])}">{html.escape(p['email'])}</button></div>
         </div>
-        <div class="ad-roas-box">
-          <div style="border-radius:16px;overflow:hidden;aspect-ratio:16/9;margin-bottom:18px;">{img_tag(p['heroImage'], p['heroFallback'], p['name'], lazy=False)}</div>
-          <div class="roas-tabs">
-            <button class="roas-tab active" data-roas-btn="after">With {html.escape(p['firstName'])} Ads</button>
-            <button class="roas-tab" data-roas-btn="before">Before Audit</button>
-          </div>
-          <div id="roasPanel" class="roas-grid">
-            <div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>
+        <div class="ad-roas-ribbon">
+          <div style="border-radius:16px;overflow:hidden;aspect-ratio:16/9;">{img_tag(p['heroImage'], p['heroFallback'], p['name'], lazy=False)}</div>
+          <div>
+            <p style="color:var(--muted);margin-bottom:14px;">{html.escape(p['tagline'])} {html.escape(p['bio'])}</p>
+            <div class="roas-tabs">
+              <button class="roas-tab active" data-roas-btn="after">With {html.escape(p['firstName'])} Ads</button>
+              <button class="roas-tab" data-roas-btn="before">Before Audit</button>
+            </div>
+            <div id="roasPanel" class="roas-grid">
+              <div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>
+            </div>
           </div>
         </div>
       </section>
@@ -351,93 +356,102 @@ def render_brand_launch_ads(p: dict) -> str:
     </div>""", css
 
 
-# 13. DEV TERMINAL OS (Interactive Shell Developer Profile)
+# 13. DEV TERMINAL OS (IDE Dual-Pane Shell + Stacked Horizontal Repo Rows)
 def render_dev_terminal_os(p: dict) -> str:
     repos = "".join(f'''<article class="repo-card tilt-card" {_item_attrs(pr)}>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">{html.escape(pr['title'])}</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">{html.escape(pr['metric'])}</span></div>
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">{html.escape(pr['summary'])}</p>
-      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;">{img_tag(pr["image"], pr["imageFallback"], pr["title"])}</div>
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;">{img_tag(pr["image"], pr["imageFallback"], pr["title"])}</div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">{html.escape(pr['title'])}</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">{html.escape(pr['metric'])}</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">{html.escape(pr['summary'])}</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">{html.escape(pr['category'])} · {html.escape(pr['year'])}</span>
+      </div>
     </article>''' for pr in p["projects"])
     who_out = f"{p['name']} — {p['role']} ({p['city']}) | {p['specialty']}"
     ls_out = "  ".join(pr["title"] for pr in p["projects"])
     stack_out = "{ " + ", ".join(f'"{s}": "prod"' for s in p["skills"][:4]) + " }"
     css = _base_ext_css(p) + """
-    .dev-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; }
-    .dev-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; padding: 40px 0; }
-    .dev-hero h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); margin: 12px 0; }
-    .term-win { background: #07090d; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; font-family: 'JetBrains Mono', monospace; }
+    .ide-shell { display: grid; grid-template-columns: 280px 1fr; gap: 28px; padding: 28px 0 60px; align-items: start; }
+    .ide-side { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; position: sticky; top: 20px; }
+    .ide-tree { margin: 18px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+    .ide-tree span { padding: 6px 10px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+    .term-win { background: #07090d; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; font-family: 'JetBrains Mono', monospace; margin-bottom: 24px; }
     .term-bar { background: #10141d; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: #94a3b8; }
     .term-tabs { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
     .term-tab { background: transparent; border: 1px solid rgba(255,255,255,0.14); color: #94a3b8; padding: 4px 10px; border-radius: 6px; font-family: inherit; font-size: 0.74rem; cursor: pointer; }
     .term-tab.active { background: var(--accent); color: #09090b; border-color: var(--accent); font-weight: 700; }
-    .term-out { padding: 18px; font-size: 0.82rem; color: #e2e8f0; min-height: 96px; white-space: pre-wrap; }
-    .repo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin: 36px 0 56px; }
-    .repo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; cursor: pointer; }
-    @media (max-width: 860px) { .dev-hero, .repo-grid { grid-template-columns: 1fr; } }
+    .term-out { padding: 18px; font-size: 0.84rem; color: #e2e8f0; min-height: 76px; white-space: pre-wrap; }
+    .repo-stack { display: flex; flex-direction: column; gap: 16px; }
+    .repo-card { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; cursor: pointer; }
+    .repo-card img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 900px) { .ide-shell { grid-template-columns: 1fr; } .ide-side { position: static; } .repo-card { grid-template-columns: 1fr; } }
     """
     return f"""
     <div class="container">
-      <header class="dev-nav">
-        <span>~/dev/{html.escape(p['firstName'].lower())}</span>
-        <button class="btn-primary" data-copy-email="{html.escape(p['email'])}">{html.escape(p['email'])}</button>
-      </header>
-      <section class="dev-hero">
-        <div>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-            {img_tag(p['portrait'], p['portraitFallback'], p['name'], style="width:52px;height:52px;border-radius:50%;object-fit:cover;", lazy=False)}
-            <span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:0.84rem;">{html.escape(p['handle'])}</span>
+      <div class="ide-shell">
+        <aside class="ide-side">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            {img_tag(p['portrait'], p['portraitFallback'], p['name'], style="width:52px;height:52px;border-radius:14px;object-fit:cover;", lazy=False)}
+            <div><strong style="display:block;font-size:0.96rem;">{html.escape(p['name'])}</strong><span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:0.76rem;">{html.escape(p['handle'])}</span></div>
           </div>
-          <h1>{html.escape(p['name'])}<span class="cursor-blink"></span></h1>
-          <p style="color:var(--muted);margin-bottom:22px;">{html.escape(p['tagline'])} {html.escape(p['bio'])}</p>
-          <div style="display:flex;gap:18px;font-family:'JetBrains Mono',monospace;">
-            {"".join(f'<div><strong style="color:var(--accent);font-size:1.3rem;display:block;">{html.escape(s["value"])}</strong><span style="font-size:0.75rem;color:var(--muted);">{html.escape(s["label"])}</span></div>' for s in p['stats'][:3])}
+          <p style="color:var(--muted);font-size:0.84rem;">{html.escape(p['role'])} · {html.escape(p['cityShort'])}</p>
+          <div class="ide-tree">
+            {"".join(f'<span>src/{html.escape(s.lower().replace(" ", "-"))}</span>' for s in p['skills'][:4])}
           </div>
-        </div>
-        <div class="term-win">
-          <div class="term-bar"><span>zsh — {html.escape(p['cityShort'].lower())}</span><span>v2026.1</span></div>
-          <div class="term-tabs">
-            <button class="term-tab active" data-term-cmd data-term-out="{html.escape(who_out)}">$ whoami</button>
-            <button class="term-tab" data-term-cmd data-term-out="{html.escape(ls_out)}">$ ls repos</button>
-            <button class="term-tab" data-term-cmd data-term-out="{html.escape(stack_out)}">$ cat stack.json</button>
+          <button class="btn-primary" style="width:100%;justify-content:center;" data-copy-email="{html.escape(p['email'])}">SSH / Contact</button>
+        </aside>
+        <main>
+          <h1 style="font-size:clamp(2.2rem,4.2vw,3.4rem);margin-bottom:12px;">{html.escape(p['tagline'])}<span class="cursor-blink"></span></h1>
+          <p style="color:var(--muted);margin-bottom:20px;">{html.escape(p['bio'])}</p>
+          <div class="term-win">
+            <div class="term-bar"><span>zsh — ~/dev/{html.escape(p['firstName'].lower())}</span><span>v2026.1</span></div>
+            <div class="term-tabs">
+              <button class="term-tab active" data-term-cmd data-term-out="{html.escape(who_out)}">$ whoami</button>
+              <button class="term-tab" data-term-cmd data-term-out="{html.escape(ls_out)}">$ ls repos</button>
+              <button class="term-tab" data-term-cmd data-term-out="{html.escape(stack_out)}">$ cat stack.json</button>
+            </div>
+            <div id="termOutput" class="term-out">{html.escape(who_out)}</div>
           </div>
-          <div id="termOutput" class="term-out">{html.escape(who_out)}</div>
-        </div>
-      </section>
-      <section><h2 style="font-size:1.9rem;">Open Source &amp; Engineering Systems</h2><div class="repo-grid">{repos}</div></section>
+          <div class="repo-stack">{repos}</div>
+        </main>
+      </div>
     </div>""", css
 
 
-# 14. DEV SYSTEM ARCH (Clean Dot-Grid Systems Engineer Profile)
+# 14. DEV SYSTEM ARCH (Top KPI Gauges + Centered Blueprint + 1+3 Asymmetric Matrix)
 def render_dev_system_arch(p: dict) -> str:
     repos = "".join(f'''<article class="sa-card anim-item" {_item_attrs(pr)}>
-      <div style="aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--border);">{img_tag(pr["image"], pr["imageFallback"], pr["title"])}</div>
+      <div style="aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--border);">{img_tag(pr["image"], pr["imageFallback"], pr["title"])}</div>
       <div style="padding:20px;"><div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--accent);"><span>{html.escape(pr['category'])}</span><strong>{html.escape(pr['metric'])}</strong></div><h3 style="margin:6px 0;">{html.escape(pr['title'])}</h3><p style="color:var(--muted);font-size:0.9rem;">{html.escape(pr['summary'])}</p></div>
     </article>''' for pr in p["projects"])
     css = _base_ext_css(p) + """
     body { background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 24px 24px; }
-    .sa-hero { padding: 52px 0 36px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: center; }
-    .sa-hero h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); margin: 12px 0; }
-    .sa-bench { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
-    .bench-row { margin: 12px 0; }
+    .sa-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 26px 0; }
+    .sa-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; font-family: 'JetBrains Mono', monospace; }
+    .sa-kpi strong { display: block; font-size: 1.5rem; color: var(--accent); }
+    .sa-center { text-align: center; padding: 26px 0 34px; max-width: 820px; margin: 0 auto; }
+    .sa-center h1 { font-size: clamp(2.4rem, 4.8vw, 4rem); margin: 12px 0; }
+    .sa-bench { max-width: 720px; margin: 20px auto 0; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px 24px; text-align: left; }
+    .bench-row { margin: 10px 0; }
     .bench-bar { height: 10px; border-radius: 999px; background: var(--surface2); overflow: hidden; margin-top: 5px; }
     .bench-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
-    .sa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin: 32px 0 60px; }
+    .sa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 28px 0 60px; }
+    .sa-grid > :first-child { grid-column: span 3; display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; }
     .sa-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; cursor: pointer; }
-    @media (max-width: 860px) { .sa-hero, .sa-grid { grid-template-columns: 1fr; } }
+    .sa-card img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 860px) { .sa-kpis { grid-template-columns: repeat(2, 1fr); } .sa-grid, .sa-grid > :first-child { grid-template-columns: 1fr; } .sa-grid > :first-child { grid-column: span 1; } }
     """
+    kpis = "".join(f'<div class="sa-kpi"><strong>{html.escape(s["value"])}</strong><span style="font-size:0.74rem;color:var(--muted);">{html.escape(s["label"])}</span></div>' for s in p["stats"][:4])
     return f"""
     <div class="container">
       <nav style="display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--border);">
         <strong style="font-family:'JetBrains Mono',monospace;">{html.escape(p['name'])}</strong>
         <button class="btn-primary" data-copy-email="{html.escape(p['email'])}">Contact Engineer</button>
       </nav>
-      <section class="sa-hero">
-        <div>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--accent);">{html.escape(p['role'])} · {html.escape(p['cityShort'])}</span>
-          <h1>{html.escape(p['tagline'])}</h1>
-          <p style="color:var(--muted);max-width:560px;margin-bottom:20px;">{html.escape(p['bio'])}</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">{"".join(f'<span class="p-badge">{html.escape(s)}</span>' for s in p['skills'])}</div>
-        </div>
+      <div class="sa-kpis">{kpis}</div>
+      <section class="sa-center">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--accent);">{html.escape(p['role'])} · {html.escape(p['cityShort'])}</span>
+        <h1>{html.escape(p['tagline'])}</h1>
+        <p style="color:var(--muted);max-width:580px;margin:0 auto 18px;">{html.escape(p['bio'])}</p>
         <div class="sa-bench">
           <strong style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;">RUNTIME BENCHMARK (p99)</strong>
           <div class="bench-row"><div style="display:flex;justify-content:space-between;font-size:0.8rem;"><span>{html.escape(p['firstName'])} Edge Rust</span><strong>0.4 ms</strong></div><div class="bench-bar"><i style="width:94%;"></i></div></div>
@@ -448,14 +462,14 @@ def render_dev_system_arch(p: dict) -> str:
     </div>""", css
 
 
-# 15. COMMERCE FLAGSHIP (Working Online Storefront + Variant Swatches + Cart Drawer)
+# 15. COMMERCE FLAGSHIP (Horizontal Storefront Panorama + 4-Column Product Shelf)
 def render_commerce_flagship(p: dict) -> str:
     prods = ""
     for pr in p["projects"]:
         prods += f'''<article class="shop-card" data-selected-variant="Obsidian" {_item_attrs(pr)}>
           <div class="shop-img">{img_tag(pr["image"], pr["imageFallback"], pr["title"])}<span>{html.escape(pr["metric"])}</span></div>
           <div class="shop-body">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;"><h3>{html.escape(pr["title"])}</h3><strong style="color:var(--accent);">{html.escape(pr["metric"])}</strong></div>
+            <h3>{html.escape(pr["title"])}</h3>
             <p>{html.escape(pr["summary"])}</p>
             <div class="swatches">
               <button type="button" class="sw active" data-swatch="Obsidian">Obsidian</button>
@@ -468,22 +482,24 @@ def render_commerce_flagship(p: dict) -> str:
     css = _base_ext_css(p) + """
     .promo-bar { background: var(--accent); color: #fff; text-align: center; padding: 8px 16px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; }
     .shop-nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); }
-    .shop-hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; padding: 36px 0 48px; }
-    .shop-hero h1 { font-size: clamp(2.4rem, 4.8vw, 4rem); margin: 12px 0; }
-    .shop-hero-img { border-radius: 22px; overflow: hidden; aspect-ratio: 4/3; border: 1px solid var(--border); }
-    .shop-hero-img img { width: 100%; height: 100%; object-fit: cover; }
-    .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 56px; }
-    .shop-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; }
-    .shop-img { position: relative; aspect-ratio: 16/10; overflow: hidden; }
+    .shop-panorama { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 21/9; margin: 22px 0 36px; border: 1px solid var(--border); }
+    .shop-panorama img { width: 100%; height: 100%; object-fit: cover; }
+    .shop-pano-cap { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,12,18,0.82) 0%, rgba(10,12,18,0.25) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: center; padding: 36px; color: #fff; max-width: 680px; }
+    .shop-pano-cap h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); margin: 10px 0 14px; }
+    .shop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 56px; }
+    .shop-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
+    .shop-img { position: relative; aspect-ratio: 4/3; overflow: hidden; }
     .shop-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
     .shop-card:hover .shop-img img { transform: scale(1.04); }
-    .shop-img span { position: absolute; top: 12px; left: 12px; background: rgba(15,23,42,0.85); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
-    .shop-body { padding: 20px 22px; }
-    .shop-body p { color: var(--muted); font-size: 0.88rem; margin: 6px 0 12px; }
-    .swatches { display: flex; gap: 6px; margin-bottom: 14px; }
-    .sw { font-size: 0.74rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+    .shop-img span { position: absolute; top: 10px; left: 10px; background: rgba(15,23,42,0.85); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .shop-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+    .shop-body h3 { font-size: 1.05rem; }
+    .shop-body p { color: var(--muted); font-size: 0.82rem; margin: 6px 0 10px; }
+    .swatches { display: flex; gap: 5px; margin-bottom: 12px; flex-wrap: wrap; }
+    .sw { font-size: 0.7rem; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
     .sw.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 700; }
-    @media (max-width: 860px) { .shop-hero, .shop-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1020px) { .shop-grid { grid-template-columns: repeat(2, 1fr); } .shop-panorama { aspect-ratio: 16/9; } }
+    @media (max-width: 600px) { .shop-grid { grid-template-columns: 1fr; } .shop-panorama { aspect-ratio: 4/3; } }
     """
     return f"""
     <div class="promo-bar">COMPLIMENTARY EXPRESS SHIPPING WORLDWIDE · {html.escape(p['availability']).upper()}</div>
@@ -492,17 +508,16 @@ def render_commerce_flagship(p: dict) -> str:
         <strong style="font-family:var(--font-display);font-size:1.3rem;">{html.escape(p['name'])}</strong>
         <button id="openCartBtn" type="button" class="btn-primary">🛒 Bag (0)</button>
       </header>
-      <section class="shop-hero">
-        <div>
-          <span class="p-badge accent">{html.escape(p['specialty'])}</span>
+      <div class="shop-panorama">
+        {img_tag(p['heroImage'], p['heroFallback'], p['name'], lazy=False)}
+        <div class="shop-pano-cap">
+          <span class="p-badge accent" style="align-self:flex-start;">{html.escape(p['specialty'])}</span>
           <h1>{html.escape(p['tagline'])}</h1>
-          <p style="color:var(--muted);margin-bottom:24px;">{html.escape(p['bio'])}</p>
-          <a href="#catalog" class="btn-primary">Shop New Arrivals</a>
+          <a href="#catalog" class="btn-primary" style="align-self:flex-start;">Shop New Arrivals</a>
         </div>
-        <div class="shop-hero-img">{img_tag(p['heroImage'], p['heroFallback'], p['name'], lazy=False)}</div>
-      </section>
+      </div>
       <section id="catalog">
-        <h2 style="font-size:2rem;margin-bottom:22px;">Featured Collection</h2>
+        <h2 style="font-size:1.9rem;margin-bottom:20px;">Featured Collection</h2>
         <div class="shop-grid">{prods}</div>
       </section>
     </div>
@@ -520,27 +535,28 @@ def render_commerce_flagship(p: dict) -> str:
     </aside>""", css
 
 
-# 16. COMMERCE EDITORIAL (Luxury Boutique Lookbook & Quick-Add Store)
+# 16. COMMERCE EDITORIAL (Left Tall Lookbook + Right Manifesto + Offset 3-Col Gallery)
 def render_commerce_editorial(p: dict) -> str:
     prods = "".join(f'''<article class="shop-card ce-item" data-selected-variant="Edition 01" {_item_attrs(pr)}>
       <div class="ce-img">{img_tag(pr["image"], pr["imageFallback"], pr["title"])}</div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">{html.escape(pr["title"])}</h3><span style="color:var(--muted);font-size:0.84rem;">{html.escape(pr["metric"])}</span></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">{html.escape(pr["title"])}</h3><span style="color:var(--muted);font-size:0.82rem;">{html.escape(pr["metric"])}</span></div>
         <button type="button" class="btn-ghost" data-add-cart="{html.escape(pr['title'])}" data-price="{html.escape(pr['metric'])}">+ Bag</button>
       </div>
     </article>''' for pr in p["projects"])
     css = _base_ext_css(p) + """
     .ce-top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
-    .ce-hero { padding: 48px 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    .ce-hero { padding: 42px 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: center; }
     .ce-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
-    .ce-banner { aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; }
+    .ce-banner { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; }
     .ce-banner img { width: 100%; height: 100%; object-fit: cover; }
-    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin: 32px 0 60px; }
+    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin: 28px 0 60px; }
+    .ce-grid > :nth-child(even) { margin-top: 32px; }
     .ce-item { cursor: pointer; }
     .ce-img { aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; border: 1px solid var(--border); }
     .ce-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
     .ce-item:hover .ce-img img { transform: scale(1.04); }
-    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } .ce-grid > :nth-child(even) { margin-top: 0; } }
     """
     return f"""
     <div class="container">
@@ -549,14 +565,15 @@ def render_commerce_editorial(p: dict) -> str:
         <button id="openCartBtn" type="button" class="btn-primary">🛒 Bag (0)</button>
       </header>
       <section class="ce-hero">
+        <div class="ce-banner">{img_tag(p['heroImage'], p['heroFallback'], p['name'], lazy=False)}</div>
         <div>
           <span style="color:var(--accent);font-size:0.78rem;letter-spacing:0.14em;font-weight:700;">LOOKBOOK · {html.escape(p['cityShort']).upper()}</span>
           <h1 style="margin:12px 0 18px;">{html.escape(p['tagline'])}</h1>
           <p style="color:var(--muted);margin-bottom:22px;">{html.escape(p['bio'])}</p>
+          <a href="#ceGrid" class="btn-ghost">Browse Editions ↓</a>
         </div>
-        <div class="ce-banner">{img_tag(p['heroImage'], p['heroFallback'], p['name'], lazy=False)}</div>
       </section>
-      <section class="ce-grid">{prods}</section>
+      <section id="ceGrid" class="ce-grid">{prods}</section>
     </div>
     <aside id="cartDrawer" class="cart-drawer">
       <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border);">
@@ -571,21 +588,22 @@ def render_commerce_editorial(p: dict) -> str:
     </aside>""", css
 
 
-# 17. KINETIC STUDIO (Dual Marquee + Staggered Zoom Cards)
+# 17. KINETIC STUDIO (Full-Width Monumental Typography + Ticker + Single-Col Reel Stream)
 def render_kinetic_studio(p: dict) -> str:
-    cards = "".join(f'<article class="ks-card anim-item" {_item_attrs(pr)}><div class="ks-img">{img_tag(pr["image"], pr["imageFallback"], pr["title"])}</div><div style="padding:20px 22px;"><span style="color:var(--accent);font-weight:700;font-size:0.76rem;">{html.escape(pr["category"])} · {html.escape(pr["metric"])}</span><h3 style="margin:6px 0;">{html.escape(pr["title"])}</h3><p style="color:var(--muted);font-size:0.9rem;">{html.escape(pr["summary"])}</p></div></article>' for pr in p["projects"])
+    cards = "".join(f'<article class="ks-card anim-item" {_item_attrs(pr)}><div class="ks-img">{img_tag(pr["image"], pr["imageFallback"], pr["title"])}</div><div style="padding:26px;"><span style="color:var(--accent);font-weight:700;font-size:0.78rem;">{html.escape(pr["category"])} · {html.escape(pr["metric"])}</span><h3 style="font-size:1.7rem;margin:8px 0;">{html.escape(pr["title"])}</h3><p style="color:var(--muted);font-size:0.95rem;">{html.escape(pr["summary"])}</p></div></article>' for pr in p["projects"])
     css = _base_ext_css(p) + """
     .ks-mq { overflow: hidden; border-block: 1px solid var(--border); padding: 12px 0; white-space: nowrap; font-family: var(--font-display); font-size: 1rem; text-transform: uppercase; }
     .ks-mq-track { display: inline-block; animation: animMarquee 18s linear infinite; }
-    .ks-hero { padding: 56px 0 36px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: center; }
-    .ks-hero h1 { font-size: clamp(2.6rem, 5.5vw, 4.6rem); }
-    .ks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; margin: 40px 0 64px; }
-    .ks-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; cursor: pointer; }
-    .ks-card:nth-child(even) { transform: translateY(24px); }
-    .ks-img { aspect-ratio: 16/10; overflow: hidden; }
+    .ks-hero { padding: 56px 0 40px; }
+    .ks-hero h1 { font-size: clamp(3rem, 6.8vw, 5.6rem); line-height: 0.96; letter-spacing: -0.03em; margin-bottom: 20px; }
+    .ks-sub-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .ks-stream { display: flex; flex-direction: column; gap: 26px; margin: 40px 0 64px; }
+    .ks-card { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; cursor: pointer; }
+    .ks-card:nth-child(even) .ks-img { order: 2; }
+    .ks-img { aspect-ratio: 16/10; overflow: hidden; height: 100%; }
     .ks-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
     .ks-card:hover .ks-img img { transform: scale(1.06); }
-    @media (max-width: 860px) { .ks-hero, .ks-grid { grid-template-columns: 1fr; } .ks-card:nth-child(even) { transform: none; } }
+    @media (max-width: 860px) { .ks-card { grid-template-columns: 1fr; } .ks-card:nth-child(even) .ks-img { order: 0; } }
     """
     mq_txt = f" {html.escape(p['name'])} · {html.escape(p['specialty'])} · {html.escape(p['cityShort'])} · " * 6
     return f"""
@@ -595,31 +613,38 @@ def render_kinetic_studio(p: dict) -> str:
         <button class="btn-primary" data-copy-email="{html.escape(p['email'])}">Inquire</button>
       </nav>
       <section class="ks-hero">
-        <div><h1>{html.escape(p['tagline'])}</h1><p style="color:var(--muted);margin-top:16px;max-width:540px;">{html.escape(p['bio'])}</p></div>
-        <div style="border-radius:24px;overflow:hidden;aspect-ratio:1;">{img_tag(p['portrait'], p['portraitFallback'], p['name'], lazy=False)}</div>
+        <h1>{html.escape(p['tagline'])}</h1>
+        <div class="ks-sub-row">
+          <p style="color:var(--muted);max-width:560px;margin:0;">{html.escape(p['bio'])}</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            {img_tag(p['portrait'], p['portraitFallback'], p['name'], style="width:54px;height:54px;border-radius:50%;object-fit:cover;", lazy=False)}
+            <span style="font-size:0.86rem;"><strong>{html.escape(p['name'])}</strong><br><span style="color:var(--muted);">{html.escape(p['role'])}</span></span>
+          </div>
+        </div>
       </section>
     </div>
     <div class="ks-mq"><div class="ks-mq-track">{mq_txt}</div></div>
-    <div class="container"><section class="ks-grid">{cards}</section></div>""", css
+    <div class="container"><section class="ks-stream">{cards}</section></div>""", css
 
 
-# 18. HOSPITALITY EDITORIAL (Arched Frames + Interactive Experience/Menu Tabs)
+# 18. HOSPITALITY EDITORIAL (3-Column Arched Triptych + Tabbed Experience Showcase)
 def render_hospitality_editorial(p: dict) -> str:
     tabs = "".join(f'<button class="he-tab {"active" if i==0 else ""}" data-spec-tab data-kicker="EXPERIENCE 0{i+1}" data-title="{html.escape(s["title"])}" data-desc="{html.escape(s["desc"])}">{html.escape(s["title"])}</button>' for i, s in enumerate(p["services"]))
     cards = "".join(f'<article class="he-card anim-item" {_item_attrs(pr)}><div class="he-img">{img_tag(pr["image"], pr["imageFallback"], pr["title"])}</div><div style="padding:18px 20px;"><span style="color:var(--accent);font-size:0.78rem;font-weight:700;">{html.escape(pr["category"])} · {html.escape(pr["metric"])}</span><h3 style="margin:6px 0;">{html.escape(pr["title"])}</h3><p style="color:var(--muted);font-size:0.9rem;">{html.escape(pr["summary"])}</p></div></article>' for pr in p["projects"])
     css = _base_ext_css(p) + """
-    .he-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; padding: 48px 0; }
-    .he-hero h1 { font-size: clamp(2.5rem, 5vw, 4.1rem); margin: 12px 0; }
-    .he-arch { border-top-left-radius: 200px; border-top-right-radius: 200px; overflow: hidden; aspect-ratio: 4/5; border: 1px solid var(--border); }
+    .he-center { text-align: center; padding: 44px 0 24px; max-width: 780px; margin: 0 auto; }
+    .he-center h1 { font-size: clamp(2.6rem, 5.2vw, 4.3rem); margin: 12px 0; }
+    .he-triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 24px 0 40px; }
+    .he-arch { border-top-left-radius: 220px; border-top-right-radius: 220px; overflow: hidden; aspect-ratio: 3/4; border: 1px solid var(--border); }
     .he-arch img { width: 100%; height: 100%; object-fit: cover; }
-    .he-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .he-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
     .he-tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
     .he-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .he-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 36px 0 60px; }
     .he-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; cursor: pointer; }
     .he-img { aspect-ratio: 16/10; overflow: hidden; }
     .he-img img { width: 100%; height: 100%; object-fit: cover; }
-    @media (max-width: 860px) { .he-hero, .he-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .he-triptych, .he-grid { grid-template-columns: 1fr; } }
     """
     return f"""
     <div class="container">
@@ -627,19 +652,23 @@ def render_hospitality_editorial(p: dict) -> str:
         <strong style="font-family:var(--font-display);font-size:1.25rem;">{html.escape(p['name'])}</strong>
         <button class="btn-primary" data-copy-email="{html.escape(p['email'])}">Reserve / Inquire</button>
       </nav>
-      <section class="he-hero">
-        <div>
-          <span style="color:var(--accent);font-weight:700;font-size:0.82rem;">{html.escape(p['city'])}</span>
-          <h1>{html.escape(p['tagline'])}</h1>
-          <p style="color:var(--muted);margin-bottom:24px;">{html.escape(p['bio'])}</p>
-          <div class="he-tabs">{tabs}</div>
-          <div id="specPanel" style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;">
-            <span style="color:var(--accent);font-weight:700;font-size:0.8rem;">EXPERIENCE 01</span>
-            <h3 style="font-size:1.45rem;margin:6px 0;">{html.escape(p['services'][0]['title'])}</h3>
-            <p style="color:var(--muted);">{html.escape(p['services'][0]['desc'])}</p>
-          </div>
-        </div>
+      <section class="he-center">
+        <span style="color:var(--accent);font-weight:700;font-size:0.82rem;">{html.escape(p['city'])}</span>
+        <h1>{html.escape(p['tagline'])}</h1>
+        <p style="color:var(--muted);">{html.escape(p['bio'])}</p>
+      </section>
+      <section class="he-triptych">
         <div class="he-arch">{img_tag(p['heroImage'], p['heroFallback'], p['name'], lazy=False)}</div>
+        <div class="he-arch" style="margin-top:24px;">{img_tag(p['projects'][0]['image'], p['projects'][0]['imageFallback'], p['projects'][0]['title'], lazy=False)}</div>
+        <div class="he-arch">{img_tag(p['projects'][1]['image'], p['projects'][1]['imageFallback'], p['projects'][1]['title'], lazy=False)}</div>
+      </section>
+      <section>
+        <div class="he-tabs">{tabs}</div>
+        <div id="specPanel" style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;max-width:780px;margin:0 auto;">
+          <span style="color:var(--accent);font-weight:700;font-size:0.8rem;">EXPERIENCE 01</span>
+          <h3 style="font-size:1.45rem;margin:6px 0;">{html.escape(p['services'][0]['title'])}</h3>
+          <p style="color:var(--muted);">{html.escape(p['services'][0]['desc'])}</p>
+        </div>
       </section>
       <section class="he-grid">{cards}</section>
     </div>""", css
@@ -679,18 +708,21 @@ def render_saas_bento_aurora(p: dict) -> str:
     </div>""", css
 
 
-# 20. CREATOR MEDIA HUB (Gallery + Live Equalizer Reel Player)
+# 20. CREATOR MEDIA HUB (Widescreen Cinema Reel Stage + 4-Col Vertical Reel Poster Strip)
 def render_creator_media_hub(p: dict) -> str:
-    cards = "".join(f'<article class="cm-card anim-item" {_item_attrs(pr)}><div class="cm-img">{img_tag(pr["image"], pr["imageFallback"], pr["title"])}</div><div style="padding:18px 20px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">{html.escape(pr["category"])} · {html.escape(pr["metric"])}</span><h3 style="margin:6px 0;">{html.escape(pr["title"])}</h3><p style="color:var(--muted);font-size:0.88rem;">{html.escape(pr["summary"])}</p></div></article>' for pr in p["projects"])
+    cards = "".join(f'<article class="cm-card anim-item" {_item_attrs(pr)}><div class="cm-img">{img_tag(pr["image"], pr["imageFallback"], pr["title"])}</div><div style="padding:16px;"><span style="color:var(--accent);font-size:0.74rem;font-weight:700;">{html.escape(pr["metric"])}</span><h3 style="font-size:1.08rem;margin:5px 0;">{html.escape(pr["title"])}</h3><p style="color:var(--muted);font-size:0.82rem;">{html.escape(pr["summary"])}</p></div></article>' for pr in p["projects"])
     css = _base_ext_css(p) + """
-    .cm-hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; padding: 48px 0 36px; }
-    .cm-hero h1 { font-size: clamp(2.5rem, 4.8vw, 4rem); margin: 12px 0; }
-    .cm-player { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 36px; }
-    .cm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 60px; }
+    .cm-cinema { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 21/9; margin: 22px 0 24px; border: 1px solid var(--border); }
+    .cm-cinema img { width: 100%; height: 100%; object-fit: cover; }
+    .cm-cinema-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,0.88), transparent 65%); display: flex; flex-direction: column; justify-content: flex-end; padding: 34px; color: #fff; }
+    .cm-cinema-ov h1 { font-size: clamp(2.1rem, 4.4vw, 3.6rem); max-width: 780px; }
+    .cm-player { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 30px; flex-wrap: wrap; }
+    .cm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 60px; }
     .cm-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; cursor: pointer; }
-    .cm-img { aspect-ratio: 16/10; overflow: hidden; }
+    .cm-img { aspect-ratio: 3/4; overflow: hidden; }
     .cm-img img { width: 100%; height: 100%; object-fit: cover; }
-    @media (max-width: 860px) { .cm-hero, .cm-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .cm-grid { grid-template-columns: repeat(2, 1fr); } .cm-cinema { aspect-ratio: 16/9; } }
+    @media (max-width: 560px) { .cm-grid { grid-template-columns: 1fr; } .cm-cinema { aspect-ratio: 4/3; } }
     """
     return f"""
     <div class="container">
@@ -698,14 +730,13 @@ def render_creator_media_hub(p: dict) -> str:
         <strong style="font-family:var(--font-display);font-size:1.2rem;">{html.escape(p['name'])}</strong>
         <button class="btn-primary" data-copy-email="{html.escape(p['email'])}">Book / License</button>
       </nav>
-      <section class="cm-hero">
-        <div>
-          <span style="color:var(--accent);font-weight:700;font-size:0.82rem;">{html.escape(p['role'])} · {html.escape(p['cityShort'])}</span>
+      <div class="cm-cinema">
+        {img_tag(p['heroImage'], p['heroFallback'], p['name'], lazy=False)}
+        <div class="cm-cinema-ov">
+          <span style="color:var(--accent);font-weight:700;font-size:0.82rem;margin-bottom:6px;">{html.escape(p['role'])} · {html.escape(p['cityShort'])}</span>
           <h1>{html.escape(p['tagline'])}</h1>
-          <p style="color:var(--muted);">{html.escape(p['bio'])}</p>
         </div>
-        <div style="border-radius:20px;overflow:hidden;aspect-ratio:4/3;">{img_tag(p['heroImage'], p['heroFallback'], p['name'], lazy=False)}</div>
-      </section>
+      </div>
       <div class="cm-player">
         <div style="display:flex;align-items:center;gap:14px;">
           <button id="reelPlayBtn" type="button" class="btn-primary">▶ Play Reel</button>

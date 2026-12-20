@@ -156,7 +156,8 @@
     .bento-case-copy p { color: var(--muted); margin-bottom: 22px; }
     .bento-case-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; }
     .bento-case-foot strong { color: var(--accent); }
-    @media (max-width: 900px) { .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: span 12; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
+    
+    @media (max-width: 900px) { .bento-grid, .bento-work-grid { grid-template-columns: 1fr !important; } .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: auto !important; grid-row: auto !important; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -457,7 +458,7 @@
           </div>
           <div>
             <p style="color:var(--muted);max-width:600px;margin-bottom:20px;">Precision frontend architecture paired with editorial art direction. Over the past 10 years, I have partnered with founders, CTOs, and creative studios across Toronto to ship 28+ production products.</p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@darius.lefevre.design">Copy Email</button></div>
+            <div class="bento-cta-row" style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@darius.lefevre.design">Copy Email</button></div>
           </div>
         </div>
         <div class="tile t-photo">
@@ -483,7 +484,7 @@
           <h2 style="font-size:2.1rem;">Selected Architecture & Products</h2>
           <span class="mono-tag">Click row to inspect</span>
         </div>
-        <article class="bento-case " data-project-card data-title="Kinetix Botanical" data-cat="Headless Commerce" data-year="2025" data-metric="+64% AOV" data-summary="Editorial storefront with diagnostic ritual builder and zero-latency checkout.">
+        <div class=""><article class="bento-case " data-project-card data-title="Kinetix Botanical" data-cat="Headless Commerce" data-year="2025" data-metric="+64% AOV" data-summary="Editorial storefront with diagnostic ritual builder and zero-latency checkout.">
           <div class="bento-case-vis"><div class="vis-ui vis-terminal">
   <div class="vis-bar"><span></span><span></span><span></span><em>kinetix-botanical.ts</em></div>
   <pre class="vis-code"><code><span class="c-kw">import</span> { EdgeMesh } <span class="c-kw">from</span> <span class="c-str">'@core/runtime'</span>;
@@ -521,7 +522,7 @@
           </div>
         </article><article class="bento-case " data-project-card data-title="Lumina Cultural" data-cat="Brand System" data-year="2023" data-metric="4x inbound" data-summary="Typography-first identity, kinetic posters, and modular case study engine.">
           <div class="bento-case-vis"><div class="vis-photo-wrap">
-  <img src="https://pd.w.org/2025/05/15268336104ceed07.71601408-1024x683.jpg" alt="Lumina Cultural" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
+  <img src="https://pd.w.org/2025/02/64467af4badad8995.95277439-1024x768.jpg" alt="Lumina Cultural" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
   <span class="vis-corner">4x inbound</span>
 </div></div>
           <div class="bento-case-copy">
@@ -532,7 +533,7 @@
           </div>
         </article><article class="bento-case row-rev" data-project-card data-title="Obsidian Hub" data-cat="Design System" data-year="2024" data-metric="50% faster UI" data-summary="Multi-product token library and trace telemetry UI for 40+ engineering teams.">
           <div class="bento-case-vis"><div class="vis-split-photo">
-  <img src="https://pd.w.org/2025/05/8266833591a8aa554.24058887-1024x683.jpg" alt="Obsidian Hub" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
+  <img src="https://pd.w.org/2025/02/41667ab2010c76734.40396731-1024x768.jpg" alt="Obsidian Hub" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
   <div class="vis-split-badge">
     <small>Design System / 2024</small>
     <strong>50% faster UI</strong>
@@ -544,7 +545,7 @@
             <p>Multi-product token library and trace telemetry UI for 40+ engineering teams.</p>
             <div class="bento-case-foot"><strong>50% faster UI</strong><span>Inspect Case Study ↗</span></div>
           </div>
-        </article>
+        </article></div>
       </section>
       <footer style="margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:0.88rem;">
         <span>© 2026 Darius Lefevre</span><span>Atelier Nord · Cobalt Systems · Pulse Health</span>

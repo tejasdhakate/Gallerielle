@@ -66,25 +66,26 @@
 
     
     .ad-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--border); }
-    .ad-hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; padding: 56px 0 44px; }
-    .ad-hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.4rem); margin: 14px 0; }
-    .ad-roas-box { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px; }
-    .roas-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .ad-stage { padding: 48px 0 36px; display: flex; flex-direction: column; gap: 22px; }
+    .ad-stage h1 { font-size: clamp(2.8rem, 5.8vw, 4.8rem); max-width: 920px; }
+    .ad-roas-ribbon { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 22px; }
+    .roas-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .roas-tab { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-weight: 600; cursor: pointer; }
     .roas-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .roas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .roas-grid strong { display: block; font-size: 1.6rem; font-family: var(--font-display); color: var(--accent); }
+    .roas-grid strong { display: block; font-size: 1.7rem; font-family: var(--font-display); color: var(--accent); }
     .roas-grid span { font-size: 0.78rem; color: var(--muted); }
-    .ad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 36px 0 56px; }
+    .ad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 28px 0 56px; }
+    .ad-grid > :first-child { grid-column: span 3; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; }
     .ad-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; cursor: pointer; }
-    .ad-img { position: relative; aspect-ratio: 16/10; overflow: hidden; }
+    .ad-img { position: relative; aspect-ratio: 16/10; overflow: hidden; height: 100%; }
     .ad-img img { width: 100%; height: 100%; object-fit: cover; }
     .ad-img span { position: absolute; top: 14px; right: 14px; background: var(--accent); color: #fff; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
     .ad-body { padding: 22px 24px; }
     .ad-body small { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.74rem; }
-    .ad-body h3 { font-size: 1.35rem; margin: 6px 0; }
+    .ad-body h3 { font-size: 1.3rem; margin: 6px 0; }
     .ad-body p { color: var(--muted); font-size: 0.9rem; }
-    @media (max-width: 860px) { .ad-hero, .ad-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .ad-roas-ribbon, .ad-grid, .ad-grid > :first-child { grid-template-columns: 1fr; } .ad-grid > :first-child { grid-column: span 1; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -377,37 +378,41 @@
         <strong style="font-family:var(--font-display);font-size:1.25rem;">Vortex Creative</strong>
         <button class="btn-primary" data-copy-email="hello@vortex-creative.co">Launch Ad Audit</button>
       </header>
-      <section class="ad-hero">
-        <div>
-          <span style="color:var(--accent);font-weight:700;font-size:0.84rem;text-transform:uppercase;">Performance Ads &amp; Growth Agency · Singapore</span>
-          <h1>Turn Ad Spend Into <span style="color:var(--accent);" data-count-target="3.3x">3.3x</span> ROAS.</h1>
-          <p style="color:var(--muted);margin-bottom:24px;max-width:540px;">High-converting business ad campaigns engineered for measurable ROAS and rapid scale. Our Singapore growth team pairs thumb-stopping ad creative with high-velocity landing funnels to turn ad spend into predictable revenue.</p>
+      <section class="ad-stage">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+          <div>
+            <span style="color:var(--accent);font-weight:700;font-size:0.84rem;text-transform:uppercase;">Performance Ads &amp; Growth Agency · Singapore</span>
+            <h1>Turn Ad Spend Into <span style="color:var(--accent);" data-count-target="3.3x">3.3x</span> ROAS.</h1>
+          </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#campaigns" class="btn-primary">See Campaigns</a><button class="btn-ghost" data-copy-email="hello@vortex-creative.co">hello@vortex-creative.co</button></div>
         </div>
-        <div class="ad-roas-box">
-          <div style="border-radius:16px;overflow:hidden;aspect-ratio:16/9;margin-bottom:18px;"><img src="https://pd.w.org/2026/10/576ac0a4cc49bac9.86468434-1024x768.jpg" alt="Vortex Creative" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" /></div>
-          <div class="roas-tabs">
-            <button class="roas-tab active" data-roas-btn="after">With Vortex Ads</button>
-            <button class="roas-tab" data-roas-btn="before">Before Audit</button>
-          </div>
-          <div id="roasPanel" class="roas-grid">
-            <div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>
+        <div class="ad-roas-ribbon">
+          <div style="border-radius:16px;overflow:hidden;aspect-ratio:16/9;"><img src="https://pd.w.org/2026/08/4156a71eb3e4b7545.22321614-1024x578.jpg" alt="Vortex Creative" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" /></div>
+          <div>
+            <p style="color:var(--muted);margin-bottom:14px;">High-converting business ad campaigns engineered for measurable ROAS and rapid scale. Our Singapore growth team pairs thumb-stopping ad creative with high-velocity landing funnels to turn ad spend into predictable revenue.</p>
+            <div class="roas-tabs">
+              <button class="roas-tab active" data-roas-btn="after">With Vortex Ads</button>
+              <button class="roas-tab" data-roas-btn="before">Before Audit</button>
+            </div>
+            <div id="roasPanel" class="roas-grid">
+              <div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>
+            </div>
           </div>
         </div>
       </section>
       <section id="campaigns">
         <h2 style="font-size:2rem;">Featured Business Ad Campaigns</h2>
         <div class="ad-grid"><article class="ad-card tilt-card anim-item" data-project-card data-title="Retail Holiday Blitz v2 (Vortex)" data-cat="Shopping &amp; Search" data-year="2024" data-metric="$1.4M Rev" data-summary="Feed optimization, seasonal promo banners, and checkout CRO.">
-          <div class="ad-img"><img src="https://pd.w.org/2026/10/5956ac098f76448d8.76745397-1024x768.jpg" alt="Retail Holiday Blitz v2 (Vortex)" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /><span>$1.4M Rev</span></div>
+          <div class="ad-img"><img src="https://pd.w.org/2026/08/1866a70aebb0ad685.87876694-1024x681.jpg" alt="Retail Holiday Blitz v2 (Vortex)" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /><span>$1.4M Rev</span></div>
           <div class="ad-body"><small>Shopping &amp; Search</small><h3>Retail Holiday Blitz v2 (Vortex)</h3><p>Feed optimization, seasonal promo banners, and checkout CRO.</p></div>
         </article><article class="ad-card tilt-card anim-item" data-project-card data-title="Brand Awareness Takeover v3 (Vortex)" data-cat="OOH &amp; Digital" data-year="2025" data-metric="18M Reach" data-summary="Bold typographic billboards, DOOH motion loops, and PR landing hub.">
-          <div class="ad-img"><img src="https://pd.w.org/2026/10/7616abf8f074b85b3.41529894-1024x768.jpg" alt="Brand Awareness Takeover v3 (Vortex)" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /><span>18M Reach</span></div>
+          <div class="ad-img"><img src="https://pd.w.org/2026/08/646a70ad54d37b17.15952000-1024x681.jpg" alt="Brand Awareness Takeover v3 (Vortex)" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /><span>18M Reach</span></div>
           <div class="ad-body"><small>OOH &amp; Digital</small><h3>Brand Awareness Takeover v3 (Vortex)</h3><p>Bold typographic billboards, DOOH motion loops, and PR landing hub.</p></div>
         </article><article class="ad-card tilt-card anim-item" data-project-card data-title="Q4 Paid Social Funnel v3 (Vortex)" data-cat="Meta &amp; TikTok Ads" data-year="2026" data-metric="3.8x ROAS" data-summary="Creative sprint across 24 UGC hooks and dynamic carousel retargeting.">
-          <div class="ad-img"><img src="https://pd.w.org/2026/10/7246abf8be56d65c9.98810730-1024x768.jpg" alt="Q4 Paid Social Funnel v3 (Vortex)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /><span>3.8x ROAS</span></div>
+          <div class="ad-img"><img src="https://pd.w.org/2026/08/1076a7045840633a8.27434657-1024x681.jpg" alt="Q4 Paid Social Funnel v3 (Vortex)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /><span>3.8x ROAS</span></div>
           <div class="ad-body"><small>Meta &amp; TikTok Ads</small><h3>Q4 Paid Social Funnel v3 (Vortex)</h3><p>Creative sprint across 24 UGC hooks and dynamic carousel retargeting.</p></div>
         </article><article class="ad-card tilt-card anim-item" data-project-card data-title="Vortex Global Product Launch" data-cat="Omnichannel Ad" data-year="2024" data-metric="+142% Leads" data-summary="Full-funnel launch film, interactive landing page, and search capture.">
-          <div class="ad-img"><img src="https://pd.w.org/2026/10/8236abf46c3a706b6.39459559-1024x768.jpg" alt="Vortex Global Product Launch" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /><span>+142% Leads</span></div>
+          <div class="ad-img"><img src="https://pd.w.org/2026/08/8766a7044ca4c3015.98661715-1024x681.jpg" alt="Vortex Global Product Launch" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /><span>+142% Leads</span></div>
           <div class="ad-body"><small>Omnichannel Ad</small><h3>Vortex Global Product Launch</h3><p>Full-funnel launch film, interactive landing page, and search capture.</p></div>
         </article></div>
       </section>

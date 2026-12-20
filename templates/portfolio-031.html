@@ -156,7 +156,17 @@
     .bento-case-copy p { color: var(--muted); margin-bottom: 22px; }
     .bento-case-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; }
     .bento-case-foot strong { color: var(--accent); }
-    @media (max-width: 900px) { .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: span 12; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
+    
+        .bento-grid { grid-template-columns: repeat(12, 1fr); }
+        .t-intro { grid-column: span 12; text-align: center; align-items: center; min-height: 290px; }
+        .t-intro p { margin-left: auto; margin-right: auto; }
+        .t-intro .bento-cta-row { justify-content: center; }
+        .t-photo { grid-column: span 4; min-height: 240px; }
+        .t-heat { grid-column: span 5; }
+        .t-stack { grid-column: span 3; }
+        .t-clock { grid-column: span 12; flex-direction: row !important; align-items: center; }
+        
+    @media (max-width: 900px) { .bento-grid, .bento-work-grid { grid-template-columns: 1fr !important; } .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: auto !important; grid-row: auto !important; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -457,11 +467,11 @@
           </div>
           <div>
             <p style="color:var(--muted);max-width:600px;margin-bottom:20px;">Curating high-craft digital monographs, spatial showcases, and studio portfolios. Over the past 12 years, I have partnered with founders, CTOs, and creative studios across Berlin to ship 43+ production products.</p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@layla.farooq.design">Copy Email</button></div>
+            <div class="bento-cta-row" style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@layla.farooq.design">Copy Email</button></div>
           </div>
         </div>
         <div class="tile t-photo">
-          <img src="https://images.unsplash.com/photo-1542317406-663d2f8aa86d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Layla Farooq" onerror="this.onerror=null;this.src='../assets/portrait-female-studio.jpg'" />
+          <img src="https://images.unsplash.com/photo-1547222246-6d68a0f35395?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Layla Farooq" onerror="this.onerror=null;this.src='../assets/portrait-female-studio.jpg'" />
           <div class="t-photo-cap"><span>Berlin, Germany</span><strong style="color:var(--accent);">43+</strong></div>
         </div>
         <div class="tile t-heat">
@@ -483,7 +493,7 @@
           <h2 style="font-size:2.1rem;">Selected Architecture & Products</h2>
           <span class="mono-tag">Click row to inspect</span>
         </div>
-        <article class="bento-case " data-project-card data-title="Orbit Minimalist" data-cat="Digital Lookbook" data-year="2025" data-metric="+51% inquiries" data-summary="Swiss-grid digital catalog and spatial room preview for bespoke craft.">
+        <div class=""><article class="bento-case " data-project-card data-title="Orbit Minimalist" data-cat="Digital Lookbook" data-year="2025" data-metric="+51% inquiries" data-summary="Swiss-grid digital catalog and spatial room preview for bespoke craft.">
           <div class="bento-case-vis"><div class="vis-ui vis-dash">
   <div class="vis-dash-top">
     <div><small>Digital Lookbook · 2025</small><strong>Orbit Minimalist</strong></div>
@@ -521,7 +531,7 @@
           </div>
         </article><article class="bento-case " data-project-card data-title="Forma Cloud" data-cat="Design System" data-year="2023" data-metric="50% faster UI" data-summary="Multi-product token library and trace telemetry UI for 40+ engineering teams.">
           <div class="bento-case-vis"><div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1583042838635-5cf7ef266a90?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Forma Cloud" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1580851264063-3b677a1654fe?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Forma Cloud" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
   <span class="vis-corner">50% faster UI</span>
 </div></div>
           <div class="bento-case-copy">
@@ -532,7 +542,7 @@
           </div>
         </article><article class="bento-case row-rev" data-project-card data-title="Vesper Seed" data-cat="Brand &amp; Product" data-year="2024" data-metric="$4.2M raised" data-summary="Complete visual identity, interactive product tour, and investor portal.">
           <div class="bento-case-vis"><div class="vis-split-photo">
-  <img src="https://images.unsplash.com/photo-1584683661685-04aea7c8735d?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Vesper Seed" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1582721208866-79d0a87cc09a?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Vesper Seed" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
   <div class="vis-split-badge">
     <small>Brand &amp; Product / 2024</small>
     <strong>$4.2M raised</strong>
@@ -544,7 +554,7 @@
             <p>Complete visual identity, interactive product tour, and investor portal.</p>
             <div class="bento-case-foot"><strong>$4.2M raised</strong><span>Inspect Case Study ↗</span></div>
           </div>
-        </article>
+        </article></div>
       </section>
       <footer style="margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:0.88rem;">
         <span>© 2026 Layla Farooq</span><span>Atlas Freight · Linearity Labs · Verge Architecture</span>

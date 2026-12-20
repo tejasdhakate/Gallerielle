@@ -66,16 +66,17 @@
 
     
     .ce-top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
-    .ce-hero { padding: 48px 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    .ce-hero { padding: 42px 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: center; }
     .ce-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
-    .ce-banner { aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; }
+    .ce-banner { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; }
     .ce-banner img { width: 100%; height: 100%; object-fit: cover; }
-    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin: 32px 0 60px; }
+    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin: 28px 0 60px; }
+    .ce-grid > :nth-child(even) { margin-top: 32px; }
     .ce-item { cursor: pointer; }
     .ce-img { aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; border: 1px solid var(--border); }
     .ce-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
     .ce-item:hover .ce-img img { transform: scale(1.04); }
-    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } .ce-grid > :nth-child(even) { margin-top: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -369,35 +370,36 @@
         <button id="openCartBtn" type="button" class="btn-primary">🛒 Bag (0)</button>
       </header>
       <section class="ce-hero">
+        <div class="ce-banner"><img src="https://pd.w.org/2025/12/336937b1724562d2.08211132-1024x768.jpg" alt="Bespoke Goods" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" /></div>
         <div>
           <span style="color:var(--accent);font-size:0.78rem;letter-spacing:0.14em;font-weight:700;">LOOKBOOK · AUSTIN</span>
           <h1 style="margin:12px 0 18px;">Thoughtfully engineered everyday objects, small-batch apparel, and tactile essentials.</h1>
           <p style="color:var(--muted);margin-bottom:22px;">Shipped worldwide from our Austin studio with complimentary express delivery, 30-day returns, and lifetime repair care.</p>
+          <a href="#ceGrid" class="btn-ghost">Browse Editions ↓</a>
         </div>
-        <div class="ce-banner"><img src="https://pd.w.org/2026/03/38269c7f03c231c98.30834249-1024x683.jpg" alt="Bespoke Goods" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" /></div>
       </section>
-      <section class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Urban Runner Sneaker v2 (Bespoke)" data-cat="Footwear" data-year="2026" data-metric="$148" data-summary="Lightweight knit runner with sculpted EVA sole and reflective heel tab.">
-      <div class="ce-img"><img src="https://pd.w.org/2026/03/22869c7ef8d0bcbb2.14152583-1024x683.jpg" alt="Urban Runner Sneaker v2 (Bespoke)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Urban Runner Sneaker v2 (Bespoke)</h3><span style="color:var(--muted);font-size:0.84rem;">$148</span></div>
+      <section id="ceGrid" class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Urban Runner Sneaker v2 (Bespoke)" data-cat="Footwear" data-year="2026" data-metric="$148" data-summary="Lightweight knit runner with sculpted EVA sole and reflective heel tab.">
+      <div class="ce-img"><img src="https://pd.w.org/2025/12/6346934daa8db7f72.14855373-1024x771.jpg" alt="Urban Runner Sneaker v2 (Bespoke)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Urban Runner Sneaker v2 (Bespoke)</h3><span style="color:var(--muted);font-size:0.82rem;">$148</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Urban Runner Sneaker v2 (Bespoke)" data-price="$148">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Nordic Lounge Chair v3 (Bespoke)" data-cat="Furniture" data-year="2024" data-metric="$590" data-summary="Steam-bent ash frame paired with bouclé wool upholstery.">
-      <div class="ce-img"><img src="https://pd.w.org/2026/03/46169c578464c3684.15857660-1024x1021.jpg" alt="Nordic Lounge Chair v3 (Bespoke)" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Nordic Lounge Chair v3 (Bespoke)</h3><span style="color:var(--muted);font-size:0.84rem;">$590</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2025/12/728692fd235aa3578.14973484-1024x768.jpeg" alt="Nordic Lounge Chair v3 (Bespoke)" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Nordic Lounge Chair v3 (Bespoke)</h3><span style="color:var(--muted);font-size:0.82rem;">$590</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Nordic Lounge Chair v3 (Bespoke)" data-price="$590">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Bespoke Crossbody Utility Bag" data-cat="Carry" data-year="2025" data-metric="$195" data-summary="Waterproof ballistic nylon sling with magnetic Fidlock quick-release.">
-      <div class="ce-img"><img src="https://pd.w.org/2026/03/53769c5780ebceed7.17641640-1024x768.jpg" alt="Bespoke Crossbody Utility Bag" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Bespoke Crossbody Utility Bag</h3><span style="color:var(--muted);font-size:0.84rem;">$195</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2025/11/2366929e997e808f8.22852256-1024x576.jpg" alt="Bespoke Crossbody Utility Bag" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Bespoke Crossbody Utility Bag</h3><span style="color:var(--muted);font-size:0.82rem;">$195</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Bespoke Crossbody Utility Bag" data-price="$195">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Moto Leather Jacket · Bespoke" data-cat="Outerwear" data-year="2026" data-metric="$420" data-summary="Full-grain vegetable-tanned leather with matte gunmetal hardware.">
-      <div class="ce-img"><img src="https://pd.w.org/2026/03/82469c333aa88a0a8.80390053-1024x768.jpg" alt="Moto Leather Jacket · Bespoke" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Moto Leather Jacket · Bespoke</h3><span style="color:var(--muted);font-size:0.84rem;">$420</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2025/11/70669270b861959d3.92006696-1024x576.jpg" alt="Moto Leather Jacket · Bespoke" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Moto Leather Jacket · Bespoke</h3><span style="color:var(--muted);font-size:0.82rem;">$420</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Moto Leather Jacket · Bespoke" data-price="$420">+ Bag</button>
       </div>
     </article></section>

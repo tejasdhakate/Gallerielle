@@ -274,8 +274,9 @@ def base_css(p: dict) -> str:
     """
 
 
-# 1. BENTO ENGINEER (Asymmetric 12-Col Bento OS + Commit Matrix + Staggered Rows)
+# 1. BENTO ENGINEER (5 Distinct Bento OS Compositions across instances)
 def render_bento_engineer(p: dict) -> str:
+    bvar = ((p["index"] - 1) // 10) % 5
     cells = []
     for i in range(7 * 14):
         lvl = (p["index"] * 13 + i * 7) % 5
@@ -295,6 +296,54 @@ def render_bento_engineer(p: dict) -> str:
             <div class="bento-case-foot"><strong>{html.escape(pr['metric'])}</strong><span>Inspect Case Study ↗</span></div>
           </div>
         </article>'''
+
+    variant_css = ""
+    if bvar == 1:
+        variant_css = """
+        .bento-grid { grid-template-columns: 320px 1fr 270px; align-items: stretch; }
+        .t-photo { grid-column: 1; grid-row: 1 / span 3; min-height: 440px; }
+        .t-intro { grid-column: 2; grid-row: 1 / span 3; min-height: 440px; }
+        .t-clock { grid-column: 3; grid-row: 1; }
+        .t-stack { grid-column: 3; grid-row: 2; }
+        .t-heat { grid-column: 3; grid-row: 3; }
+        .heat-grid { grid-template-columns: repeat(10, 1fr); }
+        .bento-work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .bento-work-grid .bento-case { grid-template-columns: 1fr; margin-bottom: 0; }
+        .bento-work-grid .bento-case.row-rev .bento-case-vis { order: 0; }
+        """
+    elif bvar == 2:
+        variant_css = """
+        .bento-grid { grid-template-columns: repeat(12, 1fr); }
+        .t-stack { grid-column: span 4; grid-row: 1; }
+        .t-clock { grid-column: span 3; grid-row: 1; }
+        .t-heat { grid-column: span 5; grid-row: 1; }
+        .t-intro { grid-column: span 7; grid-row: 2; }
+        .t-photo { grid-column: span 5; grid-row: 2; min-height: 320px; }
+        """
+    elif bvar == 3:
+        variant_css = """
+        .bento-grid { grid-template-columns: repeat(12, 1fr); }
+        .t-intro { grid-column: span 12; text-align: center; align-items: center; min-height: 290px; }
+        .t-intro p { margin-left: auto; margin-right: auto; }
+        .t-intro .bento-cta-row { justify-content: center; }
+        .t-photo { grid-column: span 4; min-height: 240px; }
+        .t-heat { grid-column: span 5; }
+        .t-stack { grid-column: span 3; }
+        .t-clock { grid-column: span 12; flex-direction: row !important; align-items: center; }
+        """
+    elif bvar == 4:
+        variant_css = """
+        .bento-grid { grid-template-columns: 360px 1fr; }
+        .t-photo { grid-column: 1; grid-row: 1; min-height: 280px; }
+        .t-clock { grid-column: 1; grid-row: 2; }
+        .t-intro { grid-column: 2; grid-row: 1; min-height: 280px; }
+        .t-heat { grid-column: 2; grid-row: 2; }
+        .t-stack { grid-column: 1 / span 2; }
+        .bento-work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+        .bento-work-grid .bento-case { grid-template-columns: 1fr; margin-bottom: 0; }
+        """
+
+    work_cls = "bento-work-grid" if bvar in (1, 4) else ""
 
     css = base_css(p) + """
     .bento-top { padding: 26px 0 18px; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; }
@@ -321,7 +370,8 @@ def render_bento_engineer(p: dict) -> str:
     .bento-case-copy p { color: var(--muted); margin-bottom: 22px; }
     .bento-case-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; }
     .bento-case-foot strong { color: var(--accent); }
-    @media (max-width: 900px) { .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: span 12; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
+    """ + variant_css + """
+    @media (max-width: 900px) { .bento-grid, .bento-work-grid { grid-template-columns: 1fr !important; } .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: auto !important; grid-row: auto !important; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
     """
     return f"""
     <div class="container" style="padding-bottom:64px;">
@@ -337,7 +387,7 @@ def render_bento_engineer(p: dict) -> str:
           </div>
           <div>
             <p style="color:var(--muted);max-width:600px;margin-bottom:20px;">{html.escape(p['tagline'])} {html.escape(p['bio'])}</p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="{html.escape(p['email'])}">Copy Email</button></div>
+            <div class="bento-cta-row" style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="{html.escape(p['email'])}">Copy Email</button></div>
           </div>
         </div>
         <div class="tile t-photo">
@@ -363,7 +413,7 @@ def render_bento_engineer(p: dict) -> str:
           <h2 style="font-size:2.1rem;">Selected Architecture & Products</h2>
           <span class="mono-tag">Click row to inspect</span>
         </div>
-        {rows}
+        <div class="{work_cls}">{rows}</div>
       </section>
       <footer style="margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:0.88rem;">
         <span>© 2026 {html.escape(p['name'])}</span><span>{html.escape(p['clients'][0])} · {html.escape(p['clients'][1])} · {html.escape(p['clients'][2])}</span>
@@ -688,7 +738,7 @@ def render_gradient_saas(p: dict) -> str:
     </div>""", css
 
 
-# 7. DARK SPOTLIGHT (Cursor Radial Glow + Flagship Hero Case + 3-Col Grid)
+# 7. DARK SPOTLIGHT (Centered Monumental Hero + Horizontal Flagship Ribbon + 3-Col Spotlight Grid)
 def render_dark_spotlight(p: dict) -> str:
     flag = p["projects"][0]
     rest = p["projects"][1:]
@@ -702,17 +752,17 @@ def render_dark_spotlight(p: dict) -> str:
     </article>''' for pr in rest)
     css = base_css(p) + """
     .ds-nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
-    .ds-hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 40px; align-items: center; padding: 64px 0 48px; }
-    .ds-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); margin: 14px 0; }
-    .ds-portrait { border-radius: 24px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4 / 5; }
-    .ds-portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .ds-hero { text-align: center; padding: 54px 0 42px; max-width: 820px; margin: 0 auto; }
+    .ds-avatar-chip { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); margin-bottom: 16px; font-size: 0.84rem; }
+    .ds-avatar-chip img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+    .ds-hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); margin: 8px 0 16px; }
     .spot-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; position: relative;
       background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%);
     }
     .flag-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; margin-bottom: 24px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    @media (max-width: 900px) { .ds-hero, .flag-grid, .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .flag-grid, .grid-3 { grid-template-columns: 1fr; } }
     """
     return f"""
     <div class="container" style="padding-bottom:64px;">
@@ -721,15 +771,15 @@ def render_dark_spotlight(p: dict) -> str:
         <button class="btn-primary" data-copy-email="{html.escape(p['email'])}">Hire Me</button>
       </header>
       <section class="ds-hero">
-        <div>
-          <span style="color:var(--accent);font-weight:700;font-size:0.84rem;">{html.escape(p['role'])} · {html.escape(p['city'])}</span>
-          <h1>Hi, I'm {html.escape(p['firstName'])} — I help teams ship products that work.</h1>
-          <p style="color:var(--muted);max-width:540px;margin-bottom:26px;">{html.escape(p['tagline'])} {html.escape(p['bio'])}</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#flagship" class="btn-primary">Featured Work</a><button class="btn-ghost" data-copy-email="{html.escape(p['email'])}">{html.escape(p['email'])}</button></div>
+        <div class="ds-avatar-chip">
+          {img_tag(p['portrait'], p['portraitFallback'], p['name'], lazy=False)}
+          <span>{html.escape(p['role'])} · {html.escape(p['cityShort'])}</span>
         </div>
-        <div class="ds-portrait">{img_tag(p['portrait'], p['portraitFallback'], p['name'], lazy=False)}</div>
+        <h1>Hi, I'm {html.escape(p['firstName'])} — building products that scale.</h1>
+        <p style="color:var(--muted);max-width:580px;margin:0 auto 24px;">{html.escape(p['tagline'])} {html.escape(p['bio'])}</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;"><a href="#flagship" class="btn-primary">Featured Work</a><button class="btn-ghost" data-copy-email="{html.escape(p['email'])}">{html.escape(p['email'])}</button></div>
       </section>
-      <section id="flagship" style="margin-top:24px;">
+      <section id="flagship" style="margin-top:8px;">
         <article class="spot-card flag-grid" {project_attrs(flag)}>
           <div>{render_project_visual(flag, p)}</div>
           <div style="padding:34px;">
@@ -871,7 +921,7 @@ def render_curved_executive(p: dict) -> str:
     </main>""", css
 
 
-# 10. POSTER AGENCY (Bold Saturated Color-Blocked Canvas + Filterable Grid + Contact Form)
+# 10. POSTER AGENCY (Monumental Stacked Color-Block Poster + Asymmetric Filterable Gallery)
 def render_poster_agency(p: dict) -> str:
     cats = sorted({pr["category"] for pr in p["projects"]})
     filter_btns = '<button class="pa-f active" data-filter-btn="all">All</button>' + "".join(
@@ -882,44 +932,47 @@ def render_poster_agency(p: dict) -> str:
       <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>{html.escape(pr['category'])}</span><span>{html.escape(pr['metric'])}</span></div><h3 style="font-size:1.35rem;margin:6px 0;">{html.escape(pr['title'])}</h3><p style="color:var(--muted);font-size:0.9rem;">{html.escape(pr['summary'])}</p></div>
     </article>''' for pr in p["projects"])
     css = base_css(p) + """
-    .pa-band { background: var(--accent); padding: 36px 0 60px; }
+    .pa-band { background: var(--accent); padding: 34px 0 56px; color: #fff; }
     .pa-sheet { background: var(--surface); color: var(--text); border-radius: 26px; padding: 38px; box-shadow: 0 30px 70px rgba(0,0,0,0.22); }
-    .pa-hero { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 32px; align-items: center; margin-top: 28px; }
-    .pa-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
-    .pa-hero img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
+    .pa-poster-hero { padding: 34px 0 12px; display: flex; flex-direction: column; gap: 18px; }
+    .pa-poster-hero h1 { font-size: clamp(2.8rem, 6.2vw, 5.2rem); line-height: 0.96; letter-spacing: -0.03em; }
+    .pa-meta-bar { display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: center; padding-top: 20px; border-top: 1px solid var(--border); }
+    .pa-meta-bar img { width: 96px; height: 96px; border-radius: 18px; object-fit: cover; }
     .pa-f { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
     .pa-f.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .pa-asym { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .pa-asym > :first-child { grid-column: span 3; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; }
     .pa-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; }
     .pa-form { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 32px; margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
     .pa-form input, .pa-form textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; margin-bottom: 12px; }
-    @media (max-width: 860px) { .pa-hero, .grid-2, .pa-form { grid-template-columns: 1fr; } .pa-sheet { padding: 24px; } }
+    @media (max-width: 860px) { .pa-meta-bar, .pa-asym, .pa-asym > :first-child, .pa-form { grid-template-columns: 1fr; } .pa-asym > :first-child { grid-column: span 1; } .pa-sheet { padding: 24px; } }
     """
     return f"""
     <section class="pa-band">
       <div class="container">
         <div class="pa-sheet">
-          <nav style="display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--border);">
+          <nav style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border);">
             <strong style="font-family:var(--font-display);font-size:1.2rem;">{html.escape(p['name'])}®</strong>
             <button class="btn-primary" data-copy-email="{html.escape(p['email'])}">Work Together</button>
           </nav>
-          <div class="pa-hero">
-            <div>
-              <span style="font-weight:700;color:var(--accent);font-size:0.85rem;">{html.escape(p['role'])} · {html.escape(p['city'])}</span>
-              <h1 style="margin:12px 0 16px;">{html.escape(p['tagline'])}</h1>
-              <p style="color:var(--muted);">{html.escape(p['bio'])}</p>
+          <div class="pa-poster-hero">
+            <span style="font-weight:700;color:var(--accent);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;">{html.escape(p['role'])} · {html.escape(p['city'])}</span>
+            <h1>{html.escape(p['tagline'])}</h1>
+            <div class="pa-meta-bar">
+              {img_tag(p['portrait'], p['portraitFallback'], p['name'], lazy=False)}
+              <p style="color:var(--muted);margin:0;">{html.escape(p['bio'])}</p>
+              <a href="#posterWork" class="btn-primary">Explore Archive ↓</a>
             </div>
-            {img_tag(p['portrait'], p['portraitFallback'], p['name'], lazy=False)}
           </div>
         </div>
       </div>
     </section>
-    <main class="container" style="padding:52px 0;">
+    <main id="posterWork" class="container" style="padding:52px 0;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:22px;">
         <h2 style="font-size:2rem;">Selected Case Studies</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">{filter_btns}</div>
       </div>
-      <div class="grid-2">{cards}</div>
+      <div class="pa-asym">{cards}</div>
       <section class="pa-form">
         <div>
           <h2 style="font-size:2rem;margin-bottom:10px;">Start a Project</h2>

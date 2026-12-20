@@ -66,16 +66,17 @@
 
     
     .ce-top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
-    .ce-hero { padding: 48px 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    .ce-hero { padding: 42px 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: center; }
     .ce-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
-    .ce-banner { aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; }
+    .ce-banner { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; }
     .ce-banner img { width: 100%; height: 100%; object-fit: cover; }
-    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin: 32px 0 60px; }
+    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin: 28px 0 60px; }
+    .ce-grid > :nth-child(even) { margin-top: 32px; }
     .ce-item { cursor: pointer; }
     .ce-img { aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; border: 1px solid var(--border); }
     .ce-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
     .ce-item:hover .ce-img img { transform: scale(1.04); }
-    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } .ce-grid > :nth-child(even) { margin-top: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -369,35 +370,36 @@
         <button id="openCartBtn" type="button" class="btn-primary">🛒 Bag (0)</button>
       </header>
       <section class="ce-hero">
+        <div class="ce-banner"><img src="https://pd.w.org/2024/01/92165a8caad489073.94617511-1024x768.jpeg" alt="Kuro Apparel" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" /></div>
         <div>
           <span style="color:var(--accent);font-size:0.78rem;letter-spacing:0.14em;font-weight:700;">LOOKBOOK · ZURICH</span>
           <h1 style="margin:12px 0 18px;">Thoughtfully engineered everyday objects, small-batch apparel, and tactile essentials.</h1>
           <p style="color:var(--muted);margin-bottom:22px;">Shipped worldwide from our Zurich studio with complimentary express delivery, 30-day returns, and lifetime repair care.</p>
+          <a href="#ceGrid" class="btn-ghost">Browse Editions ↓</a>
         </div>
-        <div class="ce-banner"><img src="https://pd.w.org/2024/02/6765c5bb3b4772b7.33871546-1024x747.jpg" alt="Kuro Apparel" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" /></div>
       </section>
-      <section class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Kuro Amber Cedar Perfume" data-cat="Fragrance" data-year="2025" data-metric="$130" data-summary="Small-batch botanical extrait with notes of smoked cedar and bergamot.">
-      <div class="ce-img"><img src="https://pd.w.org/2024/02/43665c4e89ad345d0.94985864-1024x768.jpg" alt="Kuro Amber Cedar Perfume" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Kuro Amber Cedar Perfume</h3><span style="color:var(--muted);font-size:0.84rem;">$130</span></div>
+      <section id="ceGrid" class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Kuro Amber Cedar Perfume" data-cat="Fragrance" data-year="2025" data-metric="$130" data-summary="Small-batch botanical extrait with notes of smoked cedar and bergamot.">
+      <div class="ce-img"><img src="https://pd.w.org/2024/01/644659e68bfb8d516.37403104-1024x768.jpeg" alt="Kuro Amber Cedar Perfume" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Kuro Amber Cedar Perfume</h3><span style="color:var(--muted);font-size:0.82rem;">$130</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Kuro Amber Cedar Perfume" data-price="$130">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Moto Leather Jacket · Kuro" data-cat="Outerwear" data-year="2026" data-metric="$420" data-summary="Full-grain vegetable-tanned leather with matte gunmetal hardware.">
-      <div class="ce-img"><img src="https://pd.w.org/2024/02/3665c37eb7e911d8.41218595-1024x683.jpg" alt="Moto Leather Jacket · Kuro" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Moto Leather Jacket · Kuro</h3><span style="color:var(--muted);font-size:0.84rem;">$420</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2024/01/311659940195dfa68.85853404-1024x768.jpeg" alt="Moto Leather Jacket · Kuro" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Moto Leather Jacket · Kuro</h3><span style="color:var(--muted);font-size:0.82rem;">$420</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Moto Leather Jacket · Kuro" data-price="$420">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Botanical Serum Kit v2 (Kuro)" data-cat="Skincare" data-year="2024" data-metric="$112" data-summary="Cold-pressed squalane, niacinamide, and desert cactus hydration duo.">
-      <div class="ce-img"><img src="https://pd.w.org/2024/02/84065c0cb5a55e1e5.29330613-1024x732.jpg" alt="Botanical Serum Kit v2 (Kuro)" onerror="this.onerror=null;this.src='../assets/abstract-glass-pastel.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Botanical Serum Kit v2 (Kuro)</h3><span style="color:var(--muted);font-size:0.84rem;">$112</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2023/12/557658e9438cd8723.99807826-1024x768.jpeg" alt="Botanical Serum Kit v2 (Kuro)" onerror="this.onerror=null;this.src='../assets/abstract-glass-pastel.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Botanical Serum Kit v2 (Kuro)</h3><span style="color:var(--muted);font-size:0.82rem;">$112</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Botanical Serum Kit v2 (Kuro)" data-price="$112">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Urban Runner Sneaker · Kuro" data-cat="Footwear" data-year="2025" data-metric="$148" data-summary="Lightweight knit runner with sculpted EVA sole and reflective heel tab.">
-      <div class="ce-img"><img src="https://pd.w.org/2024/02/6665bf56b559e287.44006939-1024x768.jpg" alt="Urban Runner Sneaker · Kuro" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Urban Runner Sneaker · Kuro</h3><span style="color:var(--muted);font-size:0.84rem;">$148</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2023/10/218651d6a2e0f9a83.69315251-1024x797.jpg" alt="Urban Runner Sneaker · Kuro" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Urban Runner Sneaker · Kuro</h3><span style="color:var(--muted);font-size:0.82rem;">$148</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Urban Runner Sneaker · Kuro" data-price="$148">+ Bag</button>
       </div>
     </article></section>

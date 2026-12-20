@@ -156,7 +156,19 @@
     .bento-case-copy p { color: var(--muted); margin-bottom: 22px; }
     .bento-case-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; }
     .bento-case-foot strong { color: var(--accent); }
-    @media (max-width: 900px) { .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: span 12; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
+    
+        .bento-grid { grid-template-columns: 320px 1fr 270px; align-items: stretch; }
+        .t-photo { grid-column: 1; grid-row: 1 / span 3; min-height: 440px; }
+        .t-intro { grid-column: 2; grid-row: 1 / span 3; min-height: 440px; }
+        .t-clock { grid-column: 3; grid-row: 1; }
+        .t-stack { grid-column: 3; grid-row: 2; }
+        .t-heat { grid-column: 3; grid-row: 3; }
+        .heat-grid { grid-template-columns: repeat(10, 1fr); }
+        .bento-work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .bento-work-grid .bento-case { grid-template-columns: 1fr; margin-bottom: 0; }
+        .bento-work-grid .bento-case.row-rev .bento-case-vis { order: 0; }
+        
+    @media (max-width: 900px) { .bento-grid, .bento-work-grid { grid-template-columns: 1fr !important; } .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: auto !important; grid-row: auto !important; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -457,7 +469,7 @@
           </div>
           <div>
             <p style="color:var(--muted);max-width:600px;margin-bottom:20px;">Where Swiss grid discipline intersects with expressive digital storytelling. Over the past 9 years, I have partnered with founders, CTOs, and creative studios across Amsterdam to ship 68+ production products.</p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@ibrahim.fischer.design">Copy Email</button></div>
+            <div class="bento-cta-row" style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@ibrahim.fischer.design">Copy Email</button></div>
           </div>
         </div>
         <div class="tile t-photo">
@@ -483,7 +495,7 @@
           <h2 style="font-size:2.1rem;">Selected Architecture & Products</h2>
           <span class="mono-tag">Click row to inspect</span>
         </div>
-        <article class="bento-case " data-project-card data-title="Cobalt Circadian" data-cat="iOS / Android" data-year="2023" data-metric="4.9★ rating" data-summary="Spatial soundscapes, biometric sleep insights, and Apple Watch companion.">
+        <div class="bento-work-grid"><article class="bento-case " data-project-card data-title="Cobalt Circadian" data-cat="iOS / Android" data-year="2023" data-metric="4.9★ rating" data-summary="Spatial soundscapes, biometric sleep insights, and Apple Watch companion.">
           <div class="bento-case-vis"><div class="vis-ui vis-terminal">
   <div class="vis-bar"><span></span><span></span><span></span><em>cobalt-circadian.ts</em></div>
   <pre class="vis-code"><code><span class="c-kw">import</span> { EdgeMesh } <span class="c-kw">from</span> <span class="c-str">'@core/runtime'</span>;
@@ -521,7 +533,7 @@
           </div>
         </article><article class="bento-case " data-project-card data-title="Atlas Fintech" data-cat="Mobile &amp; Web" data-year="2025" data-metric="+42% activation" data-summary="Re-architecting multi-currency treasury transfers and instant yield vaults.">
           <div class="bento-case-vis"><div class="vis-photo-wrap">
-  <img src="https://pd.w.org/2023/12/77165729cb5549e99.58278470-1024x667.jpg" alt="Atlas Fintech" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
+  <img src="https://pd.w.org/2026/08/7576a813a6921dc81.37606547-1024x864.jpeg" alt="Atlas Fintech" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
   <span class="vis-corner">+42% activation</span>
 </div></div>
           <div class="bento-case-copy">
@@ -532,7 +544,7 @@
           </div>
         </article><article class="bento-case row-rev" data-project-card data-title="Pollen Carbon" data-cat="Data Visualization" data-year="2026" data-metric="Series A closed" data-summary="Satellite emissions dashboard with crisp geospatial layers and ESG exports.">
           <div class="bento-case-vis"><div class="vis-split-photo">
-  <img src="https://pd.w.org/2023/11/275654dc7c4b939a5.43633336-1024x683.jpg" alt="Pollen Carbon" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
+  <img src="https://pd.w.org/2026/05/4546a186b49e90cb2.24376671-1024x911.jpeg" alt="Pollen Carbon" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
   <div class="vis-split-badge">
     <small>Data Visualization / 2026</small>
     <strong>Series A closed</strong>
@@ -544,7 +556,7 @@
             <p>Satellite emissions dashboard with crisp geospatial layers and ESG exports.</p>
             <div class="bento-case-foot"><strong>Series A closed</strong><span>Inspect Case Study ↗</span></div>
           </div>
-        </article>
+        </article></div>
       </section>
       <footer style="margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:0.88rem;">
         <span>© 2026 Ibrahim Fischer</span><span>Atlas Freight · Nimbus Pay · Kinetix AI</span>

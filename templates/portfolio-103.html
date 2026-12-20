@@ -65,18 +65,20 @@
   .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
 
     
-    .dev-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; }
-    .dev-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; padding: 40px 0; }
-    .dev-hero h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); margin: 12px 0; }
-    .term-win { background: #07090d; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; font-family: 'JetBrains Mono', monospace; }
+    .ide-shell { display: grid; grid-template-columns: 280px 1fr; gap: 28px; padding: 28px 0 60px; align-items: start; }
+    .ide-side { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; position: sticky; top: 20px; }
+    .ide-tree { margin: 18px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+    .ide-tree span { padding: 6px 10px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+    .term-win { background: #07090d; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; font-family: 'JetBrains Mono', monospace; margin-bottom: 24px; }
     .term-bar { background: #10141d; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: #94a3b8; }
     .term-tabs { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
     .term-tab { background: transparent; border: 1px solid rgba(255,255,255,0.14); color: #94a3b8; padding: 4px 10px; border-radius: 6px; font-family: inherit; font-size: 0.74rem; cursor: pointer; }
     .term-tab.active { background: var(--accent); color: #09090b; border-color: var(--accent); font-weight: 700; }
-    .term-out { padding: 18px; font-size: 0.82rem; color: #e2e8f0; min-height: 96px; white-space: pre-wrap; }
-    .repo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin: 36px 0 56px; }
-    .repo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; cursor: pointer; }
-    @media (max-width: 860px) { .dev-hero, .repo-grid { grid-template-columns: 1fr; } }
+    .term-out { padding: 18px; font-size: 0.84rem; color: #e2e8f0; min-height: 76px; white-space: pre-wrap; }
+    .repo-stack { display: flex; flex-direction: column; gap: 16px; }
+    .repo-card { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; cursor: pointer; }
+    .repo-card img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 900px) { .ide-shell { grid-template-columns: 1fr; } .ide-side { position: static; } .repo-card { grid-template-columns: 1fr; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -365,49 +367,61 @@
 
   
     <div class="container">
-      <header class="dev-nav">
-        <span>~/dev/cedric</span>
-        <button class="btn-primary" data-copy-email="hello@cedric-kulkarni.co">hello@cedric-kulkarni.co</button>
-      </header>
-      <section class="dev-hero">
-        <div>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-            <img src="https://images.unsplash.com/photo-1545690239-cb44542023ae?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Cedric Kulkarni" onerror="this.onerror=null;this.src='../assets/portrait-female-studio.jpg'" style="width:52px;height:52px;border-radius:50%;object-fit:cover;" />
-            <span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:0.84rem;">@cedric-kulkarni</span>
+      <div class="ide-shell">
+        <aside class="ide-side">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <img src="https://images.unsplash.com/photo-1542583934-198f8023bfa8?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Cedric Kulkarni" onerror="this.onerror=null;this.src='../assets/portrait-female-studio.jpg'" style="width:52px;height:52px;border-radius:14px;object-fit:cover;" />
+            <div><strong style="display:block;font-size:0.96rem;">Cedric Kulkarni</strong><span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:0.76rem;">@cedric-kulkarni</span></div>
           </div>
-          <h1>Cedric Kulkarni<span class="cursor-blink"></span></h1>
-          <p style="color:var(--muted);margin-bottom:22px;">Building resilient low-latency infrastructure, developer tooling, and clean web software. Principal software engineer in Melbourne focused on memory-safe backends, deterministic builds, and open-source developer experience.</p>
-          <div style="display:flex;gap:18px;font-family:'JetBrains Mono',monospace;">
-            <div><strong style="color:var(--accent);font-size:1.3rem;display:block;">20k+</strong><span style="font-size:0.75rem;color:var(--muted);">GitHub Stars</span></div><div><strong style="color:var(--accent);font-size:1.3rem;display:block;">0.4ms</strong><span style="font-size:0.75rem;color:var(--muted);">Edge p99 Latency</span></div><div><strong style="color:var(--accent);font-size:1.3rem;display:block;">6 Yrs</strong><span style="font-size:0.75rem;color:var(--muted);">Systems Eng</span></div>
+          <p style="color:var(--muted);font-size:0.84rem;">Full-Stack &amp; Open Source Developer · Melbourne</p>
+          <div class="ide-tree">
+            <span>src/rust</span><span>src/typescript</span><span>src/go</span><span>src/kubernetes</span>
           </div>
-        </div>
-        <div class="term-win">
-          <div class="term-bar"><span>zsh — melbourne</span><span>v2026.1</span></div>
-          <div class="term-tabs">
-            <button class="term-tab active" data-term-cmd data-term-out="Cedric Kulkarni — Full-Stack &amp; Open Source Developer (Melbourne, AU) | Rust, TypeScript, Distributed Systems &amp; AI">$ whoami</button>
-            <button class="term-tab" data-term-cmd data-term-out="edge-kv-engine · Cedric  Cedric llm-trace-cli  swift-biometric-pay · Cedric  Cedric pg-zero-downtime">$ ls repos</button>
-            <button class="term-tab" data-term-cmd data-term-out="{ &quot;Rust&quot;: &quot;prod&quot;, &quot;TypeScript&quot;: &quot;prod&quot;, &quot;Go&quot;: &quot;prod&quot;, &quot;Kubernetes&quot;: &quot;prod&quot; }">$ cat stack.json</button>
+          <button class="btn-primary" style="width:100%;justify-content:center;" data-copy-email="hello@cedric-kulkarni.co">SSH / Contact</button>
+        </aside>
+        <main>
+          <h1 style="font-size:clamp(2.2rem,4.2vw,3.4rem);margin-bottom:12px;">Building resilient low-latency infrastructure, developer tooling, and clean web software.<span class="cursor-blink"></span></h1>
+          <p style="color:var(--muted);margin-bottom:20px;">Principal software engineer in Melbourne focused on memory-safe backends, deterministic builds, and open-source developer experience.</p>
+          <div class="term-win">
+            <div class="term-bar"><span>zsh — ~/dev/cedric</span><span>v2026.1</span></div>
+            <div class="term-tabs">
+              <button class="term-tab active" data-term-cmd data-term-out="Cedric Kulkarni — Full-Stack &amp; Open Source Developer (Melbourne, AU) | Rust, TypeScript, Distributed Systems &amp; AI">$ whoami</button>
+              <button class="term-tab" data-term-cmd data-term-out="edge-kv-engine · Cedric  Cedric llm-trace-cli  swift-biometric-pay · Cedric  Cedric pg-zero-downtime">$ ls repos</button>
+              <button class="term-tab" data-term-cmd data-term-out="{ &quot;Rust&quot;: &quot;prod&quot;, &quot;TypeScript&quot;: &quot;prod&quot;, &quot;Go&quot;: &quot;prod&quot;, &quot;Kubernetes&quot;: &quot;prod&quot; }">$ cat stack.json</button>
+            </div>
+            <div id="termOutput" class="term-out">Cedric Kulkarni — Full-Stack &amp; Open Source Developer (Melbourne, AU) | Rust, TypeScript, Distributed Systems &amp; AI</div>
           </div>
-          <div id="termOutput" class="term-out">Cedric Kulkarni — Full-Stack &amp; Open Source Developer (Melbourne, AU) | Rust, TypeScript, Distributed Systems &amp; AI</div>
-        </div>
-      </section>
-      <section><h2 style="font-size:1.9rem;">Open Source &amp; Engineering Systems</h2><div class="repo-grid"><article class="repo-card tilt-card" data-project-card data-title="edge-kv-engine · Cedric" data-cat="Rust · Tokio" data-year="2026" data-metric="14.2k ★" data-summary="Zero-copy distributed key-value store with Raft consensus and 0.3ms p99.">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">edge-kv-engine · Cedric</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">14.2k ★</span></div>
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Zero-copy distributed key-value store with Raft consensus and 0.3ms p99.</p>
-      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;"><img src="https://images.unsplash.com/photo-1562830859-f3970d1fed31?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="edge-kv-engine · Cedric" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+          <div class="repo-stack"><article class="repo-card tilt-card" data-project-card data-title="edge-kv-engine · Cedric" data-cat="Rust · Tokio" data-year="2026" data-metric="14.2k ★" data-summary="Zero-copy distributed key-value store with Raft consensus and 0.3ms p99.">
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;"><img src="https://images.unsplash.com/photo-1592388892282-30e3f62f522a?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="edge-kv-engine · Cedric" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">edge-kv-engine · Cedric</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">14.2k ★</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">Zero-copy distributed key-value store with Raft consensus and 0.3ms p99.</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">Rust · Tokio · 2026</span>
+      </div>
     </article><article class="repo-card tilt-card" data-project-card data-title="Cedric llm-trace-cli" data-cat="Go · OpenTelemetry" data-year="2024" data-metric="6.4k ★" data-summary="Terminal profiler for streaming token latency, cost, and tool calls.">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">Cedric llm-trace-cli</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">6.4k ★</span></div>
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Terminal profiler for streaming token latency, cost, and tool calls.</p>
-      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;"><img src="https://images.unsplash.com/photo-1526720259772-150e99ad1e58?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Cedric llm-trace-cli" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;"><img src="https://images.unsplash.com/photo-1547626957-46f824ee010a?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Cedric llm-trace-cli" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">Cedric llm-trace-cli</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">6.4k ★</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">Terminal profiler for streaming token latency, cost, and tool calls.</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">Go · OpenTelemetry · 2024</span>
+      </div>
     </article><article class="repo-card tilt-card" data-project-card data-title="swift-biometric-pay · Cedric" data-cat="Swift · iOS" data-year="2025" data-metric="3.8k ★" data-summary="Drop-in Passkey and FaceID checkout SDK with strict Keychain isolation.">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">swift-biometric-pay · Cedric</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">3.8k ★</span></div>
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Drop-in Passkey and FaceID checkout SDK with strict Keychain isolation.</p>
-      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;"><img src="https://images.unsplash.com/photo-1557164699-cc202393ef52?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="swift-biometric-pay · Cedric" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;"><img src="https://images.unsplash.com/photo-1567664693838-a962cd32f859?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="swift-biometric-pay · Cedric" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">swift-biometric-pay · Cedric</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">3.8k ★</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">Drop-in Passkey and FaceID checkout SDK with strict Keychain isolation.</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">Swift · iOS · 2025</span>
+      </div>
     </article><article class="repo-card tilt-card" data-project-card data-title="Cedric pg-zero-downtime" data-cat="PostgreSQL · Python" data-year="2026" data-metric="4.7k ★" data-summary="Automated lock-safe schema migrator for high-throughput Postgres clusters.">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">Cedric pg-zero-downtime</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">4.7k ★</span></div>
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Automated lock-safe schema migrator for high-throughput Postgres clusters.</p>
-      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;"><img src="https://images.unsplash.com/photo-1567869802199-a62a27a35f9d?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Cedric pg-zero-downtime" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
-    </article></div></section>
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;"><img src="https://images.unsplash.com/photo-1543246467-1589137d003c?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Cedric pg-zero-downtime" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">Cedric pg-zero-downtime</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">4.7k ★</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">Automated lock-safe schema migrator for high-throughput Postgres clusters.</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">PostgreSQL · Python · 2026</span>
+      </div>
+    </article></div>
+        </main>
+      </div>
     </div>
   
   <div class="ms-marquee-wrap" aria-label="Capabilities highlight strip">

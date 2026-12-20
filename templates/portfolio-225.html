@@ -67,22 +67,24 @@
     
     .promo-bar { background: var(--accent); color: #fff; text-align: center; padding: 8px 16px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; }
     .shop-nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); }
-    .shop-hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; padding: 36px 0 48px; }
-    .shop-hero h1 { font-size: clamp(2.4rem, 4.8vw, 4rem); margin: 12px 0; }
-    .shop-hero-img { border-radius: 22px; overflow: hidden; aspect-ratio: 4/3; border: 1px solid var(--border); }
-    .shop-hero-img img { width: 100%; height: 100%; object-fit: cover; }
-    .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 56px; }
-    .shop-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; }
-    .shop-img { position: relative; aspect-ratio: 16/10; overflow: hidden; }
+    .shop-panorama { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 21/9; margin: 22px 0 36px; border: 1px solid var(--border); }
+    .shop-panorama img { width: 100%; height: 100%; object-fit: cover; }
+    .shop-pano-cap { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,12,18,0.82) 0%, rgba(10,12,18,0.25) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: center; padding: 36px; color: #fff; max-width: 680px; }
+    .shop-pano-cap h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); margin: 10px 0 14px; }
+    .shop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 56px; }
+    .shop-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
+    .shop-img { position: relative; aspect-ratio: 4/3; overflow: hidden; }
     .shop-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
     .shop-card:hover .shop-img img { transform: scale(1.04); }
-    .shop-img span { position: absolute; top: 12px; left: 12px; background: rgba(15,23,42,0.85); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
-    .shop-body { padding: 20px 22px; }
-    .shop-body p { color: var(--muted); font-size: 0.88rem; margin: 6px 0 12px; }
-    .swatches { display: flex; gap: 6px; margin-bottom: 14px; }
-    .sw { font-size: 0.74rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+    .shop-img span { position: absolute; top: 10px; left: 10px; background: rgba(15,23,42,0.85); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .shop-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+    .shop-body h3 { font-size: 1.05rem; }
+    .shop-body p { color: var(--muted); font-size: 0.82rem; margin: 6px 0 10px; }
+    .swatches { display: flex; gap: 5px; margin-bottom: 12px; flex-wrap: wrap; }
+    .sw { font-size: 0.7rem; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
     .sw.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 700; }
-    @media (max-width: 860px) { .shop-hero, .shop-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1020px) { .shop-grid { grid-template-columns: repeat(2, 1fr); } .shop-panorama { aspect-ratio: 16/9; } }
+    @media (max-width: 600px) { .shop-grid { grid-template-columns: 1fr; } .shop-panorama { aspect-ratio: 4/3; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -376,21 +378,20 @@
         <strong style="font-family:var(--font-display);font-size:1.3rem;">Monocle Studio</strong>
         <button id="openCartBtn" type="button" class="btn-primary">🛒 Bag (0)</button>
       </header>
-      <section class="shop-hero">
-        <div>
-          <span class="p-badge accent">Direct-to-Consumer &amp; Tactile Goods</span>
+      <div class="shop-panorama">
+        <img src="https://pd.w.org/2026/07/9816a62d7a542c8c8.53207359-1024x473.jpg" alt="Monocle Studio" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" />
+        <div class="shop-pano-cap">
+          <span class="p-badge accent" style="align-self:flex-start;">Direct-to-Consumer &amp; Tactile Goods</span>
           <h1>Thoughtfully engineered everyday objects, small-batch apparel, and tactile essentials.</h1>
-          <p style="color:var(--muted);margin-bottom:24px;">Shipped worldwide from our Seoul studio with complimentary express delivery, 30-day returns, and lifetime repair care.</p>
-          <a href="#catalog" class="btn-primary">Shop New Arrivals</a>
+          <a href="#catalog" class="btn-primary" style="align-self:flex-start;">Shop New Arrivals</a>
         </div>
-        <div class="shop-hero-img"><img src="https://pd.w.org/2026/09/3146a9e84d92dbd22.93807485-1024x768.jpg" alt="Monocle Studio" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" /></div>
-      </section>
+      </div>
       <section id="catalog">
-        <h2 style="font-size:2rem;margin-bottom:22px;">Featured Collection</h2>
+        <h2 style="font-size:1.9rem;margin-bottom:20px;">Featured Collection</h2>
         <div class="shop-grid"><article class="shop-card" data-selected-variant="Obsidian" data-project-card data-title="Acetate Sun Frames v2 (Monocle)" data-cat="Eyewear" data-year="2025" data-metric="$165" data-summary="Hand-finished Italian Mazzucchelli acetate with polarized CR-39 lenses.">
-          <div class="shop-img"><img src="https://pd.w.org/2026/09/9566a9e76703606a0.70072584-1024x768.jpg" alt="Acetate Sun Frames v2 (Monocle)" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /><span>$165</span></div>
+          <div class="shop-img"><img src="https://pd.w.org/2026/07/10006a62a73a01e1d5.56936382-1024x473.jpg" alt="Acetate Sun Frames v2 (Monocle)" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /><span>$165</span></div>
           <div class="shop-body">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;"><h3>Acetate Sun Frames v2 (Monocle)</h3><strong style="color:var(--accent);">$165</strong></div>
+            <h3>Acetate Sun Frames v2 (Monocle)</h3>
             <p>Hand-finished Italian Mazzucchelli acetate with polarized CR-39 lenses.</p>
             <div class="swatches">
               <button type="button" class="sw active" data-swatch="Obsidian">Obsidian</button>
@@ -400,9 +401,9 @@
             <button type="button" class="btn-primary" style="width:100%;justify-content:center;" data-add-cart="Acetate Sun Frames v2 (Monocle)" data-price="$165">Add to Bag</button>
           </div>
         </article><article class="shop-card" data-selected-variant="Obsidian" data-project-card data-title="Chrono Field Watch v2 (Monocle)" data-cat="Accessories" data-year="2026" data-metric="$265" data-summary="Brushed 316L titanium case with sapphire crystal and 100m resistance.">
-          <div class="shop-img"><img src="https://pd.w.org/2026/09/5586a9e72994ccd44.12265566-1024x768.jpg" alt="Chrono Field Watch v2 (Monocle)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /><span>$265</span></div>
+          <div class="shop-img"><img src="https://pd.w.org/2026/07/6156a611a5cee6a05.45485593-1024x461.jpg" alt="Chrono Field Watch v2 (Monocle)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /><span>$265</span></div>
           <div class="shop-body">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;"><h3>Chrono Field Watch v2 (Monocle)</h3><strong style="color:var(--accent);">$265</strong></div>
+            <h3>Chrono Field Watch v2 (Monocle)</h3>
             <p>Brushed 316L titanium case with sapphire crystal and 100m resistance.</p>
             <div class="swatches">
               <button type="button" class="sw active" data-swatch="Obsidian">Obsidian</button>
@@ -412,9 +413,9 @@
             <button type="button" class="btn-primary" style="width:100%;justify-content:center;" data-add-cart="Chrono Field Watch v2 (Monocle)" data-price="$265">Add to Bag</button>
           </div>
         </article><article class="shop-card" data-selected-variant="Obsidian" data-project-card data-title="Nordic Lounge Chair · Monocle" data-cat="Furniture" data-year="2024" data-metric="$590" data-summary="Steam-bent ash frame paired with bouclé wool upholstery.">
-          <div class="shop-img"><img src="https://pd.w.org/2026/09/2876a9c0c1fb31561.29701077-1024x768.jpg" alt="Nordic Lounge Chair · Monocle" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /><span>$590</span></div>
+          <div class="shop-img"><img src="https://pd.w.org/2026/07/4786a5fbb7500ece3.42478164-1024x768.jpg" alt="Nordic Lounge Chair · Monocle" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /><span>$590</span></div>
           <div class="shop-body">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;"><h3>Nordic Lounge Chair · Monocle</h3><strong style="color:var(--accent);">$590</strong></div>
+            <h3>Nordic Lounge Chair · Monocle</h3>
             <p>Steam-bent ash frame paired with bouclé wool upholstery.</p>
             <div class="swatches">
               <button type="button" class="sw active" data-swatch="Obsidian">Obsidian</button>
@@ -424,9 +425,9 @@
             <button type="button" class="btn-primary" style="width:100%;justify-content:center;" data-add-cart="Nordic Lounge Chair · Monocle" data-price="$590">Add to Bag</button>
           </div>
         </article><article class="shop-card" data-selected-variant="Obsidian" data-project-card data-title="Crossbody Utility Bag v3 (Monocle)" data-cat="Carry" data-year="2025" data-metric="$195" data-summary="Waterproof ballistic nylon sling with magnetic Fidlock quick-release.">
-          <div class="shop-img"><img src="https://pd.w.org/2026/08/7856a94913b2dffe6.60425688-1024x576.jpg" alt="Crossbody Utility Bag v3 (Monocle)" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /><span>$195</span></div>
+          <div class="shop-img"><img src="https://pd.w.org/2026/07/816a5f03ce678905.60598374-1024x461.jpg" alt="Crossbody Utility Bag v3 (Monocle)" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /><span>$195</span></div>
           <div class="shop-body">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;"><h3>Crossbody Utility Bag v3 (Monocle)</h3><strong style="color:var(--accent);">$195</strong></div>
+            <h3>Crossbody Utility Bag v3 (Monocle)</h3>
             <p>Waterproof ballistic nylon sling with magnetic Fidlock quick-release.</p>
             <div class="swatches">
               <button type="button" class="sw active" data-swatch="Obsidian">Obsidian</button>

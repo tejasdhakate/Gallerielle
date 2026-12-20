@@ -22,7 +22,9 @@ GLOBAL_BAD = re.compile(
     r"butterfly|bee|spider|snake|frog|animal|pet|squirrel|deer|goat|chicken|rooster|pig|elephant|monkey|"
     r"flower|flowers|petal|bouquet|rose|roses|tulip|sunflower|daisy|orchid|lotus|floral|"
     r"wedding|bride|groom|baby|toddler|infant|funeral|cemetery|graveyard|skull|skeleton|"
-    r"church|cathedral|temple|mosque|minaret|shrine|chapel|abbey|monastery|altar|statue|monument|ancient|laterite|prayer flags)\b"
+    r"bong|pipe|cigarette|smoking|smoke|vape|cannabis|weed|marijuana|mermaid|gun|weapon|rifle|beer|liquor|"
+    r"whale|skeleton|snail|snails|betta|vase|elephant|flamingo|sunflower|sunrise|silhouette|helmet|statue|"
+    r"church|cathedral|temple|mosque|minaret|shrine|chapel|abbey|monastery|altar|monument|ancient|laterite|prayer flags)\b"
 )
 NO_FOOD_OR_NATURE = re.compile(
     r"\b(sandwich|fries|burger|pizza|pasta|salad|cake|bread|fruit|apple|banana|orange|vegetable|soup|"

@@ -66,16 +66,17 @@
 
     
     .ce-top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
-    .ce-hero { padding: 48px 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    .ce-hero { padding: 42px 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: center; }
     .ce-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
-    .ce-banner { aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; }
+    .ce-banner { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; }
     .ce-banner img { width: 100%; height: 100%; object-fit: cover; }
-    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin: 32px 0 60px; }
+    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin: 28px 0 60px; }
+    .ce-grid > :nth-child(even) { margin-top: 32px; }
     .ce-item { cursor: pointer; }
     .ce-img { aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; border: 1px solid var(--border); }
     .ce-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
     .ce-item:hover .ce-img img { transform: scale(1.04); }
-    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } .ce-grid > :nth-child(even) { margin-top: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -369,35 +370,36 @@
         <button id="openCartBtn" type="button" class="btn-primary">🛒 Bag (0)</button>
       </header>
       <section class="ce-hero">
+        <div class="ce-banner"><img src="https://pd.w.org/2025/04/593680dc179604729.29437037-1024x908.jpeg" alt="Trove Apparel" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" /></div>
         <div>
           <span style="color:var(--accent);font-size:0.78rem;letter-spacing:0.14em;font-weight:700;">LOOKBOOK · COPENHAGEN</span>
           <h1 style="margin:12px 0 18px;">Thoughtfully engineered everyday objects, small-batch apparel, and tactile essentials.</h1>
           <p style="color:var(--muted);margin-bottom:22px;">Shipped worldwide from our Copenhagen studio with complimentary express delivery, 30-day returns, and lifetime repair care.</p>
+          <a href="#ceGrid" class="btn-ghost">Browse Editions ↓</a>
         </div>
-        <div class="ce-banner"><img src="https://pd.w.org/2025/06/325685724fc215f45.72147692-1024x683.jpg" alt="Trove Apparel" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" /></div>
       </section>
-      <section class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Trove Studio ANC Headphones" data-cat="Audio" data-year="2026" data-metric="$320" data-summary="40mm planar drivers, spatial head tracking, and 45-hour USB-C battery.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/06/865685686bbb28030.30866983-1024x683.jpg" alt="Trove Studio ANC Headphones" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Trove Studio ANC Headphones</h3><span style="color:var(--muted);font-size:0.84rem;">$320</span></div>
+      <section id="ceGrid" class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Trove Studio ANC Headphones" data-cat="Audio" data-year="2026" data-metric="$320" data-summary="40mm planar drivers, spatial head tracking, and 45-hour USB-C battery.">
+      <div class="ce-img"><img src="https://pd.w.org/2026/12/6766b10ff4d5c3a39.12152206-1024x768.jpeg" alt="Trove Studio ANC Headphones" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Trove Studio ANC Headphones</h3><span style="color:var(--muted);font-size:0.82rem;">$320</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Trove Studio ANC Headphones" data-price="$320">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Crossbody Utility Bag v2 (Trove)" data-cat="Carry" data-year="2024" data-metric="$195" data-summary="Waterproof ballistic nylon sling with magnetic Fidlock quick-release.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/06/790685293b9efd833.02827044-1024x768.jpeg" alt="Crossbody Utility Bag v2 (Trove)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Crossbody Utility Bag v2 (Trove)</h3><span style="color:var(--muted);font-size:0.84rem;">$195</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2026/11/5486b003cfd879419.43624037-1024x768.jpg" alt="Crossbody Utility Bag v2 (Trove)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Crossbody Utility Bag v2 (Trove)</h3><span style="color:var(--muted);font-size:0.82rem;">$195</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Crossbody Utility Bag v2 (Trove)" data-price="$195">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Trove Botanical Serum Kit" data-cat="Skincare" data-year="2025" data-metric="$112" data-summary="Cold-pressed squalane, niacinamide, and desert cactus hydration duo.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/06/869684a63a3bc8ed7.74756928-1024x768.jpg" alt="Trove Botanical Serum Kit" onerror="this.onerror=null;this.src='../assets/abstract-glass-pastel.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Trove Botanical Serum Kit</h3><span style="color:var(--muted);font-size:0.84rem;">$112</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2026/11/6626afb2c59a8f4d5.23121381-1024x768.jpg" alt="Trove Botanical Serum Kit" onerror="this.onerror=null;this.src='../assets/abstract-glass-pastel.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Trove Botanical Serum Kit</h3><span style="color:var(--muted);font-size:0.82rem;">$112</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Trove Botanical Serum Kit" data-price="$112">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Nordic Lounge Chair · Trove" data-cat="Furniture" data-year="2026" data-metric="$590" data-summary="Steam-bent ash frame paired with bouclé wool upholstery.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/06/1516849a6746b1aa1.52554068-1024x768.jpeg" alt="Nordic Lounge Chair · Trove" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Nordic Lounge Chair · Trove</h3><span style="color:var(--muted);font-size:0.84rem;">$590</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2026/11/5976af49ca11f4603.13303462-1024x768.jpg" alt="Nordic Lounge Chair · Trove" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Nordic Lounge Chair · Trove</h3><span style="color:var(--muted);font-size:0.82rem;">$590</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Nordic Lounge Chair · Trove" data-price="$590">+ Bag</button>
       </div>
     </article></section>

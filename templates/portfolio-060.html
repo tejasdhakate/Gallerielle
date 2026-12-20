@@ -132,18 +132,20 @@
     .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
     .p-modal-body p { color: var(--muted); }
     
-    .pa-band { background: var(--accent); padding: 36px 0 60px; }
+    .pa-band { background: var(--accent); padding: 34px 0 56px; color: #fff; }
     .pa-sheet { background: var(--surface); color: var(--text); border-radius: 26px; padding: 38px; box-shadow: 0 30px 70px rgba(0,0,0,0.22); }
-    .pa-hero { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 32px; align-items: center; margin-top: 28px; }
-    .pa-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
-    .pa-hero img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
+    .pa-poster-hero { padding: 34px 0 12px; display: flex; flex-direction: column; gap: 18px; }
+    .pa-poster-hero h1 { font-size: clamp(2.8rem, 6.2vw, 5.2rem); line-height: 0.96; letter-spacing: -0.03em; }
+    .pa-meta-bar { display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: center; padding-top: 20px; border-top: 1px solid var(--border); }
+    .pa-meta-bar img { width: 96px; height: 96px; border-radius: 18px; object-fit: cover; }
     .pa-f { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
     .pa-f.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .pa-asym { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .pa-asym > :first-child { grid-column: span 3; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; }
     .pa-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; }
     .pa-form { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 32px; margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
     .pa-form input, .pa-form textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; margin-bottom: 12px; }
-    @media (max-width: 860px) { .pa-hero, .grid-2, .pa-form { grid-template-columns: 1fr; } .pa-sheet { padding: 24px; } }
+    @media (max-width: 860px) { .pa-meta-bar, .pa-asym, .pa-asym > :first-child, .pa-form { grid-template-columns: 1fr; } .pa-asym > :first-child { grid-column: span 1; } .pa-sheet { padding: 24px; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -434,35 +436,36 @@
     <section class="pa-band">
       <div class="container">
         <div class="pa-sheet">
-          <nav style="display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--border);">
+          <nav style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border);">
             <strong style="font-family:var(--font-display);font-size:1.2rem;">Rina Tanaka®</strong>
             <button class="btn-primary" data-copy-email="hello@rina.tanaka.design">Work Together</button>
           </nav>
-          <div class="pa-hero">
-            <div>
-              <span style="font-weight:700;color:var(--accent);font-size:0.85rem;">Creative Technologist · New York, USA</span>
-              <h1 style="margin:12px 0 16px;">Shaping category-defining SaaS platforms, mobile fintech apps, and design languages.</h1>
-              <p style="color:var(--muted);">After leading product and design initiatives in New York, I now collaborate directly with select teams on high-impact launches.</p>
+          <div class="pa-poster-hero">
+            <span style="font-weight:700;color:var(--accent);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;">Creative Technologist · New York, USA</span>
+            <h1>Shaping category-defining SaaS platforms, mobile fintech apps, and design languages.</h1>
+            <div class="pa-meta-bar">
+              <img src="https://images.unsplash.com/photo-1568405414032-921a79a8a845?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Rina Tanaka" onerror="this.onerror=null;this.src='../assets/portrait-female-studio.jpg'" />
+              <p style="color:var(--muted);margin:0;">After leading product and design initiatives in New York, I now collaborate directly with select teams on high-impact launches.</p>
+              <a href="#posterWork" class="btn-primary">Explore Archive ↓</a>
             </div>
-            <img src="https://images.unsplash.com/photo-1556896497-4edabe2474ad?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Rina Tanaka" onerror="this.onerror=null;this.src='../assets/portrait-female-studio.jpg'" />
           </div>
         </div>
       </div>
     </section>
-    <main class="container" style="padding:52px 0;">
+    <main id="posterWork" class="container" style="padding:52px 0;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:22px;">
         <h2 style="font-size:2rem;">Selected Case Studies</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="pa-f active" data-filter-btn="all">All</button><button class="pa-f" data-filter-btn="Digital Lookbook">Digital Lookbook</button><button class="pa-f" data-filter-btn="Editorial Web">Editorial Web</button><button class="pa-f" data-filter-btn="Health Product">Health Product</button><button class="pa-f" data-filter-btn="Web Terminal">Web Terminal</button></div>
       </div>
-      <div class="grid-2"><article class="pa-card" data-project-card data-title="Pollen OS" data-cat="Editorial Web" data-year="2026" data-metric="Awwwards SOTD" data-summary="Interactive digital monograph and spatial archive for a Zurich practice.">
+      <div class="pa-asym"><article class="pa-card" data-project-card data-title="Pollen OS" data-cat="Editorial Web" data-year="2026" data-metric="Awwwards SOTD" data-summary="Interactive digital monograph and spatial archive for a Zurich practice.">
       <div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1551887374-8015502fe40b?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Pollen OS" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1482341232961-3e5973a98e7b?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Pollen OS" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
   <span class="vis-corner">Awwwards SOTD</span>
 </div>
       <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Editorial Web</span><span>Awwwards SOTD</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Pollen OS</h3><p style="color:var(--muted);font-size:0.9rem;">Interactive digital monograph and spatial archive for a Zurich practice.</p></div>
     </article><article class="pa-card" data-project-card data-title="Signal Minimalist" data-cat="Digital Lookbook" data-year="2023" data-metric="+51% inquiries" data-summary="Swiss-grid digital catalog and spatial room preview for bespoke craft.">
       <div class="vis-split-photo">
-  <img src="https://images.unsplash.com/photo-1481839398165-6c815d8bcf60?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Signal Minimalist" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1536132287970-32f929e94910?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Signal Minimalist" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
   <div class="vis-split-badge">
     <small>Digital Lookbook / 2023</small>
     <strong>+51% inquiries</strong>
@@ -471,7 +474,7 @@
       <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Digital Lookbook</span><span>+51% inquiries</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Signal Minimalist</h3><p style="color:var(--muted);font-size:0.9rem;">Swiss-grid digital catalog and spatial room preview for bespoke craft.</p></div>
     </article><article class="pa-card" data-project-card data-title="Harbor Institutional" data-cat="Web Terminal" data-year="2024" data-metric="$180M volume" data-summary="Sub-second order book analytics with keyboard-first dark-mode ergonomics.">
       <div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1495204754401-7caa112b8341?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Harbor Institutional" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1465283659422-d7cb480d20e0?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Harbor Institutional" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
   <span class="vis-corner">$180M volume</span>
 </div>
       <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Web Terminal</span><span>$180M volume</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Harbor Institutional</h3><p style="color:var(--muted);font-size:0.9rem;">Sub-second order book analytics with keyboard-first dark-mode ergonomics.</p></div>

@@ -66,16 +66,17 @@
 
     
     .ce-top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
-    .ce-hero { padding: 48px 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    .ce-hero { padding: 42px 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: center; }
     .ce-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
-    .ce-banner { aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; }
+    .ce-banner { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; }
     .ce-banner img { width: 100%; height: 100%; object-fit: cover; }
-    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin: 32px 0 60px; }
+    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin: 28px 0 60px; }
+    .ce-grid > :nth-child(even) { margin-top: 32px; }
     .ce-item { cursor: pointer; }
     .ce-img { aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; border: 1px solid var(--border); }
     .ce-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
     .ce-item:hover .ce-img img { transform: scale(1.04); }
-    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } .ce-grid > :nth-child(even) { margin-top: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -369,35 +370,36 @@
         <button id="openCartBtn" type="button" class="btn-primary">🛒 Bag (0)</button>
       </header>
       <section class="ce-hero">
+        <div class="ce-banner"><img src="https://pd.w.org/2025/08/61268945f1f0ffaa3.83031175-1024x768.jpg" alt="Sable Objects" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" /></div>
         <div>
           <span style="color:var(--accent);font-size:0.78rem;letter-spacing:0.14em;font-weight:700;">LOOKBOOK · AMSTERDAM</span>
           <h1 style="margin:12px 0 18px;">Thoughtfully engineered everyday objects, small-batch apparel, and tactile essentials.</h1>
           <p style="color:var(--muted);margin-bottom:22px;">Shipped worldwide from our Amsterdam studio with complimentary express delivery, 30-day returns, and lifetime repair care.</p>
+          <a href="#ceGrid" class="btn-ghost">Browse Editions ↓</a>
         </div>
-        <div class="ce-banner"><img src="https://pd.w.org/2025/09/62968c4606db24979.12079322-1024x768.jpg" alt="Sable Objects" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" /></div>
       </section>
-      <section class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Acetate Sun Frames v2 (Sable)" data-cat="Eyewear" data-year="2025" data-metric="$165" data-summary="Hand-finished Italian Mazzucchelli acetate with polarized CR-39 lenses.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/09/85668be00d6356561.60516660-1024x768.jpg" alt="Acetate Sun Frames v2 (Sable)" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Acetate Sun Frames v2 (Sable)</h3><span style="color:var(--muted);font-size:0.84rem;">$165</span></div>
+      <section id="ceGrid" class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Acetate Sun Frames v2 (Sable)" data-cat="Eyewear" data-year="2025" data-metric="$165" data-summary="Hand-finished Italian Mazzucchelli acetate with polarized CR-39 lenses.">
+      <div class="ce-img"><img src="https://pd.w.org/2025/08/7756892b97e341af9.02021376-1024x768.jpg" alt="Acetate Sun Frames v2 (Sable)" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Acetate Sun Frames v2 (Sable)</h3><span style="color:var(--muted);font-size:0.82rem;">$165</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Acetate Sun Frames v2 (Sable)" data-price="$165">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Ceramic Pour-Over Set · Sable" data-cat="Home &amp; Coffee" data-year="2026" data-metric="$88" data-summary="Hand-thrown stoneware dripper and double-wall tasting carafe.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/09/67668ba974a5cfb15.30160403-1024x768.jpeg" alt="Ceramic Pour-Over Set · Sable" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Ceramic Pour-Over Set · Sable</h3><span style="color:var(--muted);font-size:0.84rem;">$88</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2025/08/738689288838e1042.14517309-1024x768.jpg" alt="Ceramic Pour-Over Set · Sable" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Ceramic Pour-Over Set · Sable</h3><span style="color:var(--muted);font-size:0.82rem;">$88</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Ceramic Pour-Over Set · Sable" data-price="$88">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Urban Runner Sneaker v4 (Sable)" data-cat="Footwear" data-year="2024" data-metric="$148" data-summary="Lightweight knit runner with sculpted EVA sole and reflective heel tab.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/09/28568b9bf5224ddb3.74594576-1024x653.jpeg" alt="Urban Runner Sneaker v4 (Sable)" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Urban Runner Sneaker v4 (Sable)</h3><span style="color:var(--muted);font-size:0.84rem;">$148</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2025/08/132689233a170d801.00874406-1024x768.jpg" alt="Urban Runner Sneaker v4 (Sable)" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Urban Runner Sneaker v4 (Sable)</h3><span style="color:var(--muted);font-size:0.82rem;">$148</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Urban Runner Sneaker v4 (Sable)" data-price="$148">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Chrono Field Watch v3 (Sable)" data-cat="Accessories" data-year="2025" data-metric="$265" data-summary="Brushed 316L titanium case with sapphire crystal and 100m resistance.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/09/84668b8482fce5e07.33002218-1024x768.jpg" alt="Chrono Field Watch v3 (Sable)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Chrono Field Watch v3 (Sable)</h3><span style="color:var(--muted);font-size:0.84rem;">$265</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2025/08/808688f83e5702616.35304053-1024x576.jpg" alt="Chrono Field Watch v3 (Sable)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Chrono Field Watch v3 (Sable)</h3><span style="color:var(--muted);font-size:0.82rem;">$265</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Chrono Field Watch v3 (Sable)" data-price="$265">+ Bag</button>
       </div>
     </article></section>

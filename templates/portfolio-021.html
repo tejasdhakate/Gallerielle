@@ -156,7 +156,15 @@
     .bento-case-copy p { color: var(--muted); margin-bottom: 22px; }
     .bento-case-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; }
     .bento-case-foot strong { color: var(--accent); }
-    @media (max-width: 900px) { .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: span 12; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
+    
+        .bento-grid { grid-template-columns: repeat(12, 1fr); }
+        .t-stack { grid-column: span 4; grid-row: 1; }
+        .t-clock { grid-column: span 3; grid-row: 1; }
+        .t-heat { grid-column: span 5; grid-row: 1; }
+        .t-intro { grid-column: span 7; grid-row: 2; }
+        .t-photo { grid-column: span 5; grid-row: 2; min-height: 320px; }
+        
+    @media (max-width: 900px) { .bento-grid, .bento-work-grid { grid-template-columns: 1fr !important; } .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: auto !important; grid-row: auto !important; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -457,11 +465,11 @@
           </div>
           <div>
             <p style="color:var(--muted);max-width:600px;margin-bottom:20px;">Shaping category-defining SaaS platforms, mobile fintech apps, and design languages. Over the past 13 years, I have partnered with founders, CTOs, and creative studios across London to ship 98+ production products.</p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@chloe.eriksson.design">Copy Email</button></div>
+            <div class="bento-cta-row" style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@chloe.eriksson.design">Copy Email</button></div>
           </div>
         </div>
         <div class="tile t-photo">
-          <img src="https://images.unsplash.com/photo-1546856710-3c942c01e23f?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Chloe Eriksson" onerror="this.onerror=null;this.src='../assets/portrait-female-studio.jpg'" />
+          <img src="https://images.unsplash.com/photo-1437386782976-c631fee6748e?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Chloe Eriksson" onerror="this.onerror=null;this.src='../assets/portrait-female-studio.jpg'" />
           <div class="t-photo-cap"><span>London, UK</span><strong style="color:var(--accent);">98+</strong></div>
         </div>
         <div class="tile t-heat">
@@ -483,7 +491,7 @@
           <h2 style="font-size:2.1rem;">Selected Architecture & Products</h2>
           <span class="mono-tag">Click row to inspect</span>
         </div>
-        <article class="bento-case " data-project-card data-title="Signal Studio" data-cat="SaaS Platform" data-year="2023" data-metric="3.4x retention" data-summary="Unified spatial workspace for citation graphs, streaming synthesis, and docs.">
+        <div class=""><article class="bento-case " data-project-card data-title="Signal Studio" data-cat="SaaS Platform" data-year="2023" data-metric="3.4x retention" data-summary="Unified spatial workspace for citation graphs, streaming synthesis, and docs.">
           <div class="bento-case-vis"><div class="vis-ui vis-terminal">
   <div class="vis-bar"><span></span><span></span><span></span><em>signal-studio.ts</em></div>
   <pre class="vis-code"><code><span class="c-kw">import</span> { EdgeMesh } <span class="c-kw">from</span> <span class="c-str">'@core/runtime'</span>;
@@ -521,7 +529,7 @@
           </div>
         </article><article class="bento-case " data-project-card data-title="Cadence Seed" data-cat="Brand &amp; Product" data-year="2025" data-metric="$4.2M raised" data-summary="Complete visual identity, interactive product tour, and investor portal.">
           <div class="bento-case-vis"><div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1583383052729-0f40f7ca701f?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Cadence Seed" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1586984827457-bca889d7f070?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Cadence Seed" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
   <span class="vis-corner">$4.2M raised</span>
 </div></div>
           <div class="bento-case-copy">
@@ -532,7 +540,7 @@
           </div>
         </article><article class="bento-case row-rev" data-project-card data-title="Fjord Minimalist" data-cat="Digital Lookbook" data-year="2026" data-metric="+51% inquiries" data-summary="Swiss-grid digital catalog and spatial room preview for bespoke craft.">
           <div class="bento-case-vis"><div class="vis-split-photo">
-  <img src="https://images.unsplash.com/photo-1567746135551-999fa08b4756?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Fjord Minimalist" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
+  <img src="https://images.unsplash.com/photo-1598112152963-535bfc3596f4?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Fjord Minimalist" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
   <div class="vis-split-badge">
     <small>Digital Lookbook / 2026</small>
     <strong>+51% inquiries</strong>
@@ -544,7 +552,7 @@
             <p>Swiss-grid digital catalog and spatial room preview for bespoke craft.</p>
             <div class="bento-case-foot"><strong>+51% inquiries</strong><span>Inspect Case Study ↗</span></div>
           </div>
-        </article>
+        </article></div>
       </section>
       <footer style="margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:0.88rem;">
         <span>© 2026 Chloe Eriksson</span><span>Cobalt Systems · Pulse Health · Cadence Audio</span>

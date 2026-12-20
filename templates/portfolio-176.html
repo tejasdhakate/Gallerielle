@@ -66,16 +66,17 @@
 
     
     .ce-top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
-    .ce-hero { padding: 48px 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    .ce-hero { padding: 42px 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: center; }
     .ce-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
-    .ce-banner { aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; }
+    .ce-banner { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; }
     .ce-banner img { width: 100%; height: 100%; object-fit: cover; }
-    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin: 32px 0 60px; }
+    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin: 28px 0 60px; }
+    .ce-grid > :nth-child(even) { margin-top: 32px; }
     .ce-item { cursor: pointer; }
     .ce-img { aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; border: 1px solid var(--border); }
     .ce-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
     .ce-item:hover .ce-img img { transform: scale(1.04); }
-    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } .ce-grid > :nth-child(even) { margin-top: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -369,35 +370,36 @@
         <button id="openCartBtn" type="button" class="btn-primary">🛒 Bag (0)</button>
       </header>
       <section class="ce-hero">
+        <div class="ce-banner"><img src="https://pd.w.org/2025/03/65267e30adf42ea64.48946688-1024x768.jpg" alt="Bespoke Objects" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" /></div>
         <div>
           <span style="color:var(--accent);font-size:0.78rem;letter-spacing:0.14em;font-weight:700;">LOOKBOOK · MONTREAL</span>
           <h1 style="margin:12px 0 18px;">Thoughtfully engineered everyday objects, small-batch apparel, and tactile essentials.</h1>
           <p style="color:var(--muted);margin-bottom:22px;">Shipped worldwide from our Montreal studio with complimentary express delivery, 30-day returns, and lifetime repair care.</p>
+          <a href="#ceGrid" class="btn-ghost">Browse Editions ↓</a>
         </div>
-        <div class="ce-banner"><img src="https://pd.w.org/2025/07/65568694d890e84d2.90975698-1024x768.jpg" alt="Bespoke Objects" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" /></div>
       </section>
-      <section class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Bespoke Urban Runner Sneaker" data-cat="Footwear" data-year="2024" data-metric="$148" data-summary="Lightweight knit runner with sculpted EVA sole and reflective heel tab.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/06/853685a9adb87ecd9.17908953-1024x683.jpg" alt="Bespoke Urban Runner Sneaker" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Bespoke Urban Runner Sneaker</h3><span style="color:var(--muted);font-size:0.84rem;">$148</span></div>
+      <section id="ceGrid" class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Bespoke Urban Runner Sneaker" data-cat="Footwear" data-year="2024" data-metric="$148" data-summary="Lightweight knit runner with sculpted EVA sole and reflective heel tab.">
+      <div class="ce-img"><img src="https://pd.w.org/2025/03/56267da7a78ea3978.24950972-1024x683.jpg" alt="Bespoke Urban Runner Sneaker" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Bespoke Urban Runner Sneaker</h3><span style="color:var(--muted);font-size:0.82rem;">$148</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Bespoke Urban Runner Sneaker" data-price="$148">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Nordic Lounge Chair · Bespoke" data-cat="Furniture" data-year="2025" data-metric="$590" data-summary="Steam-bent ash frame paired with bouclé wool upholstery.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/06/415685295866eb331.03560189-1024x683.jpg" alt="Nordic Lounge Chair · Bespoke" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Nordic Lounge Chair · Bespoke</h3><span style="color:var(--muted);font-size:0.84rem;">$590</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2025/03/26567cf4069a26446.34289061-1024x768.jpeg" alt="Nordic Lounge Chair · Bespoke" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Nordic Lounge Chair · Bespoke</h3><span style="color:var(--muted);font-size:0.82rem;">$590</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Nordic Lounge Chair · Bespoke" data-price="$590">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Bespoke Acetate Sun Frames" data-cat="Eyewear" data-year="2026" data-metric="$165" data-summary="Hand-finished Italian Mazzucchelli acetate with polarized CR-39 lenses.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/06/9106842737c757945.45114218-1024x576.jpg" alt="Bespoke Acetate Sun Frames" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Bespoke Acetate Sun Frames</h3><span style="color:var(--muted);font-size:0.84rem;">$165</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2025/02/50067ab970f8c2204.94555014-1024x680.jpeg" alt="Bespoke Acetate Sun Frames" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Bespoke Acetate Sun Frames</h3><span style="color:var(--muted);font-size:0.82rem;">$165</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Bespoke Acetate Sun Frames" data-price="$165">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Ceramic Pour-Over Set · Bespoke" data-cat="Home &amp; Coffee" data-year="2024" data-metric="$88" data-summary="Hand-thrown stoneware dripper and double-wall tasting carafe.">
-      <div class="ce-img"><img src="https://pd.w.org/2025/04/181680e1fd25de5b4.04481102-1024x576.jpeg" alt="Ceramic Pour-Over Set · Bespoke" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Ceramic Pour-Over Set · Bespoke</h3><span style="color:var(--muted);font-size:0.84rem;">$88</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2025/02/57267ab11ba518ad1.94467318-1024x683.jpg" alt="Ceramic Pour-Over Set · Bespoke" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Ceramic Pour-Over Set · Bespoke</h3><span style="color:var(--muted);font-size:0.82rem;">$88</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Ceramic Pour-Over Set · Bespoke" data-price="$88">+ Bag</button>
       </div>
     </article></section>

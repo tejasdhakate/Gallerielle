@@ -66,16 +66,17 @@
 
     
     .ce-top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
-    .ce-hero { padding: 48px 0; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    .ce-hero { padding: 42px 0; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: center; }
     .ce-hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
-    .ce-banner { aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; }
+    .ce-banner { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; }
     .ce-banner img { width: 100%; height: 100%; object-fit: cover; }
-    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin: 32px 0 60px; }
+    .ce-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin: 28px 0 60px; }
+    .ce-grid > :nth-child(even) { margin-top: 32px; }
     .ce-item { cursor: pointer; }
     .ce-img { aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; border: 1px solid var(--border); }
     .ce-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
     .ce-item:hover .ce-img img { transform: scale(1.04); }
-    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .ce-hero, .ce-grid { grid-template-columns: 1fr; } .ce-grid > :nth-child(even) { margin-top: 0; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -369,35 +370,36 @@
         <button id="openCartBtn" type="button" class="btn-primary">🛒 Bag (0)</button>
       </header>
       <section class="ce-hero">
+        <div class="ce-banner"><img src="https://pd.w.org/2023/02/5763fe755154a086.49963626-1024x768.jpeg" alt="Sable Studio" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" /></div>
         <div>
           <span style="color:var(--accent);font-size:0.78rem;letter-spacing:0.14em;font-weight:700;">LOOKBOOK · SEOUL</span>
           <h1 style="margin:12px 0 18px;">Thoughtfully engineered everyday objects, small-batch apparel, and tactile essentials.</h1>
           <p style="color:var(--muted);margin-bottom:22px;">Shipped worldwide from our Seoul studio with complimentary express delivery, 30-day returns, and lifetime repair care.</p>
+          <a href="#ceGrid" class="btn-ghost">Browse Editions ↓</a>
         </div>
-        <div class="ce-banner"><img src="https://pd.w.org/2023/11/156557c2de286ef9.23837155-1024x768.jpeg" alt="Sable Studio" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" /></div>
       </section>
-      <section class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Nordic Lounge Chair v2 (Sable)" data-cat="Furniture" data-year="2026" data-metric="$590" data-summary="Steam-bent ash frame paired with bouclé wool upholstery.">
-      <div class="ce-img"><img src="https://pd.w.org/2023/11/843655742d58d1ca4.64123914-1024x767.jpeg" alt="Nordic Lounge Chair v2 (Sable)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Nordic Lounge Chair v2 (Sable)</h3><span style="color:var(--muted);font-size:0.84rem;">$590</span></div>
+      <section id="ceGrid" class="ce-grid"><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Nordic Lounge Chair v2 (Sable)" data-cat="Furniture" data-year="2026" data-metric="$590" data-summary="Steam-bent ash frame paired with bouclé wool upholstery.">
+      <div class="ce-img"><img src="https://pd.w.org/2023/02/49063fce5c2202ce0.04708083-1024x484.jpg" alt="Nordic Lounge Chair v2 (Sable)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Nordic Lounge Chair v2 (Sable)</h3><span style="color:var(--muted);font-size:0.82rem;">$590</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Nordic Lounge Chair v2 (Sable)" data-price="$590">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Botanical Serum Kit · Sable" data-cat="Skincare" data-year="2024" data-metric="$112" data-summary="Cold-pressed squalane, niacinamide, and desert cactus hydration duo.">
-      <div class="ce-img"><img src="https://pd.w.org/2023/11/928654cc440225298.64606083-1024x768.jpg" alt="Botanical Serum Kit · Sable" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Botanical Serum Kit · Sable</h3><span style="color:var(--muted);font-size:0.84rem;">$112</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2023/01/34663cd5a436d0be1.63798606-1024x685.jpg" alt="Botanical Serum Kit · Sable" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Botanical Serum Kit · Sable</h3><span style="color:var(--muted);font-size:0.82rem;">$112</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Botanical Serum Kit · Sable" data-price="$112">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Sable Chrono Field Watch" data-cat="Accessories" data-year="2025" data-metric="$265" data-summary="Brushed 316L titanium case with sapphire crystal and 100m resistance.">
-      <div class="ce-img"><img src="https://pd.w.org/2023/04/755644130760d80a9.46511124-1024x576.jpg" alt="Sable Chrono Field Watch" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Sable Chrono Field Watch</h3><span style="color:var(--muted);font-size:0.84rem;">$265</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2022/12/49363920064a293a6.46300720-1024x683.jpg" alt="Sable Chrono Field Watch" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Sable Chrono Field Watch</h3><span style="color:var(--muted);font-size:0.82rem;">$265</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Sable Chrono Field Watch" data-price="$265">+ Bag</button>
       </div>
     </article><article class="shop-card ce-item" data-selected-variant="Edition 01" data-project-card data-title="Urban Runner Sneaker v2 (Sable)" data-cat="Footwear" data-year="2026" data-metric="$148" data-summary="Lightweight knit runner with sculpted EVA sole and reflective heel tab.">
-      <div class="ce-img"><img src="https://pd.w.org/2023/02/5763fe755154a086.49963626-1024x768.jpeg" alt="Urban Runner Sneaker v2 (Sable)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
-      <div style="padding:18px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h3 style="font-size:1.15rem;">Urban Runner Sneaker v2 (Sable)</h3><span style="color:var(--muted);font-size:0.84rem;">$148</span></div>
+      <div class="ce-img"><img src="https://pd.w.org/2022/09/1506329da80b9ab92.44568962-1024x768.jpg" alt="Urban Runner Sneaker v2 (Sable)" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div>
+      <div style="padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h3 style="font-size:1.08rem;">Urban Runner Sneaker v2 (Sable)</h3><span style="color:var(--muted);font-size:0.82rem;">$148</span></div>
         <button type="button" class="btn-ghost" data-add-cart="Urban Runner Sneaker v2 (Sable)" data-price="$148">+ Bag</button>
       </div>
     </article></section>

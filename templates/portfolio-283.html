@@ -65,18 +65,20 @@
   .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
 
     
-    .dev-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; }
-    .dev-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; padding: 40px 0; }
-    .dev-hero h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); margin: 12px 0; }
-    .term-win { background: #07090d; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; font-family: 'JetBrains Mono', monospace; }
+    .ide-shell { display: grid; grid-template-columns: 280px 1fr; gap: 28px; padding: 28px 0 60px; align-items: start; }
+    .ide-side { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; position: sticky; top: 20px; }
+    .ide-tree { margin: 18px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+    .ide-tree span { padding: 6px 10px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+    .term-win { background: #07090d; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; font-family: 'JetBrains Mono', monospace; margin-bottom: 24px; }
     .term-bar { background: #10141d; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: #94a3b8; }
     .term-tabs { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
     .term-tab { background: transparent; border: 1px solid rgba(255,255,255,0.14); color: #94a3b8; padding: 4px 10px; border-radius: 6px; font-family: inherit; font-size: 0.74rem; cursor: pointer; }
     .term-tab.active { background: var(--accent); color: #09090b; border-color: var(--accent); font-weight: 700; }
-    .term-out { padding: 18px; font-size: 0.82rem; color: #e2e8f0; min-height: 96px; white-space: pre-wrap; }
-    .repo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin: 36px 0 56px; }
-    .repo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; cursor: pointer; }
-    @media (max-width: 860px) { .dev-hero, .repo-grid { grid-template-columns: 1fr; } }
+    .term-out { padding: 18px; font-size: 0.84rem; color: #e2e8f0; min-height: 76px; white-space: pre-wrap; }
+    .repo-stack { display: flex; flex-direction: column; gap: 16px; }
+    .repo-card { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; cursor: pointer; }
+    .repo-card img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 900px) { .ide-shell { grid-template-columns: 1fr; } .ide-side { position: static; } .repo-card { grid-template-columns: 1fr; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -365,49 +367,61 @@
 
   
     <div class="container">
-      <header class="dev-nav">
-        <span>~/dev/gael</span>
-        <button class="btn-primary" data-copy-email="hello@gael-ibarra.co">hello@gael-ibarra.co</button>
-      </header>
-      <section class="dev-hero">
-        <div>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-            <img src="https://images.unsplash.com/photo-1560720904-8fd61ea918ff?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Gael Ibarra" onerror="this.onerror=null;this.src='../assets/portrait-male-dark.jpg'" style="width:52px;height:52px;border-radius:50%;object-fit:cover;" />
-            <span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:0.84rem;">@gael-ibarra</span>
+      <div class="ide-shell">
+        <aside class="ide-side">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <img src="https://images.unsplash.com/photo-1553899865-1e38e49bb5cc?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Gael Ibarra" onerror="this.onerror=null;this.src='../assets/portrait-male-dark.jpg'" style="width:52px;height:52px;border-radius:14px;object-fit:cover;" />
+            <div><strong style="display:block;font-size:0.96rem;">Gael Ibarra</strong><span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:0.76rem;">@gael-ibarra</span></div>
           </div>
-          <h1>Gael Ibarra<span class="cursor-blink"></span></h1>
-          <p style="color:var(--muted);margin-bottom:22px;">Building resilient low-latency infrastructure, developer tooling, and clean web software. Principal software engineer in Seoul focused on memory-safe backends, deterministic builds, and open-source developer experience.</p>
-          <div style="display:flex;gap:18px;font-family:'JetBrains Mono',monospace;">
-            <div><strong style="color:var(--accent);font-size:1.3rem;display:block;">25k+</strong><span style="font-size:0.75rem;color:var(--muted);">GitHub Stars</span></div><div><strong style="color:var(--accent);font-size:1.3rem;display:block;">0.4ms</strong><span style="font-size:0.75rem;color:var(--muted);">Edge p99 Latency</span></div><div><strong style="color:var(--accent);font-size:1.3rem;display:block;">6 Yrs</strong><span style="font-size:0.75rem;color:var(--muted);">Systems Eng</span></div>
+          <p style="color:var(--muted);font-size:0.84rem;">Full-Stack &amp; Open Source Developer · Seoul</p>
+          <div class="ide-tree">
+            <span>src/rust</span><span>src/typescript</span><span>src/go</span><span>src/kubernetes</span>
           </div>
-        </div>
-        <div class="term-win">
-          <div class="term-bar"><span>zsh — seoul</span><span>v2026.1</span></div>
-          <div class="term-tabs">
-            <button class="term-tab active" data-term-cmd data-term-out="Gael Ibarra — Full-Stack &amp; Open Source Developer (Seoul, KR) | Rust, TypeScript, Distributed Systems &amp; AI">$ whoami</button>
-            <button class="term-tab" data-term-cmd data-term-out="swift-biometric-pay v4 (Gael)  edge-kv-engine v3 (Gael)  react-motion-grid v2 (Gael)  llm-trace-cli v4 (Gael)">$ ls repos</button>
-            <button class="term-tab" data-term-cmd data-term-out="{ &quot;Rust&quot;: &quot;prod&quot;, &quot;TypeScript&quot;: &quot;prod&quot;, &quot;Go&quot;: &quot;prod&quot;, &quot;Kubernetes&quot;: &quot;prod&quot; }">$ cat stack.json</button>
+          <button class="btn-primary" style="width:100%;justify-content:center;" data-copy-email="hello@gael-ibarra.co">SSH / Contact</button>
+        </aside>
+        <main>
+          <h1 style="font-size:clamp(2.2rem,4.2vw,3.4rem);margin-bottom:12px;">Building resilient low-latency infrastructure, developer tooling, and clean web software.<span class="cursor-blink"></span></h1>
+          <p style="color:var(--muted);margin-bottom:20px;">Principal software engineer in Seoul focused on memory-safe backends, deterministic builds, and open-source developer experience.</p>
+          <div class="term-win">
+            <div class="term-bar"><span>zsh — ~/dev/gael</span><span>v2026.1</span></div>
+            <div class="term-tabs">
+              <button class="term-tab active" data-term-cmd data-term-out="Gael Ibarra — Full-Stack &amp; Open Source Developer (Seoul, KR) | Rust, TypeScript, Distributed Systems &amp; AI">$ whoami</button>
+              <button class="term-tab" data-term-cmd data-term-out="swift-biometric-pay v4 (Gael)  edge-kv-engine v3 (Gael)  react-motion-grid v2 (Gael)  llm-trace-cli v4 (Gael)">$ ls repos</button>
+              <button class="term-tab" data-term-cmd data-term-out="{ &quot;Rust&quot;: &quot;prod&quot;, &quot;TypeScript&quot;: &quot;prod&quot;, &quot;Go&quot;: &quot;prod&quot;, &quot;Kubernetes&quot;: &quot;prod&quot; }">$ cat stack.json</button>
+            </div>
+            <div id="termOutput" class="term-out">Gael Ibarra — Full-Stack &amp; Open Source Developer (Seoul, KR) | Rust, TypeScript, Distributed Systems &amp; AI</div>
           </div>
-          <div id="termOutput" class="term-out">Gael Ibarra — Full-Stack &amp; Open Source Developer (Seoul, KR) | Rust, TypeScript, Distributed Systems &amp; AI</div>
-        </div>
-      </section>
-      <section><h2 style="font-size:1.9rem;">Open Source &amp; Engineering Systems</h2><div class="repo-grid"><article class="repo-card tilt-card" data-project-card data-title="swift-biometric-pay v4 (Gael)" data-cat="Swift · iOS" data-year="2026" data-metric="3.8k ★" data-summary="Drop-in Passkey and FaceID checkout SDK with strict Keychain isolation.">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">swift-biometric-pay v4 (Gael)</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">3.8k ★</span></div>
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Drop-in Passkey and FaceID checkout SDK with strict Keychain isolation.</p>
-      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;"><img src="https://pd.w.org/2025/08/132689233a170d801.00874406-1024x768.jpg" alt="swift-biometric-pay v4 (Gael)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+          <div class="repo-stack"><article class="repo-card tilt-card" data-project-card data-title="swift-biometric-pay v4 (Gael)" data-cat="Swift · iOS" data-year="2026" data-metric="3.8k ★" data-summary="Drop-in Passkey and FaceID checkout SDK with strict Keychain isolation.">
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;"><img src="https://pd.w.org/2025/05/172682e1eec5459b3.50231675-1024x768.jpg" alt="swift-biometric-pay v4 (Gael)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">swift-biometric-pay v4 (Gael)</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">3.8k ★</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">Drop-in Passkey and FaceID checkout SDK with strict Keychain isolation.</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">Swift · iOS · 2026</span>
+      </div>
     </article><article class="repo-card tilt-card" data-project-card data-title="edge-kv-engine v3 (Gael)" data-cat="Rust · Tokio" data-year="2024" data-metric="14.2k ★" data-summary="Zero-copy distributed key-value store with Raft consensus and 0.3ms p99.">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">edge-kv-engine v3 (Gael)</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">14.2k ★</span></div>
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Zero-copy distributed key-value store with Raft consensus and 0.3ms p99.</p>
-      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;"><img src="https://pd.w.org/2025/08/808688f83e5702616.35304053-1024x576.jpg" alt="edge-kv-engine v3 (Gael)" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;"><img src="https://pd.w.org/2025/05/932682a8bf064a802.85667761-1024x577.jpg" alt="edge-kv-engine v3 (Gael)" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">edge-kv-engine v3 (Gael)</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">14.2k ★</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">Zero-copy distributed key-value store with Raft consensus and 0.3ms p99.</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">Rust · Tokio · 2024</span>
+      </div>
     </article><article class="repo-card tilt-card" data-project-card data-title="react-motion-grid v2 (Gael)" data-cat="TypeScript · React" data-year="2025" data-metric="8.9k ★" data-summary="60fps layout-animation primitives with zero runtime CSS overhead.">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">react-motion-grid v2 (Gael)</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">8.9k ★</span></div>
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">60fps layout-animation primitives with zero runtime CSS overhead.</p>
-      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;"><img src="https://pd.w.org/2025/08/495688dfa5b7daee2.41359522-1024x576.jpg" alt="react-motion-grid v2 (Gael)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;"><img src="https://pd.w.org/2025/05/890682a88e49228a4.60594946-1024x577.jpg" alt="react-motion-grid v2 (Gael)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">react-motion-grid v2 (Gael)</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">8.9k ★</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">60fps layout-animation primitives with zero runtime CSS overhead.</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">TypeScript · React · 2025</span>
+      </div>
     </article><article class="repo-card tilt-card" data-project-card data-title="llm-trace-cli v4 (Gael)" data-cat="Go · OpenTelemetry" data-year="2026" data-metric="6.4k ★" data-summary="Terminal profiler for streaming token latency, cost, and tool calls.">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">llm-trace-cli v4 (Gael)</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">6.4k ★</span></div>
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">Terminal profiler for streaming token latency, cost, and tool calls.</p>
-      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/9;"><img src="https://pd.w.org/2025/07/492687d3560764a21.64182038-1024x647.jpg" alt="llm-trace-cli v4 (Gael)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
-    </article></div></section>
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;"><img src="https://pd.w.org/2025/05/51268274bc7155fa1.37259906-1024x683.jpg" alt="llm-trace-cli v4 (Gael)" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">llm-trace-cli v4 (Gael)</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">6.4k ★</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">Terminal profiler for streaming token latency, cost, and tool calls.</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">Go · OpenTelemetry · 2026</span>
+      </div>
+    </article></div>
+        </main>
+      </div>
     </div>
   
   <div class="ms-marquee-wrap" aria-label="Capabilities highlight strip">
