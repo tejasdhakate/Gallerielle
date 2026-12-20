@@ -5,3 +5,11 @@ Thumbs.db
 previews/
 instagram-pack/
 *.zip
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key

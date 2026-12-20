@@ -2078,12 +2078,32 @@ def main():
       reload
     }} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-    const firebaseConfig = {{}}; /* loaded from /api/firebase-config */
+    let auth = null;
+    let googleProvider = null;
 
-    const app = initializeApp(firebaseConfig);
-    try {{ getAnalytics(app); }} catch (_) {{}}
-    const auth = getAuth(app);
-    const googleProvider = new GoogleAuthProvider();
+    const fbInitPromise = (async () => {{
+      const res = await fetch('/api/firebase-config', {{ cache: 'no-store' }});
+      if (!res.ok) {{
+        throw new Error('Authentication service is not configured yet.');
+      }}
+      const firebaseConfig = await res.json();
+      if (!firebaseConfig || !firebaseConfig.apiKey) {{
+        throw new Error('Firebase configuration is missing.');
+      }}
+      const app = initializeApp(firebaseConfig);
+      try {{ getAnalytics(app); }} catch (_) {{}}
+      auth = getAuth(app);
+      googleProvider = new GoogleAuthProvider();
+        return auth;
+    }})();
+
+    fbInitPromise.catch((err) => {{
+      console.warn('Firebase init skipped:', err && err.message ? err.message : err);
+    }});
+
+    async function ensureFirebase() {{
+      return await fbInitPromise;
+    }}
 
     function friendlyFbError(err) {{
       const code = (err && err.code) || '';
@@ -2104,6 +2124,7 @@ def main():
 
     window.FB_AUTH_API = {{
       async signup(name, email, password) {{
+        await ensureFirebase();
         try {{
           const cred = await createUserWithEmailAndPassword(auth, email, password);
           if (name) await updateProfile(cred.user, {{ displayName: name }});
@@ -2114,6 +2135,7 @@ def main():
         }}
       }},
       async login(email, password) {{
+        await ensureFirebase();
         try {{
           const cred = await signInWithEmailAndPassword(auth, email, password);
           if (!cred.user.emailVerified) {{
@@ -2125,6 +2147,7 @@ def main():
         }}
       }},
       async googleLogin() {{
+        await ensureFirebase();
         try {{
           const cred = await signInWithPopup(auth, googleProvider);
           return cred.user;
@@ -2133,11 +2156,13 @@ def main():
         }}
       }},
       async checkVerified() {{
+        await ensureFirebase();
         if (!auth.currentUser) return null;
         await reload(auth.currentUser);
         return auth.currentUser;
       }},
       async resendVerify() {{
+        await ensureFirebase();
         if (!auth.currentUser) throw new Error('No signed-in user.');
         try {{
           await sendEmailVerification(auth.currentUser);
@@ -2146,6 +2171,7 @@ def main():
         }}
       }},
       async resetPassword(email) {{
+        await ensureFirebase();
         try {{
           await sendPasswordResetEmail(auth, email);
         }} catch (err) {{
@@ -2153,6 +2179,7 @@ def main():
         }}
       }},
       async logout() {{
+        await ensureFirebase();
         await signOut(auth);
       }}
     }};
