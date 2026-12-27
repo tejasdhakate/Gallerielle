@@ -2152,9 +2152,11 @@
       }
     };
 
-    onAuthStateChanged(auth, (user) => {
-      if (window.onFirebaseUserChanged) window.onFirebaseUserChanged(user);
-    });
+    fbInitPromise.then((initializedAuth) => {
+      onAuthStateChanged(initializedAuth, (user) => {
+        if (window.onFirebaseUserChanged) window.onFirebaseUserChanged(user);
+      });
+    }).catch(() => {});
   </script>
 </body>
 </html>
