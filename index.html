@@ -941,7 +941,7 @@
         <button class="v-btn active" data-size="desktop">Desktop</button>
         <button class="v-btn" data-size="tablet">Tablet</button>
         <button class="v-btn" data-size="mobile">Mobile</button>
-        <a id="openDirectLink" href="#" target="_blank" class="v-btn">Open Full Page ↗</a>
+        <a id="openDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="v-btn">Open Full Page ↗</a>
         <button id="downloadZipModalBtn" type="button" class="v-btn primary">Download</button>
         <button id="closeViewer" class="v-btn">✕ Close</button>
       </div>
@@ -1029,17 +1029,26 @@
     const verifyOk = document.getElementById('verifyOk');
     const forgotPassBtn = document.getElementById('forgotPassBtn');
 
+    function escHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function renderAuthNav() {
       if (currentUser && currentUser.email) {
         const display = currentUser.name || currentUser.email.split('@')[0];
         const first = display.split(' ')[0];
         const initial = display.trim().charAt(0).toUpperCase() || 'U';
         const badgeHtml = currentUser.emailVerified
-          ? `<span>${first}</span>`
+          ? `<span>${escHtml(first)}</span>`
           : `<button type="button" class="logout-chip" style="color:var(--accent);border-color:var(--accent);" onclick="openAuthModal('verify')">Verify email</button>`;
         authNavSlot.innerHTML = `
-          <div class="user-pill" title="${currentUser.email}">
-            <span class="user-avatar-dot">${initial}</span>
+          <div class="user-pill" title="${escHtml(currentUser.email)}">
+            <span class="user-avatar-dot">${escHtml(initial)}</span>
             ${badgeHtml}
             <button type="button" class="logout-chip" onclick="logoutUser()">Sign out</button>
           </div>
@@ -1651,7 +1660,7 @@
               <div style="font-family:var(--font-fancy);font-size:1.35rem;font-weight:700;line-height:1.15;">${p.name}</div>
               <span style="font-size:0.75rem;opacity:0.7;">${p.role}</span>
             </div>
-            <iframe class="shot-iframe" data-src="templates/${p.filename}" scrolling="no" tabindex="-1" title="${p.name} preview"></iframe>
+            <iframe class="shot-iframe" data-src="templates/${p.filename}" sandbox="allow-scripts" scrolling="no" tabindex="-1" title="${escHtml(p.name)} preview"></iframe>
             <div class="shot-overlay">
               <div style="min-width:0;">
                 <div class="shot-ov-title">${p.name} — ${p.role}</div>
@@ -1664,7 +1673,7 @@
                 <button class="ov-circle-btn" type="button" onclick="downloadTemplateZip(${p.index}, this)" title="Download" aria-label="Download template">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 </button>
-                <a class="ov-circle-btn" href="templates/${p.filename}" target="_blank" onclick="recordView('${p.code}')" title="Open full page" aria-label="Open full page">
+                <a class="ov-circle-btn" href="templates/${p.filename}" target="_blank" rel="noopener noreferrer" onclick="recordView('${p.code}')" title="Open full page" aria-label="Open full page">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>
               </div>

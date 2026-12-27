@@ -30,11 +30,26 @@ module.exports = async function handler(req, res) {
       const raw = await redisCmd(cfg, ['HGETALL', HASH_KEY]);
       return res.status(200).json({ connected: true, stats: parseHashArray(raw) });
     } catch (err) {
-      return res.status(200).json({ connected: false, stats: {}, error: err.message });
+      console.error('Stats GET error:', err);
+      return res.status(200).json({ connected: false, stats: {} });
     }
   }
 
   if (req.method === 'POST') {
+    const origin = String(req.headers.origin || '').trim();
+    const host = String(req.headers.host || '').trim();
+    if (origin) {
+      try {
+        const originHost = new URL(origin).host;
+        const allowed = originHost === host || originHost === 'gallerielle.vercel.app';
+        if (!allowed) {
+          return res.status(403).json({ error: 'Forbidden origin' });
+        }
+      } catch {
+        return res.status(403).json({ error: 'Invalid origin' });
+      }
+    }
+
     const body = await readJsonBody(req);
     if (!body) {
       return res.status(400).json({ error: 'Invalid JSON' });
@@ -62,6 +77,19 @@ module.exports = async function handler(req, res) {
     }
 
     try {
+      // Lightweight Redis-backed IP rate limit (60 POST requests / 60s)
+      const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+      const clientIp = (fwd || req.socket?.remoteAddress || 'unknown').replace(/[^a-zA-Z0-9.:_-]/g, '');
+      const rlKey = `gallerielle:rl:${clientIp}`;
+      const hits = Number(await redisCmd(cfg, ['INCR', rlKey]));
+      if (hits === 1) {
+        await redisCmd(cfg, ['EXPIRE', rlKey, 60]);
+      }
+      if (hits > 60) {
+        res.setHeader('Retry-After', '60');
+        return res.status(429).json({ error: 'Too many requests' });
+      }
+
       const [metric, delta] = spec;
       const field = `${id}:${metric}`;
       let nextVal = Number(await redisCmd(cfg, ['HINCRBY', HASH_KEY, field, delta]));
@@ -71,7 +99,8 @@ module.exports = async function handler(req, res) {
       }
       return res.status(200).json({ connected: true, id, metric, value: nextVal });
     } catch (err) {
-      return res.status(500).json({ error: err.message });
+      console.error('Stats POST error:', err);
+      return res.status(500).json({ error: 'Internal server error' });
     }
   }
 
