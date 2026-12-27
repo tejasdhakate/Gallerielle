@@ -662,6 +662,229 @@
     }
     .auth-secondary-btn:hover { border-color: var(--accent); color: var(--accent); }
   </style>
+  <style id="cinematic-redesign">
+    /* === Cinematic Editorial Redesign Layer (preserves 100% of existing markup, buttons & logic) === */
+    :root {
+      --bg: #f6f4ee;
+      --surface: #efebe1;
+      --surface2: #ffffff;
+      --text: #12110f;
+      --muted: #656058;
+      --border: rgba(18, 17, 15, 0.10);
+      --accent: #b88443;
+      --accent2: #d4a362;
+      --card-shadow: 0 6px 22px rgba(18, 17, 15, 0.06);
+      --card-shadow-hover: 0 24px 48px rgba(18, 17, 15, 0.14);
+      --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    body.dark {
+      --bg: #0b0a09;
+      --surface: #12110f;
+      --surface2: #191714;
+      --text: #f3f0e8;
+      --muted: #9e978b;
+      --border: rgba(243, 240, 232, 0.10);
+      --accent: #c49b63;
+      --accent2: #e0b97e;
+      --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --card-shadow-hover: 0 28px 60px rgba(0, 0, 0, 0.72);
+    }
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+      background-attachment: fixed;
+      letter-spacing: -0.005em;
+    }
+
+    /* Sticky glass navbar */
+    .navbar {
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      padding: 13px 32px;
+    }
+    .brand-title {
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+    .brand-title em {
+      color: var(--accent);
+    }
+    .search-wrap {
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface2) 85%, transparent);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 0.25s var(--ease-out-expo), box-shadow 0.25s var(--ease-out-expo);
+    }
+    .search-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .search-submit-btn {
+      background: var(--accent) !important;
+      color: #0b0a09 !important;
+    }
+    .cta-dark-btn {
+      background: var(--text) !important;
+      color: var(--bg) !important;
+      border: 1px solid var(--text);
+      transition: transform 0.25s var(--ease-out-expo), background 0.25s ease, color 0.25s ease;
+    }
+    .cta-dark-btn:hover {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #0b0a09 !important;
+      transform: translateY(-1px);
+    }
+    .nav-login-btn:hover {
+      color: var(--accent);
+    }
+
+    /* Editorial Promo Banner */
+    .promo-banner {
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border)) !important;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--surface)) !important;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Sculptural Hero Subhead */
+    .subhead h1 {
+      font-family: var(--font-fancy);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+    }
+    .subhead h1 em {
+      color: var(--accent);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    /* Clean hidden scrollbars on horizontal filter & featured tracks */
+    .h-filter-track,
+    .strip-track,
+    #featuredStrip,
+    #categoryFilters {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    .h-filter-track::-webkit-scrollbar,
+    .strip-track::-webkit-scrollbar,
+    #featuredStrip::-webkit-scrollbar,
+    #categoryFilters::-webkit-scrollbar {
+      display: none !important;
+    }
+
+    /* Refined Pill Filters */
+    .chip {
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 80%, transparent);
+      color: var(--muted);
+      transition: all 0.25s var(--ease-out-expo);
+    }
+    .chip:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      color: var(--text);
+    }
+    .chip.active {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #0b0a09 !important;
+      font-weight: 600;
+    }
+
+    /* Museum-Grade Template Cards */
+    .shot-card {
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo), border-color 0.3s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-5px);
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      box-shadow: var(--card-shadow-hover);
+    }
+    .shot-frame {
+      border-radius: 15px 15px 0 0;
+      overflow: hidden;
+    }
+    .shot-meta {
+      padding: 12px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .pro-badge {
+      background: color-mix(in srgb, var(--accent) 18%, transparent) !important;
+      color: var(--accent) !important;
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      letter-spacing: 0.08em;
+    }
+    .zip-btn {
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border)) !important;
+      background: color-mix(in srgb, var(--accent) 12%, transparent) !important;
+      color: var(--accent) !important;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .zip-btn:hover {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #0b0a09 !important;
+    }
+    .like-icon-btn:hover {
+      color: #f43f5e;
+    }
+
+    /* Polished Pagination & Brief Banner */
+    .pager-btn.active {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #0b0a09 !important;
+    }
+    .brief-strip-card {
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)) !important;
+      background: linear-gradient(120deg, var(--surface), color-mix(in srgb, var(--accent) 8%, var(--surface2))) !important;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Elevated Preview Viewer & Auth Modals */
+    .viewer-modal {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .v-btn.primary {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #0b0a09 !important;
+      font-weight: 700;
+    }
+    .back-top-btn {
+      background: var(--surface2);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+      color: var(--accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .back-top-btn:hover {
+      background: var(--accent);
+      color: #0b0a09;
+    }
+
+    /* Smooth thin global scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shot-card, .cta-dark-btn, .chip { transition: none !important; }
+      .shot-card:hover { transform: none !important; }
+    }
+  </style>
 </head>
 <body>
   <header class="navbar">
