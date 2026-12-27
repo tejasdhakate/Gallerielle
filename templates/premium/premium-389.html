@@ -1,72 +1,425 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Ink &amp; Margin — Tech</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<style>
-:root{--bg:#0B0A09;--surface:#151310;--text:#F2EFE9;--muted:#9A9386;--accent:#C49B63;--accent-text:#0B0A09;--border:rgba(242,239,233,0.12)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;background-image:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 52%)}
-.mono{font-family:'JetBrains Mono',monospace}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-.pill-nav{margin:20px auto;max-width:1180px;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border:1px solid var(--border);border-radius:999px;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(16px)}
-.btn{background:var(--accent);color:var(--accent-text);border:0;border-radius:999px;padding:10px 22px;font-weight:700;font-size:12px;cursor:pointer}
-.hero{text-align:center;padding:72px 0 54px}
-.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent);font-size:11px;font-family:'JetBrains Mono',monospace;margin-bottom:20px}
-h1{font-size:clamp(2.8rem,6.4vw,5.4rem);line-height:0.98;letter-spacing:-0.04em;max-width:920px;margin:0 auto}
-.sub{color:var(--muted);max-width:560px;margin:20px auto 0;font-size:16px}
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px 0 72px}
-.b-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
-.b-wide{grid-column:span 2;padding:0;overflow:hidden;min-height:280px}
-.b-img{width:100%;height:100%;object-fit:cover;display:block}
-.proc-art{padding:32px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:280px}
-.proc-art span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent)}
-.proc-art strong{font-size:32px}
-.proc-art small{color:var(--muted);font-size:12px}
-.b-card h3{font-size:21px;margin-bottom:10px}
-.b-card p{color:var(--muted);font-size:14px}
-.b-price{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);margin-top:18px}
-.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:24px;text-align:center;margin-bottom:56px}
-.stats-bar strong{font-family:'JetBrains Mono',monospace;font-size:28px;color:var(--accent);display:block}
-.stats-bar span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em}
-footer{border-top:1px solid var(--border);padding:34px 0;font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace}
-@media(max-width:860px){.bento,.stats-bar{grid-template-columns:1fr}.b-wide{grid-column:span 1}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ink &amp; Margin — Poetry Zine · Lucknow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#0B0A09;
+      --surface:#151310;
+      --text:#F2EFE9;
+      --muted:#9A9386;
+      --accent:#C49B63;
+      --accent-text:#0B0A09;
+      --border:rgba(242,239,233,0.12);
+      --radius:16px;
+      --btn-r:999px;
+      --ease:cubic-bezier(0.22,1,0.36,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--bg);color:var(--text);
+      font-family:'JetBrains Mono',system-ui,sans-serif;
+      line-height:1.58;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+    }
+    h1,h2,h3,blockquote,.disp{
+      font-family:'Space Grotesk',Georgia,serif;
+      font-weight:500;
+      letter-spacing:-0.035em;
+    }
+    .wrap{max-width:1360px;margin:0 auto;padding:0 28px}
 
-.modal{position:fixed;inset:0;z-index:80;background:rgba(10,10,12,0.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}
-.modal-box{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:32px;width:min(440px,100%);border-radius:12px}
-.m-tag{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
-.m-title{font-size:28px;margin-top:6px}
-.m-sub{font-size:12px;color:var(--muted);margin-top:4px}
-.modal-box input{width:100%;height:44px;margin-top:10px;padding:0 12px;background:var(--bg);border:1px solid var(--border);color:var(--text);font-size:14px;border-radius:6px}
-.m-btn{width:100%;height:44px;margin-top:14px;background:var(--accent);color:var(--accent-text);border:0;font-weight:700;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;border-radius:6px}
-.m-close{margin-top:12px;background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer}
-</style></head><body>
-<div class="wrap"><nav class="pill-nav"><strong style="font-size:16px;letter-spacing:-0.02em">Ink &amp; Margin</strong><button class="btn" onclick="openModal()">Listen Now</button></nav></div>
-<header class="wrap hero">
-  <span class="badge">Poetry Zine · Lucknow</span>
-  <h1>Ink &amp; Margin: New episodes every Thursday from founders and makers.</h1>
-  <p class="sub">Founded in 2023, Ink &amp; Margin brings disciplined poetry zine craft to Lucknow — built for people who value clarity over clutter.</p>
-  <button class="btn" style="margin-top:28px;padding:14px 30px" onclick="openModal()">Listen Now</button>
-</header>
-<main class="wrap">
-  <div class="bento">
-    <div class="b-card b-wide"><img src="https://images.unsplash.com/photo-1474821792123-fa67193d18a5?auto=format&fit=crop&w=1080&q=80" alt="Ink & Margin" class="b-img" loading="eager" /></div>
-    <div class="b-card"><div><h3>Ink Weekly Editorial Issue</h3><p>Deeply reported essays and interviews delivered every Sunday morning. Curated specifically for poetry zine clients in Lucknow.</p></div><span class="b-price">Free</span></div><div class="b-card"><div><h3>Subscriber Archive</h3><p>Full searchable catalog of 400+ episodes, transcripts, and notes. Curated specifically for poetry zine clients in Lucknow.</p></div><span class="b-price">₹299/mo</span></div><div class="b-card"><div><h3>Live Listening Rooms</h3><p>Monthly Q&amp;A salons with guests, editors, and fellow readers. Curated specifically for poetry zine clients in Lucknow.</p></div><span class="b-price">Members</span></div><div class="b-card"><div><h3>Brand Sponsorships</h3><p>High-trust placements read directly by our hosts with real metrics. Curated specifically for poetry zine clients in Lucknow.</p></div><span class="b-price">Media Kit</span></div>
-  </div>
-  <div class="stats-bar"><div><strong>49+</strong><span>Subscribers</span></div><div><strong>4.9/5</strong><span>Issues / Eps</span></div><div><strong>Edition 06</strong><span>Open Rate</span></div></div>
-</main>
-<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><span>Ink &amp; Margin // Lucknow</span><span>hello@inkmargin.in</span><span>+91 98202 40092</span></div></footer>
+    /* Scroll progress bar */
+    #prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width 0.1s linear}
+
+    /* Floating glass navbar */
+    nav{
+      position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;
+      width:min(1304px,calc(100% - 32px));
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:12px 22px;border-radius:999px;
+      background:rgba(12,12,15,0.52);backdrop-filter:blur(18px) saturate(140%);
+      -webkit-backdrop-filter:blur(18px) saturate(140%);
+      border:1px solid rgba(255,255,255,0.12);color:#f6f4ef;
+      transition:background 0.3s ease,box-shadow 0.3s ease;
+    }
+    nav.scrolled{background:rgba(12,12,15,0.88);box-shadow:0 16px 40px rgba(0,0,0,0.45)}
+    .brand{font-family:'Space Grotesk',serif;font-size:19px;font-style:normal;color:#f6f4ef;text-decoration:none;letter-spacing:0.04em;white-space:nowrap}
+    .nav-links{display:flex;gap:26px}
+    .nav-links a{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(246,244,239,0.78);text-decoration:none;transition:color 0.2s}
+    .nav-links a:hover{color:var(--accent)}
+    .nav-btn{
+      background:var(--accent);color:var(--accent-text);border:0;
+      padding:9px 20px;border-radius:var(--btn-r);
+      font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;
+      transition:transform 0.25s var(--ease),opacity 0.2s;white-space:nowrap;
+    }
+    .nav-btn:hover{transform:translateY(-1px);opacity:0.92}
+
+    /* Full-bleed Flagship Hero */
+    .hero{
+      position:relative;min-height:100vh;display:flex;align-items:flex-end;
+      overflow:hidden;background:#0a0a0c;color:#f6f4ef;
+    }
+    .hero-img{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+      transform:scale(1.04);transition:transform 1.4s var(--ease);
+    }
+    .hero-vignette{
+      position:absolute;inset:0;
+      background:
+        linear-gradient(to top,rgba(10,10,12,0.88) 0%,rgba(10,10,12,0.38) 52%,rgba(10,10,12,0.58) 100%),
+        linear-gradient(to right,rgba(10,10,12,0.82) 0%,rgba(10,10,12,0.22) 60%,transparent 100%);
+    }
+    .hero-inner{position:relative;z-index:2;width:100%;max-width:1360px;margin:0 auto;padding:150px 28px 72px}
+    .pill-eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 14px;border-radius:999px;
+      border:1px solid rgba(255,255,255,0.22);background:rgba(10,10,12,0.42);backdrop-filter:blur(8px);
+      font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#f6f4ef;margin-bottom:22px;
+    }
+    .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+    .hero h1{
+      font-size:clamp(3rem,7vw,6.1rem);line-height:0.96;max-width:960px;
+      
+    }
+    .hero p{
+      margin-top:22px;max-width:520px;font-size:15px;line-height:1.65;
+      color:rgba(246,244,239,0.82);
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:32px}
+    .btn-primary{
+      background:var(--accent);color:var(--accent-text);border:0;
+      padding:14px 30px;border-radius:var(--btn-r);
+      font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;
+      cursor:pointer;text-decoration:none;transition:transform 0.3s var(--ease);
+    }
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-ghost{
+      border:1px solid rgba(246,244,239,0.34);background:rgba(10,10,12,0.28);backdrop-filter:blur(8px);
+      color:#f6f4ef;padding:14px 28px;border-radius:var(--btn-r);
+      font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;
+      transition:border-color 0.25s ease,background 0.25s ease;
+    }
+    .btn-ghost:hover{border-color:var(--accent);background:rgba(10,10,12,0.55)}
+    .scroll-cue{
+      position:absolute;right:32px;bottom:32px;z-index:2;
+      font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(246,244,239,0.68);
+      display:flex;align-items:center;gap:8px;
+    }
+
+    /* Metrics Band */
+    .metrics-band{
+      background:var(--surface);border-bottom:1px solid var(--border);
+      padding:44px 0;
+    }
+    .metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
+    .m-item{padding:12px 24px;border-left:2px solid var(--accent)}
+    .m-item strong{display:block;font-family:'Space Grotesk',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1;color:var(--text)}
+    .m-item span{display:block;margin-top:6px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)}
+
+    /* Manifesto */
+    .manifesto-sec{padding:108px 0;border-bottom:1px solid var(--border)}
+    .manifesto-grid{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start}
+    .eyebrow{color:var(--accent);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:600}
+    .manifesto-text{font-family:'Space Grotesk',serif;font-size:clamp(1.9rem,3.8vw,3.3rem);line-height:1.18;color:var(--text)}
+
+    /* Multi-Image Flagship Offerings Showcase */
+    .work-sec{padding:104px 0;background:var(--surface);border-bottom:1px solid var(--border)}
+    .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:48px}
+    .sec-head h2{font-size:clamp(2.2rem,4.5vw,3.8rem);line-height:1.05;margin-top:8px}
+    .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+    .work-card{
+      background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);
+      overflow:hidden;display:flex;flex-direction:column;
+      transition:transform 0.45s var(--ease),border-color 0.3s ease,box-shadow 0.45s var(--ease);
+    }
+    .work-card:hover{
+      transform:translateY(-6px);
+      border-color:color-mix(in srgb,var(--accent) 55%,var(--border));
+      box-shadow:0 28px 60px rgba(0,0,0,0.22);
+    }
+    .work-img-wrap{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0a09}
+    .work-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.8s var(--ease)}
+    .work-card:hover .work-img-wrap img{transform:scale(1.06)}
+    .work-num{
+      position:absolute;top:14px;left:14px;
+      padding:4px 10px;border-radius:999px;
+      background:rgba(10,10,12,0.68);backdrop-filter:blur(8px);
+      color:#fff;font-size:10px;letter-spacing:0.14em;font-weight:600;
+    }
+    .work-price{
+      position:absolute;bottom:14px;right:14px;
+      padding:5px 12px;border-radius:999px;
+      background:var(--accent);color:var(--accent-text);
+      font-size:11px;font-weight:700;letter-spacing:0.08em;
+    }
+    .work-body{padding:28px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+    .work-body h3{font-size:26px;margin-bottom:8px}
+    .work-body p{color:var(--muted);font-size:14px;line-height:1.6}
+    .text-cta{
+      margin-top:20px;align-self:flex-start;background:none;border:0;
+      color:var(--accent);font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
+      cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:0;
+    }
+    .text-cta span{transition:transform 0.25s var(--ease)}
+    .text-cta:hover span{transform:translateX(4px)}
+
+    /* Split Editorial Story Band */
+    .story-sec{padding:108px 0;border-bottom:1px solid var(--border)}
+    .story-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center}
+    .story-media{position:relative;aspect-ratio:4/4.3;overflow:hidden;border-radius:var(--radius);background:var(--surface)}
+    .story-media img{width:100%;height:100%;object-fit:cover;display:block}
+    .story-copy h2{font-size:clamp(2.2rem,4.2vw,3.6rem);line-height:1.06;margin-top:12px}
+    .story-copy p{margin-top:18px;color:var(--muted);font-size:15px;line-height:1.7}
+    .info-rows{list-style:none;margin-top:28px;border-top:1px solid var(--border)}
+    .info-rows li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}
+    .info-rows li span{color:var(--muted)}
+    .info-rows li strong{font-weight:600;text-align:right}
+
+    /* Testimonial Band */
+    .quote-sec{padding:104px 0;background:var(--surface);border-bottom:1px solid var(--border);text-align:center}
+    .quote-sec blockquote{font-size:clamp(1.8rem,3.6vw,3.1rem);font-style:italic;line-height:1.25;max-width:900px;margin:0 auto}
+    .quote-author{margin-top:26px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase}
+    .quote-role{margin-top:4px;font-size:12px;color:var(--muted)}
+
+    /* Final CTA + Footer */
+    .cta-band{padding:92px 0;border-bottom:1px solid var(--border)}
+    .cta-box{
+      display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;
+      padding:48px;border-radius:var(--radius);
+      background:linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--accent) 14%,var(--surface)));
+      border:1px solid color-mix(in srgb,var(--accent) 32%,var(--border));
+    }
+    .cta-box h2{font-size:clamp(2rem,3.8vw,3.2rem);line-height:1.08;max-width:600px}
+    footer{padding:44px 0;font-size:12px;color:var(--muted)}
+    .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+
+    /* Reveal animation */
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity 0.75s var(--ease),transform 0.75s var(--ease);transition-delay:var(--d,0ms)}
+    .reveal.in{opacity:1;transform:none}
+
+    /* Inquiry Modal */
+    .modal{position:fixed;inset:0;z-index:90;background:rgba(10,10,12,0.82);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.open{display:flex}
+    .modal-box{background:#141210;color:#f3f0e8;border:1px solid rgba(243,240,232,0.16);border-radius:16px;padding:34px;width:min(440px,100%);position:relative}
+    .modal-close{position:absolute;top:16px;right:18px;background:none;border:0;color:#a1a1aa;font-size:20px;cursor:pointer}
+    .modal-box input,.modal-box textarea{width:100%;margin-top:10px;padding:12px 14px;border-radius:10px;background:#0b0a09;border:1px solid rgba(243,240,232,0.16);color:#f3f0e8;font-size:14px;font-family:inherit}
+    .modal-submit{width:100%;margin-top:14px;height:46px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-text);font-weight:700;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer}
+
+    @media(max-width:960px){
+      .nav-links{display:none}
+      .manifesto-grid,.story-grid,.work-grid,.metrics-grid{grid-template-columns:1fr}
+      .cta-box{padding:32px}
+      .scroll-cue{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .reveal{opacity:1;transform:none;transition:none}
+      .hero-img,.work-card,.work-img-wrap img{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <div id="prog"></div>
+
+  <nav id="nav">
+    <a href="#" class="brand">Ink &amp; Margin</a>
+    <div class="nav-links">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#offerings">Showcase</a>
+      <a href="#story">About</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+    <button class="nav-btn" onclick="openModal('Listen Now')">Listen Now</button>
+  </nav>
+
+  <header class="hero">
+    <img src="https://images.unsplash.com/photo-1474821792123-fa67193d18a5?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Ink &amp; Margin" class="hero-img" />
+    <div class="hero-vignette"></div>
+    <div class="hero-inner">
+      <div class="pill-eyebrow"><span class="dot"></span>Poetry Zine · Lucknow · Est. 2023</div>
+      <h1>Ink &amp; Margin: New episodes every Thursday from founders and makers.</h1>
+      <p>Founded in 2023, Ink &amp; Margin brings disciplined poetry zine craft to Lucknow — built for people who value clarity over clutter.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="openModal('Listen Now')">Listen Now</button>
+        <a href="#offerings" class="btn-ghost">Explore Showcase</a>
+      </div>
+    </div>
+    <div class="scroll-cue">Scroll ↓</div>
+  </header>
+
+  <section class="metrics-band">
+    <div class="wrap metrics-grid">
+    <div class="m-item reveal" style="--d:0ms">
+      <strong>49+</strong>
+      <span>Subscribers</span>
+    </div>
+    <div class="m-item reveal" style="--d:60ms">
+      <strong>4.9/5</strong>
+      <span>Issues / Eps</span>
+    </div>
+    <div class="m-item reveal" style="--d:120ms">
+      <strong>Edition 06</strong>
+      <span>Open Rate</span>
+    </div></div>
+  </section>
+
+  <section id="philosophy" class="manifesto-sec">
+    <div class="wrap manifesto-grid">
+      <div class="eyebrow reveal">01 · Philosophy</div>
+      <p class="manifesto-text reveal">At Ink &amp; Margin, we believe poetry zine should feel calm, intentional, and unmistakably yours. Every interaction in our Lucknow space is shaped around long-term trust rather than quick shortcuts.</p>
+    </div>
+  </section>
+
+  <section id="offerings" class="work-sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow">02 · Studio #389 · Media, Podcasts &amp; Creators</div>
+          <h2>Featured Showcase</h2>
+        </div>
+        <button class="btn-primary" onclick="openModal('Full Catalog')">Request Details</button>
+      </div>
+      <div class="work-grid">
+    <article class="work-card reveal" style="--d:0ms">
+      <div class="work-img-wrap">
+        <img src="https://images.unsplash.com/photo-1441205188609-b875e92a9807?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Ink Weekly Editorial Issue" loading="lazy" />
+        <span class="work-num">01</span>
+        <span class="work-price">Free</span>
+      </div>
+      <div class="work-body">
+        <h3>Ink Weekly Editorial Issue</h3>
+        <p>Deeply reported essays and interviews delivered every Sunday morning. Curated specifically for poetry zine clients in Lucknow.</p>
+        <button class="text-cta" onclick="openModal('Ink Weekly Editorial Issue')">Reserve / Inquire <span>→</span></button>
+      </div>
+    </article>
+    <article class="work-card reveal" style="--d:70ms">
+      <div class="work-img-wrap">
+        <img src="https://images.unsplash.com/photo-1414497370617-1d23dd92ab2d?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Subscriber Archive" loading="lazy" />
+        <span class="work-num">02</span>
+        <span class="work-price">₹299/mo</span>
+      </div>
+      <div class="work-body">
+        <h3>Subscriber Archive</h3>
+        <p>Full searchable catalog of 400+ episodes, transcripts, and notes. Curated specifically for poetry zine clients in Lucknow.</p>
+        <button class="text-cta" onclick="openModal('Subscriber Archive')">Reserve / Inquire <span>→</span></button>
+      </div>
+    </article>
+    <article class="work-card reveal" style="--d:140ms">
+      <div class="work-img-wrap">
+        <img src="https://images.unsplash.com/photo-1553748024-d1b27fb3f960?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Live Listening Rooms" loading="lazy" />
+        <span class="work-num">03</span>
+        <span class="work-price">Members</span>
+      </div>
+      <div class="work-body">
+        <h3>Live Listening Rooms</h3>
+        <p>Monthly Q&amp;A salons with guests, editors, and fellow readers. Curated specifically for poetry zine clients in Lucknow.</p>
+        <button class="text-cta" onclick="openModal('Live Listening Rooms')">Reserve / Inquire <span>→</span></button>
+      </div>
+    </article>
+    <article class="work-card reveal" style="--d:210ms">
+      <div class="work-img-wrap">
+        <img src="https://images.unsplash.com/photo-1556290160-d006087340ac?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Brand Sponsorships" loading="lazy" />
+        <span class="work-num">04</span>
+        <span class="work-price">Media Kit</span>
+      </div>
+      <div class="work-body">
+        <h3>Brand Sponsorships</h3>
+        <p>High-trust placements read directly by our hosts with real metrics. Curated specifically for poetry zine clients in Lucknow.</p>
+        <button class="text-cta" onclick="openModal('Brand Sponsorships')">Reserve / Inquire <span>→</span></button>
+      </div>
+    </article></div>
+    </div>
+  </section>
+
+  <section id="story" class="story-sec">
+    <div class="wrap story-grid">
+      <div class="story-media reveal">
+        <img src="https://images.unsplash.com/photo-1590129630934-60364dff5738?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Ink &amp; Margin studio" loading="lazy" />
+      </div>
+      <div class="story-copy reveal">
+        <div class="eyebrow">03 · The Space · Lucknow</div>
+        <h2>Rooted in Lucknow since 2023.</h2>
+        <p>Operating from 151 CG Road in Lucknow since 2023, our team keeps schedules small and standards high so every client receives unhurried attention from start to finish.</p>
+        <ul class="info-rows">
+          <li><span>Location</span><strong>151 CG Road, Lucknow</strong></li>
+          <li><span>Telephone</span><strong>+91 98202 40092</strong></li>
+          <li><span>Email</span><strong>hello@inkmargin.in</strong></li>
+          <li><span>Hours</span><strong>Open Daily · 9:30 AM – 9:00 PM</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="quote-sec">
+    <div class="wrap reveal">
+      <div class="eyebrow" style="margin-bottom:20px">04 · Verified Voice</div>
+      <blockquote>&ldquo;Smartest conversations happening in the ecosystem right now. (Ink &amp; Margin, Lucknow.)&rdquo;</blockquote>
+      <div class="quote-author">Siddharth Iyer</div>
+      <div class="quote-role">Listener · Lucknow</div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div class="cta-box reveal">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px">Start Today</div>
+          <h2>Ready to experience Ink &amp; Margin?</h2>
+        </div>
+        <button class="btn-primary" onclick="openModal('Listen Now')">Listen Now</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span class="disp" style="font-size:18px;color:var(--text)">Ink &amp; Margin</span>
+      <span>151 CG Road, Lucknow</span>
+      <span>© 2026 Ink &amp; Margin · Flagship #389</span>
+    </div>
+  </footer>
 
   <div class="modal" id="inqModal" onclick="closeModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="m-tag">Listen Now</div>
-      <h3 class="m-title">Ink &amp; Margin</h3>
-      <p class="m-sub">151 CG Road, Lucknow · +91 98202 40092</p>
-      <form onsubmit="event.preventDefault();this.innerHTML='<p style=padding:20px 0;color:var(--accent)>Request noted! Connect your email or WhatsApp endpoint.</p>';">
-        <input required type="text" placeholder="Your name" />
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="eyebrow" id="inqTopic">Listen Now</div>
+      <h3 style="font-size:30px;margin-top:6px">Ink &amp; Margin</h3>
+      <p style="font-size:12px;color:#a1a1aa;margin-top:4px">151 CG Road, Lucknow · +91 98202 40092</p>
+      <form onsubmit="event.preventDefault();this.innerHTML='<p style=padding:24px 0;color:var(--accent);font-weight:600>✓ Request received. Connect your email or WhatsApp link to receive live inquiries.</p>';">
+        <input required type="text" placeholder="Your full name" />
         <input required type="tel" placeholder="Phone / WhatsApp number" />
-        <button class="m-btn" type="submit">Send Request</button>
+        <textarea rows="2" placeholder="Optional note or preferred time"></textarea>
+        <button class="modal-submit" type="submit">Send Request</button>
       </form>
-      <button onclick="closeModal()" class="m-close">Close</button>
     </div>
   </div>
-  <script>function openModal(){document.getElementById('inqModal').classList.add('open')}function closeModal(){document.getElementById('inqModal').classList.remove('open')}</script></body></html>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const prog = document.getElementById('prog');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    }, { passive: true });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    function openModal(topic){
+      if (topic) document.getElementById('inqTopic').textContent = topic;
+      document.getElementById('inqModal').classList.add('open');
+    }
+    function closeModal(){ document.getElementById('inqModal').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
