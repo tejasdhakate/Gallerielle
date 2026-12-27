@@ -2072,18 +2072,12 @@
       if (label) label.textContent = `Page ${premiumPage} / ${totalPages}`;
       strip.innerHTML = slice.map(p => {
         const bgHtml = p.img
-          ? `<img src="${p.img}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.78;display:block;transition:transform 0.6s cubic-bezier(0.23,1,0.32,1);" />`
+          ? `<img src="${p.img}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s cubic-bezier(0.23,1,0.32,1);" />`
           : `<div style="width:100%;height:100%;background:radial-gradient(circle at ${22 + ((p.id * 17) % 60)}% ${18 + ((p.id * 29) % 64)}%, ${p.accent}4a 0%, transparent 62%), linear-gradient(135deg,#0e0d0c,#191714);"></div>`;
         return `
         <article class="shot-card" style="min-width:305px;max-width:305px;flex-shrink:0;">
           <div class="shot-frame" onclick="openPremiumPreview(${p.id})" style="position:relative;aspect-ratio:16/10;cursor:pointer;background:#0b0a09;overflow:hidden;">
             ${bgHtml}
-            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(11,10,9,0.94) 8%,rgba(11,10,9,0.3) 60%,rgba(11,10,9,0.5) 100%);pointer-events:none;"></div>
-            <div style="position:absolute;top:10px;right:12px;font-family:var(--font-mono);font-size:10px;color:rgba(243,240,232,0.75);z-index:2;">#${p.num}</div>
-            <div style="position:absolute;left:14px;right:14px;bottom:12px;z-index:2;color:#f3f0e8;">
-              <div style="font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:${p.accent};margin-bottom:4px;">${p.tag} · ${p.category}</div>
-              <div style="font-family:var(--font-fancy);font-size:16px;line-height:1.15;">${p.headline}</div>
-            </div>
           </div>
           <div class="shot-meta">
             <div class="author-left" onclick="openPremiumPreview(${p.id})" style="cursor:pointer;">
