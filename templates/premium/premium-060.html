@@ -2,424 +2,432 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TeamOrbit HR — People Platform · Delhi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TeamOrbit HR — People Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root{
       --bg:#070B14;
       --surface:#101726;
-      --text:#ECF1FA;
+      --ink:#ECF1FA;
       --muted:#8B98B0;
       --accent:#4F8CFF;
-      --accent-text:#FFFFFF;
+      --accent-ink:#FFFFFF;
       --border:rgba(236,241,250,0.11);
-      --radius:8px;
-      --btn-r:999px;
-      --ease:cubic-bezier(0.22,1,0.36,1);
     }
     *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{
-      background:var(--bg);color:var(--text);
-      font-family:'Manrope',system-ui,sans-serif;
-      line-height:1.58;overflow-x:hidden;-webkit-font-smoothing:antialiased;
-    }
-    h1,h2,h3,blockquote,.disp{
-      font-family:'Archivo Black',Georgia,serif;
-      font-weight:800;
-      letter-spacing:-0.02em;
-    }
-    .wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+    html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:none}
+    #stage{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+    #track{position:absolute;inset:0 auto auto 0;width:100%;will-change:transform}
+    .sec{position:relative;width:100%;height:100lvh;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:28px clamp(22px,5vw,64px) clamp(26px,5vh,52px)}
 
-    /* Scroll progress bar */
-    #prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:100;transition:width 0.1s linear}
+    /* Persistent thin chrome */
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(22px,5vw,64px);pointer-events:none}
+    .topbar>*{pointer-events:auto}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:0.06em;text-transform:uppercase}
+    .brand-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+    .nav{display:flex;gap:24px}
+    .nav button{background:none;border:0;color:var(--ink);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;opacity:0.78;transition:opacity 0.2s,color 0.2s}
+    .nav button:hover,.nav button.active{opacity:1;color:var(--accent)}
 
-    /* Floating glass navbar */
-    nav{
-      position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;
-      width:min(1304px,calc(100% - 32px));
-      display:flex;align-items:center;justify-content:space-between;gap:16px;
-      padding:12px 22px;border-radius:999px;
-      background:rgba(12,12,15,0.52);backdrop-filter:blur(18px) saturate(140%);
-      -webkit-backdrop-filter:blur(18px) saturate(140%);
-      border:1px solid rgba(255,255,255,0.12);color:#f6f4ef;
-      transition:background 0.3s ease,box-shadow 0.3s ease;
-    }
-    nav.scrolled{background:rgba(12,12,15,0.88);box-shadow:0 16px 40px rgba(0,0,0,0.45)}
-    .brand{font-family:'Archivo Black',serif;font-size:19px;font-style:normal;color:#f6f4ef;text-decoration:none;letter-spacing:0.04em;white-space:nowrap}
-    .nav-links{display:flex;gap:26px}
-    .nav-links a{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(246,244,239,0.78);text-decoration:none;transition:color 0.2s}
-    .nav-links a:hover{color:var(--accent)}
-    .nav-btn{
-      background:var(--accent);color:var(--accent-text);border:0;
-      padding:9px 20px;border-radius:var(--btn-r);
-      font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;
-      transition:transform 0.25s var(--ease),opacity 0.2s;white-space:nowrap;
-    }
-    .nav-btn:hover{transform:translateY(-1px);opacity:0.92}
+    /* Right side snap dots */
+    .dots{position:fixed;right:clamp(12px,2vw,28px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px}
+    .dots button{width:8px;height:8px;border-radius:50%;border:1px solid var(--ink);background:transparent;opacity:0.45;cursor:pointer;transition:all 0.25s}
+    .dots button.active{background:var(--accent);border-color:var(--accent);opacity:1;transform:scale(1.35)}
 
-    /* Full-bleed Flagship Hero */
-    .hero{
-      position:relative;min-height:100vh;display:flex;align-items:flex-end;
-      overflow:hidden;background:#0a0a0c;color:#f6f4ef;
-    }
-    .hero-img{
-      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-      transform:scale(1.04);transition:transform 1.4s var(--ease);
-    }
-    .hero-vignette{
-      position:absolute;inset:0;
-      background:
-        linear-gradient(to top,rgba(10,10,12,0.88) 0%,rgba(10,10,12,0.38) 52%,rgba(10,10,12,0.58) 100%),
-        linear-gradient(to right,rgba(10,10,12,0.82) 0%,rgba(10,10,12,0.22) 60%,transparent 100%);
-    }
-    .hero-inner{position:relative;z-index:2;width:100%;max-width:1360px;margin:0 auto;padding:150px 28px 72px}
-    .pill-eyebrow{
-      display:inline-flex;align-items:center;gap:8px;
-      padding:6px 14px;border-radius:999px;
-      border:1px solid rgba(255,255,255,0.22);background:rgba(10,10,12,0.42);backdrop-filter:blur(8px);
-      font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#f6f4ef;margin-bottom:22px;
-    }
-    .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
-    .hero h1{
-      font-size:clamp(3rem,7vw,6.1rem);line-height:0.96;max-width:960px;
-      text-transform:uppercase;
-    }
-    .hero p{
-      margin-top:22px;max-width:520px;font-size:15px;line-height:1.65;
-      color:rgba(246,244,239,0.82);
-    }
-    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:32px}
-    .btn-primary{
-      background:var(--accent);color:var(--accent-text);border:0;
-      padding:14px 30px;border-radius:var(--btn-r);
-      font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;
-      cursor:pointer;text-decoration:none;transition:transform 0.3s var(--ease);
-    }
-    .btn-primary:hover{transform:translateY(-2px)}
-    .btn-ghost{
-      border:1px solid rgba(246,244,239,0.34);background:rgba(10,10,12,0.28);backdrop-filter:blur(8px);
-      color:#f6f4ef;padding:14px 28px;border-radius:var(--btn-r);
-      font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;
-      transition:border-color 0.25s ease,background 0.25s ease;
-    }
-    .btn-ghost:hover{border-color:var(--accent);background:rgba(10,10,12,0.55)}
-    .scroll-cue{
-      position:absolute;right:32px;bottom:32px;z-index:2;
-      font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(246,244,239,0.68);
-      display:flex;align-items:center;gap:8px;
-    }
+    /* Top progress line */
+    #prog{position:fixed;top:0;left:0;height:2.5px;width:0;background:var(--accent);z-index:50;transition:width 0.35s ease}
 
-    /* Metrics Band */
-    .metrics-band{
-      background:var(--surface);border-bottom:1px solid var(--border);
-      padding:44px 0;
-    }
-    .metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
-    .m-item{padding:12px 24px;border-left:2px solid var(--accent)}
-    .m-item strong{display:block;font-family:'Archivo Black',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1;color:var(--text)}
-    .m-item span{display:block;margin-top:6px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)}
+    /* Giant strip-masked words */
+    .giant-wrap{position:relative;overflow:visible;margin-top:auto;margin-bottom:clamp(10px,2vh,24px);z-index:3;pointer-events:none}
+    .giant{position:relative;font-family:'Archivo Black',sans-serif;font-weight:800;font-size:clamp(4.4rem,16.5vw,13.5rem);line-height:0.9;letter-spacing:-0.045em;color:var(--ink);white-space:nowrap;display:inline-block;will-change:transform}
+    .giant .ghost{visibility:hidden;display:inline-block}
+    .giant .strip{position:absolute;top:0;height:105%;overflow:hidden}
+    .giant .strip span{position:absolute;top:0;white-space:nowrap;will-change:transform}
 
-    /* Manifesto */
-    .manifesto-sec{padding:108px 0;border-bottom:1px solid var(--border)}
-    .manifesto-grid{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:start}
-    .eyebrow{color:var(--accent);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:600}
-    .manifesto-text{font-family:'Archivo Black',serif;font-size:clamp(1.9rem,3.8vw,3.3rem);line-height:1.18;color:var(--text)}
+    /* Hero Parallax Visuals */
+    .hero-visual{position:absolute;top:12%;right:clamp(22px,6vw,76px);width:min(40vw,460px);aspect-ratio:4/5;z-index:2;border:1px solid var(--border);overflow:hidden;background:var(--surface);will-change:transform,translate;box-shadow:0 30px 70px rgba(0,0,0,0.28)}
+    .hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero-visual-2{position:absolute;top:24%;right:clamp(140px,28vw,340px);width:min(22vw,240px);aspect-ratio:3/4;z-index:1;border:1px solid var(--border);overflow:hidden;background:var(--surface);will-change:transform,translate;box-shadow:0 24px 54px rgba(0,0,0,0.22);opacity:0.94}
+    .hero-visual-2 img{width:100%;height:100%;object-fit:cover;display:block}
 
-    /* Multi-Image Flagship Offerings Showcase */
-    .work-sec{padding:104px 0;background:var(--surface);border-bottom:1px solid var(--border)}
-    .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:48px}
-    .sec-head h2{font-size:clamp(2.2rem,4.5vw,3.8rem);line-height:1.05;margin-top:8px}
-    .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-    .work-card{
-      background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);
-      overflow:hidden;display:flex;flex-direction:column;
-      transition:transform 0.45s var(--ease),border-color 0.3s ease,box-shadow 0.45s var(--ease);
-    }
-    .work-card:hover{
-      transform:translateY(-6px);
-      border-color:color-mix(in srgb,var(--accent) 55%,var(--border));
-      box-shadow:0 28px 60px rgba(0,0,0,0.22);
-    }
-    .work-img-wrap{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0a09}
-    .work-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.8s var(--ease)}
-    .work-card:hover .work-img-wrap img{transform:scale(1.06)}
-    .work-num{
-      position:absolute;top:14px;left:14px;
-      padding:4px 10px;border-radius:999px;
-      background:rgba(10,10,12,0.68);backdrop-filter:blur(8px);
-      color:#fff;font-size:10px;letter-spacing:0.14em;font-weight:600;
-    }
-    .work-price{
-      position:absolute;bottom:14px;right:14px;
-      padding:5px 12px;border-radius:999px;
-      background:var(--accent);color:var(--accent-text);
-      font-size:11px;font-weight:700;letter-spacing:0.08em;
-    }
-    .work-body{padding:28px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
-    .work-body h3{font-size:26px;margin-bottom:8px}
-    .work-body p{color:var(--muted);font-size:14px;line-height:1.6}
-    .text-cta{
-      margin-top:20px;align-self:flex-start;background:none;border:0;
-      color:var(--accent);font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
-      cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:0;
-    }
-    .text-cta span{transition:transform 0.25s var(--ease)}
-    .text-cta:hover span{transform:translateX(4px)}
+    .intro-hide{opacity:0}
+    html.reduced .intro-hide{opacity:1!important}
 
-    /* Split Editorial Story Band */
-    .story-sec{padding:108px 0;border-bottom:1px solid var(--border)}
-    .story-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center}
-    .story-media{position:relative;aspect-ratio:4/4.3;overflow:hidden;border-radius:var(--radius);background:var(--surface)}
-    .story-media img{width:100%;height:100%;object-fit:cover;display:block}
-    .story-copy h2{font-size:clamp(2.2rem,4.2vw,3.6rem);line-height:1.06;margin-top:12px}
-    .story-copy p{margin-top:18px;color:var(--muted);font-size:15px;line-height:1.7}
-    .info-rows{list-style:none;margin-top:28px;border-top:1px solid var(--border)}
-    .info-rows li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}
-    .info-rows li span{color:var(--muted)}
-    .info-rows li strong{font-weight:600;text-align:right}
+    .hero-meta{position:relative;z-index:4;display:flex;align-items:flex-end;gap:36px;max-width:560px;flex-wrap:wrap}
+    .price-tag{font-size:28px;font-weight:700;letter-spacing:-0.02em;line-height:1}
+    .price-tag sup{font-size:0.5em;vertical-align:top;margin-right:2px;color:var(--accent)}
+    .hero-copy{font-size:15px;line-height:1.55;color:var(--muted);max-width:340px}
 
-    /* Testimonial Band */
-    .quote-sec{padding:104px 0;background:var(--surface);border-bottom:1px solid var(--border);text-align:center}
-    .quote-sec blockquote{font-size:clamp(1.8rem,3.6vw,3.1rem);font-style:italic;line-height:1.25;max-width:900px;margin:0 auto}
-    .quote-author{margin-top:26px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase}
-    .quote-role{margin-top:4px;font-size:12px;color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-width:176px;height:46px;padding:0 18px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background 0.25s,color 0.25s}
+    .btn:hover{background:var(--ink);color:var(--bg)}
 
-    /* Final CTA + Footer */
-    .cta-band{padding:92px 0;border-bottom:1px solid var(--border)}
-    .cta-box{
-      display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px;
-      padding:48px;border-radius:var(--radius);
-      background:linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--accent) 14%,var(--surface)));
-      border:1px solid color-mix(in srgb,var(--accent) 32%,var(--border));
-    }
-    .cta-box h2{font-size:clamp(2rem,3.8vw,3.2rem);line-height:1.08;max-width:600px}
-    footer{padding:44px 0;font-size:12px;color:var(--muted)}
-    .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+    /* Section 2: Concept Split */
+    .concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:68px;flex:1;min-height:0}
+    .concept-img{position:relative;height:min(52vh,460px);overflow:hidden;border:1px solid var(--border);background:var(--surface)}
+    .concept-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .concept-copy{display:flex;flex-direction:column;gap:18px;max-width:480px}
+    .eyebrow{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+    .concept-copy p{font-size:clamp(15px,1.4vw,18px);line-height:1.6;color:var(--ink)}
 
-    /* Reveal animation */
-    .reveal{opacity:0;transform:translateY(26px);transition:opacity 0.75s var(--ease),transform 0.75s var(--ease);transition-delay:var(--d,0ms)}
-    .reveal.in{opacity:1;transform:none}
+    /* Section 3: Showcase Grid + Animated Specs */
+    .showcase-wrap{margin-top:68px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px}
+    .work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .w-card{border:1px solid var(--border);background:var(--surface);overflow:hidden;cursor:pointer;transition:transform 0.35s,border-color 0.3s}
+    .w-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+    .w-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+    .w-card-b{padding:14px}
+    .w-card-b strong{display:block;font-size:15px;font-weight:700}
+    .w-card-b span{font-size:12px;color:var(--accent);font-weight:600}
 
-    /* Inquiry Modal */
-    .modal{position:fixed;inset:0;z-index:90;background:rgba(10,10,12,0.82);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:20px}
+    .spec-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding-top:18px;border-top:1px solid var(--border)}
+    .bullet{font-size:12px;line-height:1.4;color:var(--muted);padding-left:14px;position:relative;opacity:0}
+    .bullet::before{content:'';position:absolute;left:0;top:0.55em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+    html.reduced .bullet{opacity:1}
+
+    /* Section 4: Preorder / Reserve */
+    .pre-top{margin-top:78px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px}
+    .pre-head{font-size:clamp(2rem,4.6vw,3.6rem);font-weight:700;letter-spacing:-0.03em;line-height:1.05}
+    .pre-info{font-size:13px;color:var(--muted);line-height:1.7}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;z-index:80;background:rgba(10,10,12,0.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
     .modal.open{display:flex}
-    .modal-box{background:#141210;color:#f3f0e8;border:1px solid rgba(243,240,232,0.16);border-radius:16px;padding:34px;width:min(440px,100%);position:relative}
-    .modal-close{position:absolute;top:16px;right:18px;background:none;border:0;color:#a1a1aa;font-size:20px;cursor:pointer}
-    .modal-box input,.modal-box textarea{width:100%;margin-top:10px;padding:12px 14px;border-radius:10px;background:#0b0a09;border:1px solid rgba(243,240,232,0.16);color:#f3f0e8;font-size:14px;font-family:inherit}
-    .modal-submit{width:100%;margin-top:14px;height:46px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-text);font-weight:700;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer}
+    .modal-box{background:var(--surface);color:var(--ink);border:1px solid var(--border);padding:32px;width:min(420px,100%)}
+    .modal-box input{width:100%;height:44px;margin-top:10px;padding:0 12px;background:var(--bg);border:1px solid var(--border);color:var(--ink);font-size:14px}
 
-    @media(max-width:960px){
-      .nav-links{display:none}
-      .manifesto-grid,.story-grid,.work-grid,.metrics-grid{grid-template-columns:1fr}
-      .cta-box{padding:32px}
-      .scroll-cue{display:none}
-    }
-    @media(prefers-reduced-motion:reduce){
-      .reveal{opacity:1;transform:none;transition:none}
-      .hero-img,.work-card,.work-img-wrap img{transition:none}
+    @media(max-width:900px){
+      .nav{display:none}
+      .hero-visual{right:20px;top:14%;width:52vw;aspect-ratio:4/5}
+      .hero-visual-2{display:none}
+      .concept-grid{grid-template-columns:1fr;gap:18px;margin-top:58px}
+      .concept-img{height:28vh}
+      .work-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+      .spec-strip{grid-template-columns:repeat(2,1fr);gap:10px}
+      .giant{font-size:clamp(3.2rem,20vw,5.6rem)}
     }
   </style>
 </head>
 <body>
   <div id="prog"></div>
-
-  <nav id="nav">
-    <a href="#" class="brand">TeamOrbit HR</a>
-    <div class="nav-links">
-      <a href="#philosophy">Philosophy</a>
-      <a href="#offerings">Showcase</a>
-      <a href="#story">About</a>
-      <a href="#reviews">Reviews</a>
-    </div>
-    <button class="nav-btn" onclick="openModal('Start Free Trial')">Start Free Trial</button>
-  </nav>
-
-  <header class="hero">
-    <img src="https://images.unsplash.com/photo-1497090446569-2ef01f0b2fc1?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="TeamOrbit HR" class="hero-img" />
-    <div class="hero-vignette"></div>
-    <div class="hero-inner">
-      <div class="pill-eyebrow"><span class="dot"></span>People Platform · Delhi · Est. 2008</div>
-      <h1>Ship reliable infrastructure without the ops drag.</h1>
-      <p>Founded in 2008, TeamOrbit HR brings disciplined people platform craft to Delhi — built for people who value clarity over clutter.</p>
-      <div class="hero-actions">
-        <button class="btn-primary" onclick="openModal('Start Free Trial')">Start Free Trial</button>
-        <a href="#offerings" class="btn-ghost">Explore Showcase</a>
-      </div>
-    </div>
-    <div class="scroll-cue">Scroll ↓</div>
+  <header class="topbar">
+    <a href="#" class="brand intro-hide" onclick="event.preventDefault();jumpTo(0)"><span class="brand-dot"></span>TeamOrbit HR</a>
+    <nav class="nav intro-hide">
+      <button onclick="jumpTo(1)" data-nav="1">Concept</button>
+      <button onclick="jumpTo(2)" data-nav="2">Showcase</button>
+      <button onclick="jumpTo(3)" data-nav="3">Reserve</button>
+    </nav>
+    <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)" class="intro-hide">#060</div>
   </header>
 
-  <section class="metrics-band">
-    <div class="wrap metrics-grid">
-    <div class="m-item reveal" style="--d:0ms">
-      <strong>14+</strong>
-      <span>Uptime SLA</span>
-    </div>
-    <div class="m-item reveal" style="--d:60ms">
-      <strong>4.7/5</strong>
-      <span>API Latency</span>
-    </div>
-    <div class="m-item reveal" style="--d:120ms">
-      <strong>Edition 13</strong>
-      <span>Teams Live</span>
-    </div></div>
-  </section>
+  <div class="dots" aria-label="Section navigation">
+    <button class="active" onclick="jumpTo(0)" aria-label="Hero"></button>
+    <button onclick="jumpTo(1)" aria-label="Concept"></button>
+    <button onclick="jumpTo(2)" aria-label="Showcase"></button>
+    <button onclick="jumpTo(3)" aria-label="Reserve"></button>
+  </div>
 
-  <section id="philosophy" class="manifesto-sec">
-    <div class="wrap manifesto-grid">
-      <div class="eyebrow reveal">01 · Philosophy</div>
-      <p class="manifesto-text reveal">At TeamOrbit HR, we believe people platform should feel calm, intentional, and unmistakably yours. Every interaction in our Delhi space is shaped around long-term trust rather than quick shortcuts.</p>
-    </div>
-  </section>
+  <div id="stage">
+    <div id="track">
+      <!-- SECTION 0: HERO -->
+      <section class="sec" id="s0">
+        <div class="hero-visual-2 intro-hide" id="HV2"><img src="https://images.unsplash.com/photo-1536132287970-32f929e94910?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="TeamOrbit HR detail" /></div>
+        <div class="hero-visual intro-hide" id="HV1"><img src="https://images.unsplash.com/photo-1497090446569-2ef01f0b2fc1?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="TeamOrbit HR" /></div>
 
-  <section id="offerings" class="work-sec">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <div class="eyebrow">02 · Studio #060 · Tech &amp; SaaS</div>
-          <h2>Featured Showcase</h2>
+        <div class="giant-wrap" style="margin-top:auto">
+          <div class="giant" id="w0">teamorbit</div>
         </div>
-        <button class="btn-primary" onclick="openModal('Full Catalog')">Request Details</button>
-      </div>
-      <div class="work-grid">
-    <article class="work-card reveal" style="--d:0ms">
-      <div class="work-img-wrap">
-        <img src="https://images.unsplash.com/photo-1482341232961-3e5973a98e7b?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="TeamOrbit Production API &amp; SDKs" loading="lazy" />
-        <span class="work-num">01</span>
-        <span class="work-price">Free tier</span>
-      </div>
-      <div class="work-body">
-        <h3>TeamOrbit Production API &amp; SDKs</h3>
-        <p>Type-safe TypeScript, Python, and Go clients with 99.99% uptime SLA. Curated specifically for people platform clients in Delhi.</p>
-        <button class="text-cta" onclick="openModal('TeamOrbit Production API &amp; SDKs')">Reserve / Inquire <span>→</span></button>
-      </div>
-    </article>
-    <article class="work-card reveal" style="--d:70ms">
-      <div class="work-img-wrap">
-        <img src="https://images.unsplash.com/photo-1536132287970-32f929e94910?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Real-Time Telemetry" loading="lazy" />
-        <span class="work-num">02</span>
-        <span class="work-price">Pro</span>
-      </div>
-      <div class="work-body">
-        <h3>Real-Time Telemetry</h3>
-        <p>Live traces, audit logs, and anomaly alerts across every region. Curated specifically for people platform clients in Delhi.</p>
-        <button class="text-cta" onclick="openModal('Real-Time Telemetry')">Reserve / Inquire <span>→</span></button>
-      </div>
-    </article>
-    <article class="work-card reveal" style="--d:140ms">
-      <div class="work-img-wrap">
-        <img src="https://images.unsplash.com/photo-1465283659422-d7cb480d20e0?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="SOC 2 Type II Security" loading="lazy" />
-        <span class="work-num">03</span>
-        <span class="work-price">Enterprise</span>
-      </div>
-      <div class="work-body">
-        <h3>SOC 2 Type II Security</h3>
-        <p>End-to-end encryption, SSO/SAML, and granular RBAC permissions. Curated specifically for people platform clients in Delhi.</p>
-        <button class="text-cta" onclick="openModal('SOC 2 Type II Security')">Reserve / Inquire <span>→</span></button>
-      </div>
-    </article>
-    <article class="work-card reveal" style="--d:210ms">
-      <div class="work-img-wrap">
-        <img src="https://images.unsplash.com/photo-1503410191579-3a48e52c9c3e?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Instant Migration" loading="lazy" />
-        <span class="work-num">04</span>
-        <span class="work-price">Included</span>
-      </div>
-      <div class="work-body">
-        <h3>Instant Migration</h3>
-        <p>Drop-in webhooks and CLI importers to switch stacks in under an hour. Curated specifically for people platform clients in Delhi.</p>
-        <button class="text-cta" onclick="openModal('Instant Migration')">Reserve / Inquire <span>→</span></button>
-      </div>
-    </article></div>
-    </div>
-  </section>
 
-  <section id="story" class="story-sec">
-    <div class="wrap story-grid">
-      <div class="story-media reveal">
-        <img src="https://images.unsplash.com/photo-1568405414032-921a79a8a845?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="TeamOrbit HR studio" loading="lazy" />
-      </div>
-      <div class="story-copy reveal">
-        <div class="eyebrow">03 · The Space · Delhi</div>
-        <h2>Rooted in Delhi since 2008.</h2>
-        <p>Operating from 132 Lavelle Road in Delhi since 2008, our team keeps schedules small and standards high so every client receives unhurried attention from start to finish.</p>
-        <ul class="info-rows">
-          <li><span>Location</span><strong>132 Lavelle Road, Delhi</strong></li>
-          <li><span>Telephone</span><strong>+91 98205 38092</strong></li>
-          <li><span>Email</span><strong>hello@teamorbithr.in</strong></li>
-          <li><span>Hours</span><strong>Open Daily · 9:30 AM – 9:00 PM</strong></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="reviews" class="quote-sec">
-    <div class="wrap reveal">
-      <div class="eyebrow" style="margin-bottom:20px">04 · Verified Voice</div>
-      <blockquote>&ldquo;Cleanest API docs we have integrated all year. (TeamOrbit HR, Delhi.)&rdquo;</blockquote>
-      <div class="quote-author">Nisha Verma</div>
-      <div class="quote-role">Staff Engineer · Delhi</div>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div class="wrap">
-      <div class="cta-box reveal">
-        <div>
-          <div class="eyebrow" style="margin-bottom:10px">Start Today</div>
-          <h2>Ready to experience TeamOrbit HR?</h2>
+        <div class="hero-meta intro-hide" id="heroMeta">
+          <div class="price-tag"><sup>₹</sup>390</div>
+          <p class="hero-copy">Founded in 2008, TeamOrbit HR brings disciplined people platform craft to Delhi — built for people who value clarity over clutter.</p>
+          <button class="btn" onclick="openModal()"><span>Start Free Trial</span><span>→</span></button>
         </div>
-        <button class="btn-primary" onclick="openModal('Start Free Trial')">Start Free Trial</button>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <footer>
-    <div class="wrap foot-row">
-      <span class="disp" style="font-size:18px;color:var(--text)">TeamOrbit HR</span>
-      <span>132 Lavelle Road, Delhi</span>
-      <span>© 2026 TeamOrbit HR · Flagship #060</span>
+      <!-- SECTION 1: CONCEPT -->
+      <section class="sec" id="s1">
+        <div class="concept-grid">
+          <div class="concept-img"><img src="https://images.unsplash.com/photo-1568405414032-921a79a8a845?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="TeamOrbit HR concept" loading="lazy" /></div>
+          <div class="concept-copy">
+            <div class="eyebrow">People Platform · Delhi · Est. 2008</div>
+            <p>At TeamOrbit HR, we believe people platform should feel calm, intentional, and unmistakably yours. Every interaction in our Delhi space is shaped around long-term trust rather than quick shortcuts.</p>
+            <p style="color:var(--muted)">Operating from 132 Lavelle Road in Delhi since 2008, our team keeps schedules small and standards high so every client receives unhurried attention from start to finish.</p>
+          </div>
+        </div>
+        <div class="giant-wrap" style="margin-top:16px">
+          <div class="giant" id="w1">tech</div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: SHOWCASE & STAGGERED SPECS -->
+      <section class="sec" id="s2">
+        <div class="showcase-wrap">
+          <div class="eyebrow">Studio #060 · Tech &amp; SaaS · Curated Offerings</div>
+          <div class="work-grid">
+            
+              <div class="w-card" onclick="openModal()">
+                <img src="https://images.unsplash.com/photo-1482341232961-3e5973a98e7b?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="TeamOrbit Production API &amp; SDKs" loading="lazy" />
+                <div class="w-card-b"><strong>TeamOrbit Production API &amp; SDKs</strong><span>Free tier</span></div>
+              </div>
+              <div class="w-card" onclick="openModal()">
+                <img src="https://images.unsplash.com/photo-1536132287970-32f929e94910?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Real-Time Telemetry" loading="lazy" />
+                <div class="w-card-b"><strong>Real-Time Telemetry</strong><span>Pro</span></div>
+              </div>
+              <div class="w-card" onclick="openModal()">
+                <img src="https://images.unsplash.com/photo-1465283659422-d7cb480d20e0?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="SOC 2 Type II Security" loading="lazy" />
+                <div class="w-card-b"><strong>SOC 2 Type II Security</strong><span>Enterprise</span></div>
+              </div>
+              <div class="w-card" onclick="openModal()">
+                <img src="https://images.unsplash.com/photo-1503410191579-3a48e52c9c3e?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Instant Migration" loading="lazy" />
+                <div class="w-card-b"><strong>Instant Migration</strong><span>Included</span></div>
+              </div>
+          </div>
+          <div class="spec-strip">
+            <div class="bullet" id="b1"><strong>14+</strong><br>Uptime SLA</div>
+            <div class="bullet" id="b2"><strong>4.7/5</strong><br>API Latency</div>
+            <div class="bullet" id="b3"><strong>Est. 2008</strong><br>Delhi</div>
+            <div class="bullet" id="b4"><strong>Dark Tech</strong><br>Design System</div>
+            <div class="bullet" id="b5"><strong>Verified</strong><br>Quality Spec</div>
+            <div class="bullet" id="b6"><strong>Direct</strong><br>Support Desk</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PREORDER / RESERVE -->
+      <section class="sec" id="s3">
+        <div class="pre-top">
+          <div>
+            <div class="eyebrow" style="margin-bottom:10px">Nisha Verma — &ldquo;Staff Engineer · Delhi&rdquo;</div>
+            <div class="pre-head">Start Free Trial from ₹<span id="tick">409</span></div>
+            <button class="btn" style="margin-top:22px" onclick="openModal()"><span>Start Free Trial</span><span>→</span></button>
+          </div>
+          <div class="pre-info">
+            <div><strong>TeamOrbit HR</strong></div>
+            <div>132 Lavelle Road, Delhi</div>
+            <div>+91 98205 38092 · hello@teamorbithr.in</div>
+            <div>Open Daily · 9:30 AM – 9:00 PM</div>
+          </div>
+        </div>
+        <div class="giant-wrap" style="margin-top:auto">
+          <div class="giant" id="w3">start</div>
+        </div>
+      </section>
     </div>
-  </footer>
+  </div>
 
   <div class="modal" id="inqModal" onclick="closeModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeModal()">✕</button>
-      <div class="eyebrow" id="inqTopic">Start Free Trial</div>
-      <h3 style="font-size:30px;margin-top:6px">TeamOrbit HR</h3>
-      <p style="font-size:12px;color:#a1a1aa;margin-top:4px">132 Lavelle Road, Delhi · +91 98205 38092</p>
-      <form onsubmit="event.preventDefault();this.innerHTML='<p style=padding:24px 0;color:var(--accent);font-weight:600>✓ Request received. Connect your email or WhatsApp link to receive live inquiries.</p>';">
-        <input required type="text" placeholder="Your full name" />
-        <input required type="tel" placeholder="Phone / WhatsApp number" />
-        <textarea rows="2" placeholder="Optional note or preferred time"></textarea>
-        <button class="modal-submit" type="submit">Send Request</button>
+      <div class="eyebrow">Start Free Trial</div>
+      <h3 style="font-size:26px;margin:8px 0 4px">TeamOrbit HR</h3>
+      <p style="font-size:12px;color:var(--muted)">132 Lavelle Road, Delhi · +91 98205 38092</p>
+      <form onsubmit="event.preventDefault();this.innerHTML='<p style=padding:20px 0;color:var(--accent)>Request noted!</p>';">
+        <input required type="text" placeholder="Your name" />
+        <input required type="tel" placeholder="Phone / WhatsApp" />
+        <button class="btn" style="width:100%;margin-top:14px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)" type="submit">Send Request <span>→</span></button>
       </form>
+      <button onclick="closeModal()" style="margin-top:12px;background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer">Close</button>
     </div>
   </div>
 
   <script>
-    const nav = document.getElementById('nav');
-    const prog = document.getElementById('prog');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      prog.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
-    }, { passive: true });
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) document.documentElement.classList.add('reduced');
 
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.14 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      const track = document.getElementById('track');
+      const prog = document.getElementById('prog');
+      const dotBtns = [...document.querySelectorAll('.dots button')];
+      const navBtns = [...document.querySelectorAll('.nav button')];
+      let pos = 0, idx = 0, introDone = false, lastStep = 0, pendingDir = 0, pendingTimer = null, raf = null;
+      let H = innerHeight;
+      const WORD_MAP = { 0: 'w0', 1: 'w1', 3: 'w3' };
+      const wordsMeta = {};
 
-    function openModal(topic){
-      if (topic) document.getElementById('inqTopic').textContent = topic;
-      document.getElementById('inqModal').classList.add('open');
-    }
-    function closeModal(){ document.getElementById('inqModal').classList.remove('open'); }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+      function buildStrips(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const text = el.textContent.trim();
+        el.innerHTML = '';
+        const ghost = document.createElement('span');
+        ghost.className = 'ghost'; ghost.textContent = text;
+        el.appendChild(ghost);
+        const w = ghost.getBoundingClientRect().width || 300;
+        const sw = Math.max(8, 26);
+        const N = Math.ceil(w / sw) + 1;
+        let seed = text.length * 7 + text.charCodeAt(0);
+        const strips = [];
+        for (let i = 0; i < N; i++) {
+          seed = (seed * 9301 + 49297) % 233280;
+          const r = seed / 233280;
+          const s = document.createElement('div');
+          s.className = 'strip';
+          s.style.left = (i * sw) + 'px';
+          s.style.width = (sw + 0.6) + 'px';
+          const sp = document.createElement('span');
+          sp.textContent = text;
+          sp.style.left = (-i * sw) + 'px';
+          s.appendChild(sp);
+          el.appendChild(s);
+          strips.push({ sp, r });
+        }
+        wordsMeta[id] = { el, strips, widthPx: w };
+      }
+
+      function animateWord(id, mode, fromDir, baseDelay) {
+        const meta = wordsMeta[id]; if (!meta) return;
+        meta.strips.forEach(({ sp, r }) => {
+          sp.getAnimations().forEach(a => a.cancel());
+          if (reduced) { sp.style.transform = mode === 'in' ? 'none' : 'translateY(105%)'; return; }
+          const outT = fromDir === 'up' ? 'translateY(-105%)' : 'translateY(105%)';
+          const kf = mode === 'in' ? [{ transform: outT }, { transform: 'none' }] : [{ transform: 'none' }, { transform: outT }];
+          sp.animate(kf, { duration: 330, delay: baseDelay + r * 260, easing: mode === 'in' ? 'cubic-bezier(.22,.8,.3,1)' : 'cubic-bezier(.6,0,.8,.4)', fill: 'both' });
+        });
+      }
+
+      function renderTrack() {
+        track.style.transform = `translate3d(0, ${-pos * H}px, 0)`;
+        prog.style.width = ((pos / 3) * 100) + '%';
+        const p0 = Math.max(0, Math.min(1, pos));
+        const shift = -0.82 * p0 * H;
+        document.getElementById('HV1').style.translate = `0 ${shift}px`;
+        document.getElementById('HV2').style.translate = `0 ${shift * 0.65}px`;
+        dotBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+        navBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.nav) === idx));
+      }
+
+      function tweenPos(to) {
+        if (raf) cancelAnimationFrame(raf);
+        if (reduced) { pos = to; renderTrack(); return; }
+        const from = pos, start = performance.now(), dur = 1600;
+        function tick(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          pos = from + (to - from) * e;
+          renderTrack();
+          if (t < 1) raf = requestAnimationFrame(tick);
+        }
+        raf = requestAnimationFrame(tick);
+      }
+
+      function sectionEnter(to, forward) {
+        if (to === 1 && forward && !reduced) {
+          document.getElementById('w1').animate([{ transform: `translateY(${0.08 * H}px)` }, { transform: 'none' }], { duration: 2200, delay: 900, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' });
+        }
+        if (to === 2) {
+          ['b1','b2','b3','b4','b5','b6'].forEach((id, i) => {
+            const el = document.getElementById(id);
+            el.getAnimations().forEach(a => a.cancel());
+            if (reduced) { el.style.opacity = '1'; return; }
+            el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 950 + i * 100, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
+          });
+        }
+        if (to === 3) {
+          const tick = document.getElementById('tick');
+          if (reduced) { tick.textContent = '390'; return; }
+          const start = performance.now() + 300;
+          function count(now) {
+            if (now < start) { tick.textContent = '409'; requestAnimationFrame(count); return; }
+            const t = Math.min(1, (now - start) / 800);
+            const e = 1 - Math.pow(1 - t, 3);
+            tick.textContent = String(Math.round(409 - 19 * e));
+            if (t < 1) requestAnimationFrame(count);
+          }
+          requestAnimationFrame(count);
+        }
+      }
+
+      window.jumpTo = function(target) {
+        if (target < 0 || target > 3 || target === idx) return;
+        const from = idx, dir = target > idx ? 1 : -1;
+        idx = target;
+        tweenPos(target);
+        if (WORD_MAP[from]) animateWord(WORD_MAP[from], 'out', dir > 0 ? 'up' : 'down', 360);
+        if (WORD_MAP[target]) animateWord(WORD_MAP[target], 'in', dir > 0 ? 'down' : 'up', 1050);
+        sectionEnter(target, dir > 0);
+        lastStep = performance.now();
+      };
+
+      function step(dir) {
+        if (!introDone) return;
+        const to = idx + dir;
+        if (to < 0 || to > 3) return;
+        const now = performance.now();
+        const wait = 1650 - (now - lastStep);
+        if (wait > 0) {
+          pendingDir = dir;
+          if (!pendingTimer) {
+            pendingTimer = setTimeout(() => {
+              const d = pendingDir; pendingDir = 0; pendingTimer = null;
+              window.jumpTo(idx + d);
+            }, wait);
+          }
+          return;
+        }
+        window.jumpTo(to);
+      }
+
+      let lastEvt = 0, hist = [], armed = true;
+      window.addEventListener('wheel', e => {
+        if (document.getElementById('inqModal').classList.contains('open')) return;
+        e.preventDefault();
+        let d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (e.deltaMode === 1) d *= 33; if (e.deltaMode === 2) d *= innerHeight;
+        const a = Math.abs(d), now = performance.now(), gap = now - lastEvt; lastEvt = now;
+        if (a < 1) return;
+        if (gap > 180) { hist = []; armed = true; }
+        const prev = hist.slice(-4);
+        const avg = prev.length ? prev.reduce((s, v) => s + v, 0) / prev.length : 0;
+        hist.push(a); if (hist.length > 8) hist.shift();
+        if (prev.length && a < prev[prev.length - 1] * 0.97) armed = true;
+        const impulse = armed && (!prev.length || a > avg * 1.35 + 2);
+        if (impulse) armed = false;
+        const sustained = prev.length >= 2 && a >= avg * 0.98 && a >= 8 && now - lastStep >= 1650;
+        if (impulse || sustained) step(d > 0 ? 1 : -1);
+      }, { passive: false });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeModal();
+        if (['ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); step(1); }
+        else if (['ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
+      });
+
+      let touchY = null, touchDone = false;
+      window.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; touchDone = false; }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (document.getElementById('inqModal').classList.contains('open')) return;
+        e.preventDefault();
+        if (touchDone || touchY == null) return;
+        const dy = touchY - e.touches[0].clientY;
+        if (Math.abs(dy) > 40) { touchDone = true; step(dy > 0 ? 1 : -1); }
+      }, { passive: false });
+
+      window.openModal = () => document.getElementById('inqModal').classList.add('open');
+      window.closeModal = () => document.getElementById('inqModal').classList.remove('open');
+
+      function init() {
+        H = innerHeight;
+        document.querySelectorAll('.sec').forEach(s => { s.style.height = H + 'px'; });
+        ['w0', 'w1', 'w3'].forEach(buildStrips);
+        renderTrack();
+
+        if (reduced) { introDone = true; return; }
+        animateWord('w0', 'in', 'down', 180);
+        document.querySelectorAll('.topbar .intro-hide, #heroMeta').forEach((el, i) => {
+          el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 750 + i * 80, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+        });
+        ['HV2', 'HV1'].forEach((id, i) => {
+          document.getElementById(id).animate([{ opacity: 0, transform: 'translateY(-120px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 900 + i * 180, easing: 'cubic-bezier(.33,1,.68,1)', fill: 'forwards' });
+        });
+        setTimeout(() => { introDone = true; }, 1650);
+      }
+
+      let rt = null;
+      window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { H = innerHeight; document.querySelectorAll('.sec').forEach(s => s.style.height = H + 'px'); ['w0','w1','w3'].forEach(buildStrips); renderTrack(); }, 100); });
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(init);
+    })();
   </script>
 </body>
 </html>
