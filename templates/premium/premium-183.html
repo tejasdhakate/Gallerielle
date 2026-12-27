@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSkill Institute — CFA &amp; Finance (Kolkata)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#F4F7F4;--surface:#FFFFFF;--text:#13261C;--muted:#5A7065;--accent:#1E6F50;--accent-text:#FFFFFF;--border:rgba(19,38,28,0.11)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+    h1,h2,h3,blockquote,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300}
+    .container{max-width:1320px;margin:0 auto;padding:0 28px}
+    nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(11,10,9,0.58);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.08)}
+    .brand{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:0.18em;color:#f4f1ea;text-decoration:none;text-transform:uppercase}
+    .nav-links{display:flex;gap:28px}
+    .nav-links a{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(244,241,234,0.78);text-decoration:none}
+    .nav-links a:hover{color:var(--accent)}
+    .nav-cta{border:1px solid rgba(244,241,234,0.28);background:transparent;color:#f4f1ea;padding:9px 18px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer}
+    .nav-cta:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+    .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;background:#0b0a09;color:#f4f1ea}
+    .hero-img,.hero-proc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,10,9,0.92) 0%,rgba(11,10,9,0.38) 55%,rgba(11,10,9,0.62) 100%),linear-gradient(to right,rgba(11,10,9,0.86),transparent 68%)}
+    .hero-in{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;padding:128px 28px 72px}
+    .eyebrow{color:var(--accent);font-size:11px;letter-spacing:0.24em;text-transform:uppercase}
+    .hero h1{font-size:clamp(2.9rem,6.5vw,5.8rem);line-height:0.98;max-width:860px;margin-top:16px}
+    .hero p{color:rgba(244,241,234,0.78);max-width:500px;margin-top:20px;font-size:15px}
+    .btn{display:inline-block;margin-top:28px;background:var(--accent);color:var(--accent-text);padding:14px 28px;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:transform 0.2s}
+    .btn:hover{transform:translateY(-2px)}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px;padding-top:26px;border-top:1px solid rgba(255,255,255,0.14);max-width:680px}
+    .metric strong{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300}
+    .metric span{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(244,241,234,0.68)}
+    section{padding:92px 0;border-top:1px solid var(--border)}
+    .manifesto{font-size:clamp(1.9rem,3.6vw,3.1rem);line-height:1.22;max-width:920px}
+    .offerings{background:var(--surface)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:42px}
+    .card{background:var(--bg);border:1px solid var(--border);padding:30px;display:flex;flex-direction:column;justify-content:space-between;transition:transform 0.3s,border-color 0.3s}
+    .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+    .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+    .card h3{font-size:26px}
+    .price{color:var(--accent);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase}
+    .card p{color:var(--muted);font-size:14px;margin-top:12px}
+    .inq-link{margin-top:20px;align-self:flex-start;background:none;border:0;border-bottom:1px solid var(--accent);color:var(--accent);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;padding-bottom:3px;cursor:pointer}
+    .quote-sec{text-align:center;max-width:860px;margin:0 auto}
+    blockquote{font-size:clamp(1.8rem,3.6vw,2.9rem);font-style:italic;line-height:1.25}
+    .space{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+    .space-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+    .space-proc{width:100%;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;padding:36px;background:var(--surface);border:1px solid var(--border)}
+    .space-proc span{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent)}
+    .space-proc strong{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300}
+    .space-proc small{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+    .meta-list{list-style:none;margin-top:24px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);display:grid;gap:8px}
+    footer{border-top:1px solid var(--border);padding:44px 0;color:var(--muted);font-size:12px}
+    .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+    .modal{position:fixed;inset:0;z-index:80;background:rgba(11,10,9,0.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.open{display:flex}
+    .modal-box{background:#141210;color:#f3f0e8;border:1px solid rgba(243,240,232,0.16);padding:32px;width:min(440px,100%)}
+    .modal-box input{width:100%;height:44px;margin-top:10px;padding:0 12px;background:#0b0a09;border:1px solid rgba(243,240,232,0.16);color:#f3f0e8;font-size:14px}
+    @media(max-width:860px){.space{grid-template-columns:1fr}.nav-links{display:none}.metrics{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#" class="brand">FinSkill Institute</a>
+    <div class="nav-links">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#offerings">Offerings</a>
+      <a href="#space">Visit</a>
+    </div>
+    <button class="nav-cta" onclick="openModal()">View Syllabus</button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-proc" style="background:radial-gradient(circle at 73% 77%, #1E6F5044 0%, transparent 58%), linear-gradient(164deg, #F4F7F4 0%, #FFFFFF 100%);"></div>
+    <div class="hero-in">
+      <div class="eyebrow">CFA &amp; Finance · Kolkata · Est. 2017</div>
+      <h1>FinSkill Institute: Learn practical craft by building, not memorizing.</h1>
+      <p>Founded in 2017, FinSkill Institute brings disciplined cfa &amp; finance craft to Kolkata — built for people who value clarity over clutter.</p>
+      <button class="btn" onclick="openModal()">View Syllabus</button>
+      <div class="metrics"><div class="metric"><strong>35+</strong><span>Batch Size</span></div><div class="metric"><strong>4.7/5</strong><span>Placement Rate</span></div><div class="metric"><strong>Edition 16</strong><span>Mentors</span></div></div>
+    </div>
+  </header>
+
+  <section id="philosophy">
+    <div class="container">
+      <div class="eyebrow" style="margin-bottom:18px">Philosophy</div>
+      <p class="manifesto serif">At FinSkill Institute, we believe cfa &amp; finance should feel calm, intentional, and unmistakably yours. Every interaction in our Kolkata space is shaped around long-term trust rather than quick shortcuts.</p>
+    </div>
+  </section>
+
+  <section id="offerings" class="offerings">
+    <div class="container">
+      <div class="eyebrow">Studio #183 · Education &amp; Coaching</div>
+      <h2 style="font-size:44px;margin-top:8px">Signature offerings</h2>
+      <div class="grid">
+      <article class="card">
+        <div class="card-top">
+          <h3>FinSkill Small Live Cohorts</h3>
+          <span class="price">₹4,950/mo</span>
+        </div>
+        <p>Capped at 25 learners so every student gets direct mentor feedback. Curated specifically for cfa &amp; finance clients in Kolkata.</p>
+        <button class="inq-link" onclick="openModal()">Inquire now</button>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <h3>Weekly Progress Reports</h3>
+          <span class="price">Included</span>
+        </div>
+        <p>Structured mock tests and actionable topic-by-topic diagnostics. Curated specifically for cfa &amp; finance clients in Kolkata.</p>
+        <button class="inq-link" onclick="openModal()">Inquire now</button>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <h3>Portfolio &amp; Placement</h3>
+          <span class="price">Free</span>
+        </div>
+        <p>Real capstone reviews, interview drills, and alumni referrals. Curated specifically for cfa &amp; finance clients in Kolkata.</p>
+        <button class="inq-link" onclick="openModal()">Inquire now</button>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <h3>Trial Demo Class</h3>
+          <span class="price">Free</span>
+        </div>
+        <p>Sit in on a live session before committing to the full term. Curated specifically for cfa &amp; finance clients in Kolkata.</p>
+        <button class="inq-link" onclick="openModal()">Inquire now</button>
+      </article></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container quote-sec">
+      <blockquote>&ldquo;Practical weekly projects helped me land my first product role in 12 weeks. (FinSkill Institute, Kolkata.)&rdquo;</blockquote>
+      <div class="eyebrow" style="margin-top:22px">Riya Bedi</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">Alumni · Kolkata</div>
+    </div>
+  </section>
+
+  <section id="space">
+    <div class="container space">
+      <div class="space-proc"><span>Studio #183 · Education &amp; Coaching</span><strong>FinSkill Institute</strong><small>CFA &amp; Finance · Kolkata · Est. 2017</small></div>
+      <div>
+        <div class="eyebrow">The Space · Kolkata</div>
+        <h2 style="font-size:42px;line-height:1.08;margin-top:12px">Built in Kolkata since 2017.</h2>
+        <p style="color:var(--muted);font-size:14px;margin-top:14px">Operating from 45 CG Road in Kolkata since 2017, our team keeps schedules small and standards high so every client receives unhurried attention from start to finish.</p>
+        <ul class="meta-list">
+          <li><strong>Address:</strong> 45 CG Road, Kolkata</li>
+          <li><strong>Phone:</strong> +91 98205 36080</li>
+          <li><strong>Email:</strong> hello@finskillinstitute.in</li>
+          <li><strong>Hours:</strong> Open Daily · 9:30 AM – 9:00 PM</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <span class="serif" style="color:var(--text);font-size:17px;letter-spacing:0.18em">FinSkill Institute</span>
+      <span>45 CG Road, Kolkata</span>
+      <span>© 2026 FinSkill Institute · Premium #183</span>
+    </div>
+  </footer>
+
+  <div class="modal" id="inqModal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="eyebrow">View Syllabus</div>
+      <h3 style="font-size:30px;margin-top:6px">FinSkill Institute</h3>
+      <p style="font-size:12px;color:#9e978b;margin-top:4px">45 CG Road, Kolkata · +91 98205 36080</p>
+      <form onsubmit="event.preventDefault();this.innerHTML='<p style=padding:20px 0;color:#c49b63>Request noted! Connect your email or WhatsApp endpoint to receive live leads.</p>';">
+        <input required type="text" placeholder="Your name" />
+        <input required type="tel" placeholder="Phone / WhatsApp number" />
+        <button class="btn" style="width:100%;margin-top:14px" type="submit">Send Request</button>
+      </form>
+      <button onclick="closeModal()" style="margin-top:14px;background:none;border:0;color:#9e978b;font-size:11px;cursor:pointer">Close</button>
+    </div>
+  </div>
+  <script>
+    function openModal(){ document.getElementById('inqModal').classList.add('open'); }
+    function closeModal(){ document.getElementById('inqModal').classList.remove('open'); }
+  </script>
+</body>
+</html>

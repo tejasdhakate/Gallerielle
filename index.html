@@ -1089,16 +1089,20 @@
     </div>
   </section>
 
-  <!-- NEW PREMIUM SECTION (coexists with all 500 existing templates below) -->
-  <section class="strip-section" id="premiumSection" aria-label="Premium templates" style="padding-bottom:10px;">
-    <div class="strip-head">
-      <div style="display:flex;align-items:center;gap:12px;">
+  <!-- NEW PREMIUM SECTION (All 500 new flagship websites; coexists with all 500 existing templates below) -->
+  <section class="strip-section" id="premiumSection" aria-label="Premium templates" style="padding-bottom:14px;">
+    <div class="strip-head" style="flex-wrap:wrap;gap:12px;">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
         <h2>Premium</h2>
-        <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);">7 New · Bespoke</span>
+        <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);">500 New · Flagship</span>
+        <select id="premiumCatSelect" aria-label="Filter Premium category" style="height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:0.75rem;cursor:pointer;">
+          <option value="All">All 500 Premium</option>
+        </select>
       </div>
-      <div style="display:flex;gap:6px;">
-        <button class="scroll-arrow" type="button" onclick="scrollEl('premiumStrip', -680)" aria-label="Scroll premium left">‹</button>
-        <button class="scroll-arrow" type="button" onclick="scrollEl('premiumStrip', 680)" aria-label="Scroll premium right">›</button>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="premiumPrevBtn" class="scroll-arrow" type="button" onclick="premiumShift(-1)" aria-label="Previous premium page">‹</button>
+        <span id="premiumPageLabel" style="font-size:0.74rem;color:var(--muted);min-width:74px;text-align:center;">Page 1 / 25</span>
+        <button id="premiumNextBtn" class="scroll-arrow" type="button" onclick="premiumShift(1)" aria-label="Next premium page">›</button>
       </div>
     </div>
     <div id="premiumStrip" class="strip-track"></div>
@@ -2013,21 +2017,16 @@
 
     window.addEventListener('resize', scaleIframes);
 
-    const PREMIUM_TEMPLATES = [
-      { id: 'kara-studio', name: 'KARA STUDIO', role: 'Luxury Tailoring · Mumbai', file: 'templates/premium/kara-studio.html', img: 'assets/premium/hero.jpg', tag: 'FLAGSHIP', headline: 'Cut from shadow. Stitched for stillness.' },
-      { id: 'aarogya-hospital', name: 'Aarogya Care Hospital', role: 'Multispeciality · Pune', file: 'templates/premium/aarogya-hospital.html', img: 'assets/premium/hospital.jpg', tag: 'PREMIUM', headline: 'Calm clinical care built around your time.' },
-      { id: 'spicedistrict-court', name: 'SpiceDistrict Court', role: 'Food Court · Mumbai', file: 'templates/premium/spicedistrict-court.html', img: 'assets/premium/food.jpg', tag: 'PREMIUM', headline: 'Slow fire, bold spice, served hot till midnight.' },
-      { id: 'ironhaus-gym', name: 'IronHaus Gym', role: 'Strength & Recovery · Mumbai', file: 'templates/premium/ironhaus-gym.html', img: 'assets/premium/fitness.jpg', tag: 'PREMIUM', headline: 'Train hard. Recover deliberately. Repeat.' },
-      { id: 'maison-velvet', name: 'Maison Velvet Salon', role: 'Botanical Spa · Mumbai', file: 'templates/premium/maison-velvet.html', img: 'assets/premium/beauty.jpg', tag: 'PREMIUM', headline: 'Unhurried rituals for hair, skin, and rest.' },
-      { id: 'kinetik-studio', name: 'Kinetik Brand Lab', role: 'Creative Agency · Mumbai', file: 'templates/premium/kinetik-studio.html', img: 'assets/premium/creative.jpg', tag: 'PREMIUM', headline: 'Sharp identities for bold brands.' },
-      { id: 'sungrid-solar', name: 'SunGrid Solar EPC', role: 'Rooftop Solar · Pune', file: 'templates/premium/sungrid-solar.html', img: 'assets/premium/construction.jpg', tag: 'PREMIUM', headline: 'Cut power bills cleanly with Tier-1 solar.' }
-    ];
+    let ALL_PREMIUM = [];
+    let premiumFiltered = [];
+    let premiumPage = 1;
+    const PREMIUM_PER_PAGE = 20;
 
     window.openPremiumPreview = function(id) {
-      const item = PREMIUM_TEMPLATES.find(x => x.id === id);
+      const item = ALL_PREMIUM.find(x => String(x.id) === String(id));
       if (!item) return;
       frame.src = item.file;
-      viewerTitle.textContent = `${item.name} — ${item.role} (Premium)`;
+      viewerTitle.textContent = `${item.name} — ${item.category} · ${item.city} (Premium #${item.num})`;
       openDirect.href = item.file;
       downloadZipModalBtn.onclick = () => downloadPremiumFile(item);
       modal.classList.add('open');
@@ -2035,41 +2034,83 @@
     };
 
     window.downloadPremiumFile = function(item) {
-      if (typeof item === 'string') item = PREMIUM_TEMPLATES.find(x => x.id === item);
+      if (typeof item !== 'object') item = ALL_PREMIUM.find(x => String(x.id) === String(item));
       if (!item) return;
       const a = document.createElement('a');
       a.href = item.file;
-      a.download = item.id + '.html';
+      a.download = `premium-${item.num}.html`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
     };
 
-    (function renderPremiumStrip() {
+    function renderPremiumPage() {
       const strip = document.getElementById('premiumStrip');
+      const label = document.getElementById('premiumPageLabel');
       if (!strip) return;
-      strip.innerHTML = PREMIUM_TEMPLATES.map(p => `
-        <article class="shot-card" style="min-width:310px;max-width:310px;flex-shrink:0;">
-          <div class="shot-frame" onclick="openPremiumPreview('${p.id}')" style="position:relative;aspect-ratio:16/10;cursor:pointer;background:#0b0a09;overflow:hidden;">
-            <img src="${p.img}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.78;display:block;transition:transform 0.6s cubic-bezier(0.23,1,0.32,1);" />
-            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(11,10,9,0.92) 8%,rgba(11,10,9,0.28) 60%,rgba(11,10,9,0.5) 100%);pointer-events:none;"></div>
+      const totalPages = Math.max(1, Math.ceil(premiumFiltered.length / PREMIUM_PER_PAGE));
+      premiumPage = Math.max(1, Math.min(premiumPage, totalPages));
+      const slice = premiumFiltered.slice((premiumPage - 1) * PREMIUM_PER_PAGE, premiumPage * PREMIUM_PER_PAGE);
+      if (label) label.textContent = `Page ${premiumPage} / ${totalPages}`;
+      strip.innerHTML = slice.map(p => {
+        const bgHtml = p.img
+          ? `<img src="${p.img}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.78;display:block;transition:transform 0.6s cubic-bezier(0.23,1,0.32,1);" />`
+          : `<div style="width:100%;height:100%;background:radial-gradient(circle at ${22 + ((p.id * 17) % 60)}% ${18 + ((p.id * 29) % 64)}%, ${p.accent}4a 0%, transparent 62%), linear-gradient(135deg,#0e0d0c,#191714);"></div>`;
+        return `
+        <article class="shot-card" style="min-width:305px;max-width:305px;flex-shrink:0;">
+          <div class="shot-frame" onclick="openPremiumPreview(${p.id})" style="position:relative;aspect-ratio:16/10;cursor:pointer;background:#0b0a09;overflow:hidden;">
+            ${bgHtml}
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(11,10,9,0.94) 8%,rgba(11,10,9,0.3) 60%,rgba(11,10,9,0.5) 100%);pointer-events:none;"></div>
+            <div style="position:absolute;top:10px;right:12px;font-family:var(--font-mono);font-size:10px;color:rgba(243,240,232,0.75);z-index:2;">#${p.num}</div>
             <div style="position:absolute;left:14px;right:14px;bottom:12px;z-index:2;color:#f3f0e8;">
-              <div style="font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:#c49b63;margin-bottom:4px;">${p.tag}</div>
+              <div style="font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:${p.accent};margin-bottom:4px;">${p.tag} · ${p.category}</div>
               <div style="font-family:var(--font-fancy);font-size:16px;line-height:1.15;">${p.headline}</div>
             </div>
           </div>
           <div class="shot-meta">
-            <div class="author-left" onclick="openPremiumPreview('${p.id}')" style="cursor:pointer;">
+            <div class="author-left" onclick="openPremiumPreview(${p.id})" style="cursor:pointer;">
               <span class="author-name">${p.name}</span>
-              <span class="pro-badge" title="${p.role}">${p.tag}</span>
+              <span class="pro-badge" title="${p.subcategory} · ${p.city}">${p.tag}</span>
             </div>
             <div class="meta-right">
-              <button class="zip-btn" type="button" onclick="downloadPremiumFile('${p.id}')" title="Download ${p.name}">↓ HTML</button>
+              <button class="zip-btn" type="button" onclick="downloadPremiumFile(${p.id})" title="Download ${p.name}">↓ HTML</button>
             </div>
           </div>
-        </article>
-      `).join('');
-    })();
+        </article>`;
+      }).join('');
+      strip.scrollLeft = 0;
+    }
+
+    window.premiumShift = function(delta) {
+      premiumPage += delta;
+      renderPremiumPage();
+    };
+
+    fetch('assets/premium/catalog.json')
+      .then(r => r.json())
+      .then(data => {
+        ALL_PREMIUM = data;
+        // Put KARA STUDIO & photographed flagships first
+        ALL_PREMIUM.sort((a, b) => (b.tag === 'FLAGSHIP' ? 1 : 0) - (a.tag === 'FLAGSHIP' ? 1 : 0) || (b.img ? 1 : 0) - (a.img ? 1 : 0) || a.id - b.id);
+        premiumFiltered = ALL_PREMIUM;
+        const sel = document.getElementById('premiumCatSelect');
+        if (sel) {
+          const cats = Array.from(new Set(ALL_PREMIUM.map(x => x.category)));
+          cats.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c;
+            opt.textContent = c;
+            sel.appendChild(opt);
+          });
+          sel.addEventListener('change', () => {
+            premiumFiltered = sel.value === 'All' ? ALL_PREMIUM : ALL_PREMIUM.filter(x => x.category === sel.value);
+            premiumPage = 1;
+            renderPremiumPage();
+          });
+        }
+        renderPremiumPage();
+      })
+      .catch(() => {});
 
     let viewerList = filtered;
     window.openPreview = function(idx) {
