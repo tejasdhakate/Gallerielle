@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Velvet Salon — Botanical Spa & Hair Atelier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#0d0b0a;--surface:#181412;--text:#f5efe9;--muted:#a89b93;--accent:#c49b63;--border:rgba(245,239,233,0.12)}
+    *{box-sizing:border-box;margin:0;padding:0} body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.55}
+    h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:300} .container{max-width:1280px;margin:0 auto;padding:0 28px}
+    .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+    .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,#0d0b0a,rgba(13,11,10,0.35) 60%,rgba(13,11,10,0.58))}
+    nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:24px 36px}
+    .hero-in{position:relative;z-index:3;padding:0 36px 72px;max-width:860px}
+    .eyebrow{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent)}
+    .hero h1{font-size:clamp(3rem,6.5vw,5.4rem);line-height:1;margin-top:14px}
+    .btn{display:inline-block;margin-top:26px;background:var(--accent);color:#0d0b0a;padding:13px 26px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;font-weight:600}
+    section{padding:88px 0;border-top:1px solid var(--border)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:38px}
+    .card{background:var(--surface);border:1px solid var(--border);padding:28px}
+    .card h3{font-size:26px} .price{color:var(--accent);font-size:12px;font-weight:600}
+    footer{border-top:1px solid var(--border);padding:44px 0;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img src="../../assets/premium/beauty.jpg" alt="Maison Velvet botanical stone spa" />
+    <nav><span class="serif" style="font-size:22px;letter-spacing:0.18em">MAISON VELVET</span><a href="#rituals" class="btn" style="margin:0">Book Ritual</a></nav>
+    <div class="hero-in">
+      <div class="eyebrow">Botanical Spa · Mumbai</div>
+      <h1>Unhurried rituals for hair, skin, and quiet rest.</h1>
+      <p style="margin-top:16px;color:rgba(245,239,233,0.8);max-width:500px;font-size:14px">Carved basalt soaking tubs, eucalyptus steam, and precision styling inside a tranquil sanctuary away from the city pace.</p>
+      <a href="#rituals" class="btn">View Ritual Menu</a>
+    </div>
+  </header>
+  <section id="rituals"><div class="container">
+    <div class="eyebrow">Treatments</div>
+    <h2 style="font-size:44px;margin-top:8px">Signature Rituals</h2>
+    <div class="grid">
+      <div class="card"><div style="display:flex;justify-content:space-between"><h3>Botanical Reset Facial</h3><span class="price">₹2,800</span></div><p style="color:var(--muted);font-size:14px;margin-top:10px">60-minute deep hydration and lymphatic sculpting treatment.</p></div>
+      <div class="card"><div style="display:flex;justify-content:space-between"><h3>Herbal Steam & Soak</h3><span class="price">₹3,200</span></div><p style="color:var(--muted);font-size:14px;margin-top:10px">Warm herbal oil massage followed by basalt bathhouse ritual.</p></div>
+      <div class="card"><div style="display:flex;justify-content:space-between"><h3>Precision Haircut</h3><span class="price">₹1,400</span></div><p style="color:var(--muted);font-size:14px;margin-top:10px">Consultation, detox wash, scalp massage, and dry finish.</p></div>
+    </div>
+  </div></section>
+  <footer><div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px">
+    <span><strong>Maison Velvet Salon</strong> · Kemps Corner, Mumbai</span>
+    <span>Tue – Sun · 10:00 AM – 8:30 PM</span>
+  </div></footer>
+</body>
+</html>
