@@ -1373,7 +1373,7 @@
         const queued = pendingDownload;
         pendingDownload = null;
         closeAuthModal();
-        window.downloadTemplateZip(queued.idx, queued.btnEl);
+        resumePendingDownload(queued);
       }
     };
 
@@ -2033,9 +2033,27 @@
       document.body.style.overflow = 'hidden';
     };
 
+    function resumePendingDownload(queued) {
+      if (!queued) return;
+      if (queued.premiumId != null) {
+        window.downloadPremiumFile(queued.premiumId);
+      } else {
+        window.downloadTemplateZip(queued.idx, queued.btnEl);
+      }
+    }
+
     window.downloadPremiumFile = function(item) {
       if (typeof item !== 'object') item = ALL_PREMIUM.find(x => String(x.id) === String(item));
       if (!item) return;
+      if (location.protocol !== 'file:' && (!currentUser || !currentUser.emailVerified)) {
+        pendingDownload = { premiumId: item.id };
+        if (currentUser && !currentUser.emailVerified) {
+          openAuthModal('verify', null, `Please verify your email address (${currentUser.email}) before downloading Premium templates`);
+        } else {
+          openAuthModal('signup', null, 'Free previews are open to everyone. Create a verified account to download Premium templates');
+        }
+        return;
+      }
       const a = document.createElement('a');
       a.href = item.file;
       a.download = `premium-${item.num}.html`;
