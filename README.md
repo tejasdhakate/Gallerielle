@@ -1,28 +1,25 @@
-# Gallerielle — 500 Portfolio & Web Templates
+# Gallerielle — 1,000 Curated Website Templates
 
-A curated collection of **500 standalone websites** across **30 distinct architectural systems**, complete with a Dribbble-style showcase browser (`index.html`).
+A showcase platform with **500 original portfolio/web templates** and **500 new Premium multi-industry templates**, served from `index.html`.
 
-## Highlights
-- **500 Unique Datasets:** Distinct brands/names, roles, cities, bios, metrics, services, testimonials, and 2,000 unique projects/products in [`data/portfolios.json`](data/portfolios.json).
-- **30 Architectural Layouts:**
-  - Classic (`001`–`100`): `Bento OS`, `Awwwards Editorial`, `Swiss Grid`, `Minimal Terminal`, `Sticky Split`, `Gradient SaaS`, `Dark Spotlight`, `Monograph`, `Executive Split`, `Poster Agency`
-  - Extended (`101`–`300`): `Ad Campaign`, `Product Launch Ad`, `Dev Shell OS`, `Systems Engineer`, `Commerce Store`, `Boutique Shop`, `Kinetic Studio`, `Hospitality & Arch`, `Aurora SaaS`, `Creator Media`
-  - Niche (`301`–`500`): `FinTech Vault`, `AI Copilot Lab`, `EdTech Academy`, `MedTech Clinic`, `Luxury Realty`, `Esports HUD`, `Culinary Bistro`, `DevTools API`, `Sound & Label`, `Climate Impact`
-- **Gallerielle Gallery (`index.html`):**
-  - Dribbble-style 4-column showcase with Light/Dark mode toggle
-  - Live scaled `1280×960` template previews + Desktop / Tablet / Mobile modal viewer
-  - Horizontal scrollable filter bar & Featured 30 Architectures strip (`Grid` / `Horizontal Line` toggle)
-  - Separate per-template `.zip` download buttons (bundles `index.html` + `assets/` ready to deploy)
-  - 20 templates per page across 25 pages
+## What's Inside
+- **Original Templates (`templates/portfolio-001.html` – `500.html`):** 500 standalone sites across 30 architectural layouts (data in [`data/portfolios.json`](data/portfolios.json)).
+- **Premium Templates (`templates/premium/premium-001.html` – `500.html`):** 500 standalone sites across **20 industries** (indexed in [`assets/premium/catalog.json`](assets/premium/catalog.json)) plus 7 named showcase pages (including `kara-studio.html`).
+  - **6 Distinct Layouts & Font Pairings:** `Editorial` (`Fraunces` + `Plus Jakarta Sans`), `Dark Tech` (`Space Grotesk` + `JetBrains Mono`), `Brutalist` (`Syne` + `IBM Plex Mono`), `Minimal` (`Instrument Serif` + `Inter`), `Warm Craft` (`Playfair Display` + `DM Sans`), `Bold` (`Archivo Black` + `Manrope`).
+  - **12 Color Palettes:** Distributed across industries.
+  - **Images:** 24 unique local images (11 bespoke in `assets/premium/` + 13 in `assets/`), max 2× reuse (48 photographed Premium templates). Remaining templates use procedural artwork to avoid repetition.
+- **Gallery (`index.html`):**
+  - Default theme synced with `pages/*.html` (Light `#ffffff` / Dark `#0f0f13`, accent `#ea4c89`).
+  - `Premium` section with category filter & pagination alongside the original `Featured` strip and 25-page grid.
+  - Live `Desktop / Tablet / Mobile` preview modal, search, filters, likes, views, and downloads.
+  - **Auth gate:** Login + email verification required for both original (`.zip`) and Premium (`.html`) downloads.
 
-## Quick Start
-Open `index.html` directly in any browser, or serve locally:
-
+## Run Locally
 ```bash
 python -m http.server 8080
 ```
 
-## Regenerating & Verifying
+## Regenerating Original Templates
 ```bash
 python generator/data_generator.py
 python generator/build_templates.py
