@@ -1,185 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kinetic Type Club — Motion Design (Surat)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root{--bg:#0B0A09;--surface:#151310;--text:#F2EFE9;--muted:#9A9386;--accent:#C49B63;--accent-text:#0B0A09;--border:rgba(242,239,233,0.12)}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
-    h1,h2,h3,blockquote,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300}
-    .container{max-width:1320px;margin:0 auto;padding:0 28px}
-    nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(11,10,9,0.58);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.08)}
-    .brand{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:0.18em;color:#f4f1ea;text-decoration:none;text-transform:uppercase}
-    .nav-links{display:flex;gap:28px}
-    .nav-links a{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(244,241,234,0.78);text-decoration:none}
-    .nav-links a:hover{color:var(--accent)}
-    .nav-cta{border:1px solid rgba(244,241,234,0.28);background:transparent;color:#f4f1ea;padding:9px 18px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer}
-    .nav-cta:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
-    .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;background:#0b0a09;color:#f4f1ea}
-    .hero-img,.hero-proc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,10,9,0.92) 0%,rgba(11,10,9,0.38) 55%,rgba(11,10,9,0.62) 100%),linear-gradient(to right,rgba(11,10,9,0.86),transparent 68%)}
-    .hero-in{position:relative;z-index:2;width:100%;max-width:1320px;margin:0 auto;padding:128px 28px 72px}
-    .eyebrow{color:var(--accent);font-size:11px;letter-spacing:0.24em;text-transform:uppercase}
-    .hero h1{font-size:clamp(2.9rem,6.5vw,5.8rem);line-height:0.98;max-width:860px;margin-top:16px}
-    .hero p{color:rgba(244,241,234,0.78);max-width:500px;margin-top:20px;font-size:15px}
-    .btn{display:inline-block;margin-top:28px;background:var(--accent);color:var(--accent-text);padding:14px 28px;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:transform 0.2s}
-    .btn:hover{transform:translateY(-2px)}
-    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px;padding-top:26px;border-top:1px solid rgba(255,255,255,0.14);max-width:680px}
-    .metric strong{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300}
-    .metric span{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(244,241,234,0.68)}
-    section{padding:92px 0;border-top:1px solid var(--border)}
-    .manifesto{font-size:clamp(1.9rem,3.6vw,3.1rem);line-height:1.22;max-width:920px}
-    .offerings{background:var(--surface)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:42px}
-    .card{background:var(--bg);border:1px solid var(--border);padding:30px;display:flex;flex-direction:column;justify-content:space-between;transition:transform 0.3s,border-color 0.3s}
-    .card:hover{transform:translateY(-4px);border-color:var(--accent)}
-    .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-    .card h3{font-size:26px}
-    .price{color:var(--accent);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase}
-    .card p{color:var(--muted);font-size:14px;margin-top:12px}
-    .inq-link{margin-top:20px;align-self:flex-start;background:none;border:0;border-bottom:1px solid var(--accent);color:var(--accent);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;padding-bottom:3px;cursor:pointer}
-    .quote-sec{text-align:center;max-width:860px;margin:0 auto}
-    blockquote{font-size:clamp(1.8rem,3.6vw,2.9rem);font-style:italic;line-height:1.25}
-    .space{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
-    .space-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-    .space-proc{width:100%;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:space-between;padding:36px;background:var(--surface);border:1px solid var(--border)}
-    .space-proc span{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent)}
-    .space-proc strong{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300}
-    .space-proc small{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
-    .meta-list{list-style:none;margin-top:24px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);display:grid;gap:8px}
-    footer{border-top:1px solid var(--border);padding:44px 0;color:var(--muted);font-size:12px}
-    .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
-    .modal{position:fixed;inset:0;z-index:80;background:rgba(11,10,9,0.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
-    .modal.open{display:flex}
-    .modal-box{background:#141210;color:#f3f0e8;border:1px solid rgba(243,240,232,0.16);padding:32px;width:min(440px,100%)}
-    .modal-box input{width:100%;height:44px;margin-top:10px;padding:0 12px;background:#0b0a09;border:1px solid rgba(243,240,232,0.16);color:#f3f0e8;font-size:14px}
-    @media(max-width:860px){.space{grid-template-columns:1fr}.nav-links{display:none}.metrics{grid-template-columns:1fr}}
-  </style>
-</head>
-<body>
-  <nav>
-    <a href="#" class="brand">Kinetic Type Club</a>
-    <div class="nav-links">
-      <a href="#philosophy">Philosophy</a>
-      <a href="#offerings">Offerings</a>
-      <a href="#space">Visit</a>
-    </div>
-    <button class="nav-cta" onclick="openModal()">Book Chemistry Call</button>
-  </nav>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Kinetic Type Club — Minimal</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0B0A09;--surface:#151310;--text:#F2EFE9;--muted:#9A9386;--accent:#C49B63;--accent-text:#0B0A09;--border:rgba(242,239,233,0.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-weight:300;line-height:1.65}
+h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400}
+.col{max-width:820px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:34px 0}
+.lnk{background:none;border:0;border-bottom:1px solid var(--text);color:var(--text);font-size:13px;padding-bottom:2px;cursor:pointer}
+.hero{padding:68px 0 48px}
+h1{font-size:clamp(3rem,6vw,4.8rem);line-height:1.03}
+.hero p{color:var(--muted);margin-top:20px;font-size:16px;max-width:560px}
+.frame{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px;margin-top:42px}
+.proc-art{display:flex;align-items:flex-end;padding:32px;border:1px solid var(--border);border-radius:6px}
+.proc-art span,.proc-art small{display:none}
+.proc-art strong{font-family:'Instrument Serif',serif;font-size:38px;font-style:italic}
+.list{padding:64px 0}
+.item{display:flex;justify-content:space-between;gap:24px;padding:24px 0;border-top:1px solid var(--border)}
+.item h3{font-size:26px}
+.item p{color:var(--muted);font-size:14px;margin-top:4px;max-width:480px}
+.item span{font-size:13px;color:var(--accent);white-space:nowrap}
+footer{border-top:1px solid var(--border);padding:44px 0 68px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
+.modal{position:fixed;inset:0;z-index:80;background:rgba(10,10,12,0.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:32px;width:min(440px,100%);border-radius:12px}
+.m-tag{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.m-title{font-size:28px;margin-top:6px}
+.m-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.modal-box input{width:100%;height:44px;margin-top:10px;padding:0 12px;background:var(--bg);border:1px solid var(--border);color:var(--text);font-size:14px;border-radius:6px}
+.m-btn{width:100%;height:44px;margin-top:14px;background:var(--accent);color:var(--accent-text);border:0;font-weight:700;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;border-radius:6px}
+.m-close{margin-top:12px;background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer}
+</style></head><body>
+<div class="col">
+  <nav><span style="font-weight:500">Kinetic Type Club</span><button class="lnk" onclick="openModal()">Book Chemistry Call</button></nav>
   <header class="hero">
-    <div class="hero-proc" style="background:radial-gradient(circle at 79% 47%, #C49B6344 0%, transparent 58%), linear-gradient(218deg, #0B0A09 0%, #151310 100%);"></div>
-    <div class="hero-in">
-      <div class="eyebrow">Motion Design · Surat · Est. 2017</div>
-      <h1>We turn complex products into unmistakable stories in Surat.</h1>
-      <p>Founded in 2017, Kinetic Type Club brings disciplined motion design craft to Surat — built for people who value clarity over clutter.</p>
-      <button class="btn" onclick="openModal()">Book Chemistry Call</button>
-      <div class="metrics"><div class="metric"><strong>77+</strong><span>Launches Shipped</span></div><div class="metric"><strong>4.7/5</strong><span>Awards Won</span></div><div class="metric"><strong>Est. 2017</strong><span>Client Retention</span></div></div>
-    </div>
+    <h1>We turn complex products into unmistakable stories in Surat.</h1>
+    <p>Founded in 2017, Kinetic Type Club brings disciplined motion design craft to Surat — built for people who value clarity over clutter.</p>
+    <div class="frame proc-art" style="background:radial-gradient(circle at 77% 49%, #C49B6352 0%, transparent 60%), linear-gradient(179deg, #0B0A09 0%, #151310 100%);"><span>Motion Design</span><strong>Kinetic Type Club</strong><small>Surat · Est. 2017</small></div>
   </header>
-
-  <section id="philosophy">
-    <div class="container">
-      <div class="eyebrow" style="margin-bottom:18px">Philosophy</div>
-      <p class="manifesto serif">At Kinetic Type Club, we believe motion design should feel calm, intentional, and unmistakably yours. Every interaction in our Surat space is shaped around long-term trust rather than quick shortcuts.</p>
-    </div>
+  <section class="list">
+    <div class="item"><div><h3>Kinetic Brand Identity System</h3><p>Positioning, visual language, typography, color tokens, and guidelines. Curated specifically for motion design clients in Surat.</p></div><span>4 Weeks</span></div><div class="item"><div><h3>Websites &amp; Launches</h3><p>Custom design and motion engineering built for fast Core Web Vitals. Curated specifically for motion design clients in Surat.</p></div><span>6 Weeks</span></div><div class="item"><div><h3>Campaign Direction</h3><p>Still photography, art direction, and launch film cutdowns. Curated specifically for motion design clients in Surat.</p></div><span>Custom</span></div><div class="item"><div><h3>Design Retainer</h3><p>Senior partner access for ongoing product, deck, and social work. Curated specifically for motion design clients in Surat.</p></div><span>Monthly</span></div>
   </section>
-
-  <section id="offerings" class="offerings">
-    <div class="container">
-      <div class="eyebrow">Studio #321 · Creative Agency &amp; Studio</div>
-      <h2 style="font-size:44px;margin-top:8px">Signature offerings</h2>
-      <div class="grid">
-      <article class="card">
-        <div class="card-top">
-          <h3>Kinetic Brand Identity System</h3>
-          <span class="price">4 Weeks</span>
-        </div>
-        <p>Positioning, visual language, typography, color tokens, and guidelines. Curated specifically for motion design clients in Surat.</p>
-        <button class="inq-link" onclick="openModal()">Inquire now</button>
-      </article>
-      <article class="card">
-        <div class="card-top">
-          <h3>Websites &amp; Launches</h3>
-          <span class="price">6 Weeks</span>
-        </div>
-        <p>Custom design and motion engineering built for fast Core Web Vitals. Curated specifically for motion design clients in Surat.</p>
-        <button class="inq-link" onclick="openModal()">Inquire now</button>
-      </article>
-      <article class="card">
-        <div class="card-top">
-          <h3>Campaign Direction</h3>
-          <span class="price">Custom</span>
-        </div>
-        <p>Still photography, art direction, and launch film cutdowns. Curated specifically for motion design clients in Surat.</p>
-        <button class="inq-link" onclick="openModal()">Inquire now</button>
-      </article>
-      <article class="card">
-        <div class="card-top">
-          <h3>Design Retainer</h3>
-          <span class="price">Monthly</span>
-        </div>
-        <p>Senior partner access for ongoing product, deck, and social work. Curated specifically for motion design clients in Surat.</p>
-        <button class="inq-link" onclick="openModal()">Inquire now</button>
-      </article></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container quote-sec">
-      <blockquote>&ldquo;Our rebrand doubled inbound enterprise leads within the first quarter. (Kinetic Type Club, Surat.)&rdquo;</blockquote>
-      <div class="eyebrow" style="margin-top:22px">Sneha Kapoor</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px">CEO · Surat</div>
-    </div>
-  </section>
-
-  <section id="space">
-    <div class="container space">
-      <div class="space-proc"><span>Studio #321 · Creative Agency &amp; Studio</span><strong>Kinetic Type Club</strong><small>Motion Design · Surat · Est. 2017</small></div>
-      <div>
-        <div class="eyebrow">The Space · Surat</div>
-        <h2 style="font-size:42px;line-height:1.08;margin-top:12px">Built in Surat since 2017.</h2>
-        <p style="color:var(--muted);font-size:14px;margin-top:14px">Operating from 123 Residency Road in Surat since 2017, our team keeps schedules small and standards high so every client receives unhurried attention from start to finish.</p>
-        <ul class="meta-list">
-          <li><strong>Address:</strong> 123 Residency Road, Surat</li>
-          <li><strong>Phone:</strong> +91 98206 43589</li>
-          <li><strong>Email:</strong> hello@kinetictypeclub.in</li>
-          <li><strong>Hours:</strong> Mon – Sat · 10:00 AM – 8:00 PM</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container foot">
-      <span class="serif" style="color:var(--text);font-size:17px;letter-spacing:0.18em">Kinetic Type Club</span>
-      <span>123 Residency Road, Surat</span>
-      <span>© 2026 Kinetic Type Club · Premium #321</span>
-    </div>
-  </footer>
+  <footer><span>123 Residency Road, Surat</span><span>Mon – Sat · 10:00 AM – 8:00 PM</span><span>hello@kinetictypeclub.in</span></footer>
+</div>
 
   <div class="modal" id="inqModal" onclick="closeModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="eyebrow">Book Chemistry Call</div>
-      <h3 style="font-size:30px;margin-top:6px">Kinetic Type Club</h3>
-      <p style="font-size:12px;color:#9e978b;margin-top:4px">123 Residency Road, Surat · +91 98206 43589</p>
-      <form onsubmit="event.preventDefault();this.innerHTML='<p style=padding:20px 0;color:#c49b63>Request noted! Connect your email or WhatsApp endpoint to receive live leads.</p>';">
+      <div class="m-tag">Book Chemistry Call</div>
+      <h3 class="m-title">Kinetic Type Club</h3>
+      <p class="m-sub">123 Residency Road, Surat · +91 98206 43589</p>
+      <form onsubmit="event.preventDefault();this.innerHTML='<p style=padding:20px 0;color:var(--accent)>Request noted! Connect your email or WhatsApp endpoint.</p>';">
         <input required type="text" placeholder="Your name" />
         <input required type="tel" placeholder="Phone / WhatsApp number" />
-        <button class="btn" style="width:100%;margin-top:14px" type="submit">Send Request</button>
+        <button class="m-btn" type="submit">Send Request</button>
       </form>
-      <button onclick="closeModal()" style="margin-top:14px;background:none;border:0;color:#9e978b;font-size:11px;cursor:pointer">Close</button>
+      <button onclick="closeModal()" class="m-close">Close</button>
     </div>
   </div>
-  <script>
-    function openModal(){ document.getElementById('inqModal').classList.add('open'); }
-    function closeModal(){ document.getElementById('inqModal').classList.remove('open'); }
-  </script>
-</body>
-</html>
+  <script>function openModal(){document.getElementById('inqModal').classList.add('open')}function closeModal(){document.getElementById('inqModal').classList.remove('open')}</script></body></html>
