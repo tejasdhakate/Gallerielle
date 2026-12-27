@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ovra — ceramic pendant lamp</title>
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: block;
+      src: url('https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      font-style: normal;
+      font-weight: 800;
+      font-display: block;
+      src: url('https://fonts.gstatic.com/s/intertight/v9/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjjwiaWy5S.woff2') format('woff2');
+    }
+
+    :root {
+      --bg: #F6F1EC;
+      --ink: #21170F;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      touch-action: none;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    #track {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      will-change: transform;
+    }
+
+    .sec {
+      position: relative;
+      width: 100%;
+      height: 100lvh;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    /* Shared Chrome */
+    .logo {
+      position: absolute;
+      display: block;
+      z-index: 20;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .logo svg { display: block; width: 100%; height: auto; }
+
+    .nav-link {
+      position: absolute;
+      z-index: 20;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 450;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .nav-link:hover { opacity: 0.6; }
+
+    .soc {
+      position: absolute;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+    }
+    .soc a {
+      display: block;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 0;
+    }
+    .soc a:hover { opacity: 0.6; }
+    .soc svg { display: block; width: 100%; height: 100%; }
+
+    html.port .soc { display: none; }
+
+    /* Lamps */
+    .lamp {
+      position: absolute;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      will-change: transform, translate;
+    }
+    .lamp::before {
+      content: '';
+      position: absolute;
+      bottom: calc(100% - 2px);
+      height: 3000px;
+      transform: translateX(-50%);
+      background: var(--cord, #C88F6F);
+    }
+
+    /* Line-art lamps */
+    .line-art {
+      position: absolute;
+      pointer-events: none;
+    }
+    .line-art svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .line-art::before {
+      content: '';
+      position: absolute;
+      bottom: calc(100% - 1px);
+      left: 50%;
+      transform: translateX(-50%);
+      height: 3000px;
+      border-left: 1.4px solid var(--ink);
+      border-right: 1.4px solid var(--ink);
+    }
+
+    html.port .lamp::before,
+    html.port .line-art::before {
+      -webkit-mask-image: linear-gradient(to bottom, transparent var(--ft, 0px), #000 calc(var(--ft, 0px) + 50px));
+      mask-image: linear-gradient(to bottom, transparent var(--ft, 0px), #000 calc(var(--ft, 0px) + 50px));
+    }
+
+    /* Giant Words */
+    .giant {
+      position: absolute;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.16;
+      white-space: nowrap;
+      pointer-events: none;
+      color: var(--ink);
+      will-change: transform;
+    }
+    .giant .ghost {
+      display: inline-block;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .giant .strip {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .giant .strip span {
+      position: absolute;
+      top: 0;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    /* Copy & Specs */
+    .copy {
+      position: absolute;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .copy p + p { margin-top: var(--pgap, 30px); }
+
+    .price {
+      position: absolute;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .price sup {
+      font-size: 0.5em;
+      vertical-align: top;
+      position: relative;
+      top: -0.75em;
+      margin-right: 0.06em;
+    }
+
+    .specs-label {
+      position: absolute;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .bullet {
+      position: absolute;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .bullet::before {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: var(--ink);
+      width: var(--bd, 4px);
+      height: var(--bd, 4px);
+      left: calc(-3.2 * var(--bd, 4px));
+      top: 0.62em;
+    }
+
+    .preorder-head {
+      position: absolute;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      position: absolute;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1.5px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .btn svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Intro hiding */
+    .intro-hide {
+      opacity: 0;
+    }
+    html.reduced .intro-hide {
+      opacity: 1 !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="track">
+      <!-- SECTION 1: HERO -->
+      <section class="sec" id="s0">
+        <div class="lamp intro-hide" id="L1"></div>
+        <div class="lamp intro-hide" id="L4"></div>
+        <div class="giant" id="w0">ovra</div>
+        <div class="lamp intro-hide" id="L2"></div>
+        <div class="lamp intro-hide" id="L3"></div>
+        <div class="price intro-hide" id="price"><sup>$</sup>249</div>
+        <div class="copy intro-hide" id="copy0">Ovra is a pendant lamp that brings soft, ambient light to any space, with a simple dome form, matte ceramic finish, and a warm, diffused glow.</div>
+        <a href="#" class="btn intro-hide" id="btn0"><span>Preorder</span><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </section>
+
+      <!-- SECTION 2: CONCEPT -->
+      <section class="sec" id="s1">
+        <div class="lamp" id="B1"></div>
+        <div class="lamp" id="B2"></div>
+        <div class="lamp" id="C"></div>
+        <div class="copy" id="copy1">
+          <p>The project explores a pendant lamp that distills light to its essentials, finding a balance between form, material, and atmosphere.</p>
+          <p>The dome is inspired by a timeless silhouette, reinterpreted for modern spaces with a matte ceramic finish and a soft, uniform glow from an opal diffuser.</p>
+        </div>
+        <div class="giant" id="w1">concept</div>
+      </section>
+
+      <!-- SECTION 3: EXPLODED VIEW -->
+      <section class="sec" id="s2">
+        <div class="copy" id="copy2">Ovra is built for lasting, everyday use, with an efficient LED light engine, a high-transmission opal diffuser, and a simple, serviceable design that comes apart with ease.</div>
+        <a href="#" class="btn" id="btn2"><span>Preorder</span><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="specs-label" id="specsL">Specs</div>
+        <div class="bullet" id="b1">24W integrated<br>LED (2300 lm)</div>
+        <div class="bullet" id="b2">2700K warm white<br>(CRI 90)</div>
+        <div class="bullet" id="b3">Dimmable<br>(triac / 0–10V)</div>
+        <div class="bullet" id="b4">12" (300 mm)<br>diameter</div>
+        <div class="bullet" id="b5">Matte ceramic<br>shade</div>
+        <div class="bullet" id="b6">10 ft (3 m)<br>fabric cord</div>
+        <div class="lamp" id="X"></div>
+      </section>
+
+      <!-- SECTION 4: PREORDER -->
+      <section class="sec" id="s3">
+        <div class="preorder-head" id="head">Preorder now for $<span id="tick">249</span></div>
+        <a href="#" class="btn" id="btn3"><span>Preorder</span><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="line-art" id="LA"></div>
+        <div class="line-art" id="LB"></div>
+        <div class="giant" id="w3">preorder</div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) document.documentElement.classList.add('reduced');
+
+      const IMG = {
+        a: 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261215_192941_a8fc605c-0e19-4dd4-bd85-4425a57e3fe1.png') + '&w=2048&q=85',
+        b: 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261215_192943_f5325b01-3cc7-4b2d-902a-1f36fb60bbe0.png') + '&w=2048&q=85',
+        c: 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261215_192945_54e7ccc1-eedc-4b01-9f5d-7701355abdce.png') + '&w=2048&q=85',
+      };
+
+      const CROPS = {
+        q0: { img: IMG.a, x: 76,   y: 4,    w: 872,  h: 849,  nw: 2048, cx: 0.501, cw: 0.0298, cord: '#C88F6F' },
+        q1: { img: IMG.a, x: 1100, y: 4,    w: 872,  h: 849,  nw: 2048, cx: 0.501, cw: 0.0298, cord: '#D58767' },
+        q2: { img: IMG.a, x: 76,   y: 1028, w: 872,  h: 849,  nw: 2048, cx: 0.501, cw: 0.0298, cord: '#715849' },
+        q3: { img: IMG.a, x: 1100, y: 1028, w: 872,  h: 849,  nw: 2048, cx: 0.501, cw: 0.0298, cord: '#CCBCAA' },
+        b:  { img: IMG.b, x: 230,  y: 0,    w: 1515, h: 1294, nw: 2048, cx: 0.528, cw: 0.0284, cord: '#C58159' },
+        c:  { img: IMG.c, x: 72,   y: 0,    w: 1212, h: 1956, nw: 1360, cx: 0.500, cw: 0.0305, cord: '#775540' },
+      };
+
+      const LOGO_SVG = `<svg viewBox="0 0 24 22" fill="none"><path d="M12 0 24 10H0Z M12 9 24 19H0Z" fill="#21170F"/></svg>`;
+      const SOC_HTML = `
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 20 20" fill="none"><rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="#21170F"/><circle cx="10" cy="10" r="3.6" stroke="#F6F1EC" stroke-width="1.6"/><circle cx="14.5" cy="5.5" r="1.1" fill="#F6F1EC"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 20 20" fill="none"><path d="M19 4.5a7.4 7.4 0 0 1-2.1.6 3.7 3.7 0 0 0 1.6-2 7.4 7.4 0 0 1-2.3.9 3.7 3.7 0 0 0-6.3 3.4A10.4 10.4 0 0 1 2.3 3.5a3.7 3.7 0 0 0 1.1 4.9 3.6 3.6 0 0 1-1.7-.5v.1a3.7 3.7 0 0 0 3 3.6 3.7 3.7 0 0 1-1.7.1 3.7 3.7 0 0 0 3.4 2.6A7.4 7.4 0 0 1 1 15.8a10.4 10.4 0 0 0 5.7 1.7c6.8 0 10.5-5.6 10.5-10.5v-.5A7.5 7.5 0 0 0 19 4.5Z" fill="#21170F"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 20 20" fill="none"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="#21170F"/><path d="M11.6 18.5v-6.6h2.2l.3-2.6h-2.5V7.7c0-.7.2-1.3 1.3-1.3h1.3V4.1a18 18 0 0 0-2-.1c-2 0-3.3 1.2-3.3 3.4v1.9H6.7v2.6h2.2v6.6h2.7Z" fill="#F6F1EC"/></svg></a>
+      `;
+
+      // Inject shared chrome into every section
+      const chromes = [];
+      ['s0', 's1', 's2', 's3'].forEach((sid, si) => {
+        const sec = document.getElementById(sid);
+        const logo = document.createElement('a');
+        logo.href = '#'; logo.className = 'logo' + (si === 0 ? ' intro-hide' : '');
+        logo.innerHTML = LOGO_SVG;
+        logo.addEventListener('click', e => { e.preventDefault(); go(0 - idx); });
+        sec.appendChild(logo);
+
+        const navData = [
+          { t: 'Specs', to: 2 },
+          { t: 'About', to: 1 },
+          { t: 'Store', to: 3 },
+        ];
+        const navs = navData.map(n => {
+          const a = document.createElement('a');
+          a.href = '#'; a.className = 'nav-link' + (si === 0 ? ' intro-hide' : '');
+          a.textContent = n.t;
+          a.addEventListener('click', e => { e.preventDefault(); if (introDone) jumpTo(n.to); });
+          sec.appendChild(a);
+          return a;
+        });
+
+        const soc = document.createElement('div');
+        soc.className = 'soc' + (si === 0 ? ' intro-hide' : '');
+        soc.innerHTML = SOC_HTML;
+        soc.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+        sec.appendChild(soc);
+
+        chromes.push({ logo, navs, soc });
+      });
+
+      document.querySelectorAll('.btn').forEach(b => {
+        b.addEventListener('click', e => { e.preventDefault(); if (introDone) jumpTo(3); });
+      });
+
+      function setLineArt(el, cx, by, width, X, Y, S, port) {
+        const w = width * S;
+        const h = w * 300 / 306;
+        const left = cx * X - w / 2;
+        const top = by * Y - h * 282 / 300;
+        const sw = 1.6 * 306 / w;
+        el.style.width = w + 'px';
+        el.style.height = h + 'px';
+        el.style.left = left + 'px';
+        el.style.top = top + 'px';
+        el.style.setProperty('--ft', (3000 - top + 58 * Y) + 'px');
+        el.innerHTML = `<svg viewBox="0 0 306 300" fill="none">
+          <g stroke="#21170F" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="151" y1="-1" x2="151" y2="88"/>
+            <line x1="155" y1="-1" x2="155" y2="88"/>
+            <path d="M145 88 h16 l2 12 h-20 Z"/>
+            <path d="M6 262 C 6 170, 70 100, 153 100 C 236 100, 300 170, 300 262"/>
+            <ellipse cx="153" cy="264" rx="149" ry="30"/>
+            <ellipse cx="153" cy="268" rx="138" ry="24"/>
+          </g>
+        </svg>`;
+        // cord pseudo width via dynamic style property
+        el.style.setProperty('--law', (6 * w / 306) + 'px');
+        if (port) el.style.setProperty('--ft', (3000 - top + 58 * Y) + 'px');
+      }
+
+      // Inject exact width for line-art::before
+      const laStyle = document.createElement('style');
+      laStyle.textContent = `.line-art::before { width: var(--law, 6px); }`;
+      document.head.appendChild(laStyle);
+
+      function placeLamp(id, cropKey, spec, X, Y, S, port) {
+        const el = document.getElementById(id);
+        const [cx, by, width, blur] = spec;
+        const c = CROPS[cropKey];
+        const w = width * S;
+        const k = w / c.w;
+        const h = c.h * k;
+        const left = cx * X - w / 2;
+        const top = by * Y - h;
+        el.style.width = w + 'px';
+        el.style.height = h + 'px';
+        el.style.left = left + 'px';
+        el.style.top = top + 'px';
+        el.style.backgroundImage = `url("${c.img}")`;
+        el.style.backgroundSize = `${c.nw * k}px auto`;
+        el.style.backgroundPosition = `${-c.x * k}px ${-c.y * k}px`;
+        el.style.filter = blur ? `blur(${blur * S}px)` : 'none';
+        el.style.setProperty('--cord', c.cord);
+        const cordW = Math.max(1.5, c.cw * w);
+        el.style.setProperty('--cord-w', cordW + 'px');
+        el.style.setProperty('--cord-cx', (c.cx * 100) + '%');
+        if (port) el.style.setProperty('--ft', (3000 - top + 58 * Y) + 'px');
+        return { el, left, top, w, h };
+      }
+
+      const cordRule = document.createElement('style');
+      cordRule.textContent = `.lamp::before { left: var(--cord-cx, 50%); width: var(--cord-w, 2px); }`;
+      document.head.appendChild(cordRule);
+
+      function placeText(id, spec, X, Y, S) {
+        const el = document.getElementById(id);
+        const [x, top, w, fs, lh] = spec;
+        el.style.left = (x * X) + 'px';
+        el.style.top = (top * Y) + 'px';
+        el.style.width = (w * S) + 'px';
+        el.style.fontSize = Math.max(11, fs * S) + 'px';
+        el.style.lineHeight = Math.max(14, lh * S) + 'px';
+      }
+
+      function placeBtn(id, spec, X, Y, S) {
+        const el = document.getElementById(id);
+        const [x, top, w, h, f] = spec;
+        el.style.left = (x * X) + 'px';
+        el.style.top = (top * Y) + 'px';
+        el.style.width = Math.max(120, w * S) + 'px';
+        el.style.height = Math.max(40, h * S) + 'px';
+        el.style.fontSize = Math.max(14, f * S) + 'px';
+        const pad = Math.max(14, 18 * S);
+        el.style.paddingLeft = pad + 'px';
+        el.style.paddingRight = pad + 'px';
+        const svg = el.querySelector('svg');
+        if (svg) svg.style.width = Math.max(13, 16 * S) + 'px';
+      }
+
+      // Giant words strip-mask builder
+      const wordsMeta = {};
+      function buildGiant(id, text, spec, X, Y, S) {
+        const el = document.getElementById(id);
+        const [leftDesign, baseline, widthDesign] = spec;
+        el.innerHTML = '';
+        const ghost = document.createElement('span');
+        ghost.className = 'ghost';
+        ghost.textContent = text;
+        el.style.fontSize = '100px';
+        el.appendChild(ghost);
+        const w0 = ghost.getBoundingClientRect().width || 100;
+        const fontSize = 100 * (widthDesign * X) / w0;
+        const left = leftDesign * X;
+        const top = baseline * Y - fontSize * 1.05;
+        el.style.fontSize = fontSize + 'px';
+        el.style.left = left + 'px';
+        el.style.top = top + 'px';
+        el.style.width = (widthDesign * X) + 'px';
+        el.style.height = (fontSize * 1.16) + 'px';
+
+        const sw = Math.max(6, 26 * S);
+        const N = Math.ceil((widthDesign * X) / sw) + 1;
+        let seed = text.length * 7 + text.charCodeAt(0);
+        const strips = [];
+        for (let i = 0; i < N; i++) {
+          seed = (seed * 9301 + 49297) % 233280;
+          const r = seed / 233280;
+          const s = document.createElement('div');
+          s.className = 'strip';
+          s.style.left = (i * sw) + 'px';
+          s.style.width = (sw + 0.6) + 'px';
+          const sp = document.createElement('span');
+          sp.textContent = text;
+          sp.style.left = (-i * sw) + 'px';
+          s.appendChild(sp);
+          el.appendChild(s);
+          strips.push({ sp, r });
+        }
+        wordsMeta[id] = { el, strips, left, top, fontSize, widthPx: widthDesign * X };
+      }
+
+      function animateWord(id, mode, fromDir, baseDelay) {
+        const meta = wordsMeta[id];
+        if (!meta) return;
+        meta.strips.forEach(({ sp, r }) => {
+          sp.getAnimations().forEach(a => a.cancel());
+          if (reduced) {
+            sp.style.transform = mode === 'in' ? 'none' : (fromDir === 'up' ? 'translateY(-105%)' : 'translateY(105%)');
+            return;
+          }
+          const outT = fromDir === 'up' ? 'translateY(-105%)' : 'translateY(105%)';
+          const kf = mode === 'in'
+            ? [{ transform: outT }, { transform: 'none' }]
+            : [{ transform: 'none' }, { transform: outT }];
+          const easing = mode === 'in' ? 'cubic-bezier(.22,.8,.3,1)' : 'cubic-bezier(.6,0,.8,.4)';
+          sp.animate(kf, {
+            duration: 330,
+            delay: baseDelay + r * 260,
+            easing,
+            fill: 'both',
+          });
+        });
+      }
+
+      function setWordRest(id, state) {
+        const meta = wordsMeta[id];
+        if (!meta) return;
+        meta.strips.forEach(({ sp }) => {
+          sp.getAnimations().forEach(a => a.cancel());
+          sp.style.transform = state === 'in' ? 'none' : 'translateY(105%)';
+        });
+      }
+
+      // Section state
+      const track = document.getElementById('track');
+      let pos = 0;
+      let idx = 0;
+      let introDone = false;
+      let lastStep = 0;
+      let pendingDir = 0;
+      let pendingTimer = null;
+      let posAnimRaf = null;
+      let currentH = window.innerHeight;
+      const heroLampIds = ['L1', 'L2', 'L3', 'L4'];
+
+      function renderTrack() {
+        track.style.transform = `translate3d(0, ${-pos * currentH}px, 0)`;
+        const p0 = Math.max(0, Math.min(1, pos));
+        const shift = -0.82 * p0 * currentH;
+        heroLampIds.forEach(id => {
+          document.getElementById(id).style.translate = `0 ${shift}px`;
+        });
+      }
+
+      function tweenPosTo(to) {
+        if (posAnimRaf) cancelAnimationFrame(posAnimRaf);
+        if (reduced) {
+          pos = to;
+          renderTrack();
+          return;
+        }
+        const from = pos;
+        const start = performance.now();
+        const dur = 1600;
+        function tick(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          pos = from + (to - from) * e;
+          renderTrack();
+          if (t < 1) posAnimRaf = requestAnimationFrame(tick);
+        }
+        posAnimRaf = requestAnimationFrame(tick);
+      }
+
+      function triggerSectionEnter(to, forward) {
+        if (to === 1 && forward && !reduced) {
+          const w1 = document.getElementById('w1');
+          w1.animate(
+            [{ transform: `translateY(${0.1 * currentH}px)` }, { transform: 'none' }],
+            { duration: 2400, delay: 900, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }
+          );
+        }
+        if (to === 2) {
+          ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].forEach((id, i) => {
+            const el = document.getElementById(id);
+            el.getAnimations().forEach(a => a.cancel());
+            if (reduced) { el.style.opacity = '1'; el.style.transform = 'none'; return; }
+            const S = Math.min(innerWidth / (isPort() ? 390 : 1440), innerHeight / (isPort() ? 844 : 810));
+            el.animate(
+              [{ opacity: 0, transform: `translateY(${14 * S}px)` }, { opacity: 1, transform: 'none' }],
+              { duration: 420, delay: 1000 + i * 100, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }
+            );
+          });
+        }
+        if (to === 3) {
+          const tick = document.getElementById('tick');
+          if (reduced) { tick.textContent = '249'; return; }
+          const start = performance.now() + 300;
+          function count(now) {
+            if (now < start) { tick.textContent = '268'; requestAnimationFrame(count); return; }
+            const t = Math.min(1, (now - start) / 800);
+            const e = 1 - Math.pow(1 - t, 3);
+            tick.textContent = String(Math.round(268 - 19 * e));
+            if (t < 1) requestAnimationFrame(count);
+          }
+          requestAnimationFrame(count);
+        }
+      }
+
+      const WORD_MAP = { 0: 'w0', 1: 'w1', 3: 'w3' };
+
+      function go(dir) {
+        const to = idx + dir;
+        if (to < 0 || to > 3) return;
+        const from = idx;
+        idx = to;
+        const forward = dir > 0;
+        tweenPosTo(to);
+        if (WORD_MAP[from]) animateWord(WORD_MAP[from], 'out', forward ? 'up' : 'down', 400);
+        if (WORD_MAP[to]) animateWord(WORD_MAP[to], 'in', forward ? 'down' : 'up', 1100);
+        triggerSectionEnter(to, forward);
+      }
+
+      function jumpTo(target) {
+        if (target === idx) return;
+        const dir = target > idx ? 1 : -1;
+        const from = idx;
+        idx = target;
+        tweenPosTo(target);
+        if (WORD_MAP[from]) animateWord(WORD_MAP[from], 'out', dir > 0 ? 'up' : 'down', 400);
+        if (WORD_MAP[target]) animateWord(WORD_MAP[target], 'in', dir > 0 ? 'down' : 'up', 1100);
+        triggerSectionEnter(target, dir > 0);
+        lastStep = performance.now();
+      }
+
+      function step(dir) {
+        if (!introDone) return;
+        const now = performance.now();
+        const wait = 1650 - (now - lastStep);
+        if (wait > 0) {
+          pendingDir = dir;
+          if (!pendingTimer) {
+            pendingTimer = setTimeout(() => {
+              const d = pendingDir;
+              pendingDir = 0;
+              pendingTimer = null;
+              lastStep = performance.now();
+              go(d);
+            }, wait);
+          }
+          return;
+        }
+        lastStep = now;
+        go(dir);
+      }
+
+      // Wheel logic from brief
+      let lastEvt = 0, history = [], armed = true;
+      window.addEventListener('wheel', e => {
+        e.preventDefault();
+        let d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (e.deltaMode === 1) d *= 33;
+        if (e.deltaMode === 2) d *= innerHeight;
+        const a = Math.abs(d);
+        const now = performance.now();
+        const gap = now - lastEvt;
+        lastEvt = now;
+        if (a < 1) return;
+        if (gap > 180) { history = []; armed = true; }
+        const prev = history.slice(-4);
+        const avg = prev.length ? prev.reduce((s, v) => s + v, 0) / prev.length : 0;
+        history.push(a);
+        if (history.length > 8) history.shift();
+        if (prev.length && a < prev[prev.length - 1] * 0.97) armed = true;
+        const impulse = armed && (!prev.length || a > avg * 1.35 + 2);
+        if (impulse) armed = false;
+        const sustained = prev.length >= 2 && a >= avg * 0.98 && a >= 8 && now - lastStep >= 1650;
+        if (impulse || sustained) step(d > 0 ? 1 : -1);
+      }, { passive: false });
+
+      window.addEventListener('keydown', e => {
+        if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); step(1); }
+        else if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
+      });
+
+      let touchY = null, touchDone = false;
+      window.addEventListener('touchstart', e => {
+        touchY = e.touches[0].clientY;
+        touchDone = false;
+      }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        e.preventDefault();
+        if (touchDone || touchY == null) return;
+        const dy = touchY - e.touches[0].clientY;
+        if (Math.abs(dy) > 40) {
+          touchDone = true;
+          step(dy > 0 ? 1 : -1);
+        }
+      }, { passive: false });
+
+      function isPort() {
+        return innerWidth / innerHeight < 1.05 || innerWidth < 820;
+      }
+
+      function layout() {
+        const port = isPort();
+        document.documentElement.classList.toggle('port', port);
+        const fw = port ? 390 : 1440;
+        const fh = port ? 844 : 810;
+        const X = innerWidth / fw;
+        const Y = innerHeight / fh;
+        const S = Math.min(X, Y);
+        currentH = innerHeight;
+
+        document.querySelectorAll('.sec').forEach(s => { s.style.height = innerHeight + 'px'; });
+
+        // Chrome
+        chromes.forEach(({ logo, navs, soc }) => {
+          if (port) {
+            logo.style.left = (20 * X) + 'px';
+            logo.style.top = (22 * Y) + 'px';
+            logo.style.width = (20 * S) + 'px';
+            [64, 112, 163].forEach((nx, i) => {
+              navs[i].style.left = (nx * X) + 'px';
+              navs[i].style.top = (22 * Y) + 'px';
+              navs[i].style.fontSize = Math.max(12, 13 * S) + 'px';
+            });
+          } else {
+            logo.style.left = (60 * X) + 'px';
+            logo.style.top = (36 * Y) + 'px';
+            logo.style.width = (24 * S) + 'px';
+            [144, 227, 307].forEach((nx, i) => {
+              navs[i].style.left = (nx * X) + 'px';
+              navs[i].style.top = (34 * Y) + 'px';
+              navs[i].style.fontSize = Math.max(12, 17 * S) + 'px';
+            });
+            soc.style.left = (1288 * X) + 'px';
+            soc.style.top = (38 * Y) + 'px';
+            const iconSz = Math.max(16, 20 * S);
+            soc.style.gap = ((26 - 20) * S) + 'px';
+            soc.querySelectorAll('a').forEach(a => { a.style.width = iconSz + 'px'; a.style.height = iconSz + 'px'; });
+          }
+        });
+
+        // Section 1
+        placeLamp('L1', 'q3', port ? [318, 150, 104] : [1076, 259, 302], X, Y, S, port);
+        placeLamp('L4', 'q1', port ? [332, 322, 112] : [1220, 620, 320], X, Y, S, port);
+        buildGiant('w0', 'ovra', port ? [16, 530, 358] : [48, 424, 692], X, Y, S);
+        placeLamp('L2', 'q2', port ? [200, 240, 128] : [877, 443, 314], X, Y, S, port);
+        placeLamp('L3', 'q0', port ? [218, 424, 172] : [768, 783, 375], X, Y, S, port);
+
+        const price = document.getElementById('price');
+        price.style.left = ((port ? 20 : 58) * X) + 'px';
+        price.style.top = ((port ? 570 : 505) * Y) + 'px';
+        price.style.fontSize = ((port ? 22 : 28) * S) + 'px';
+
+        placeText('copy0', port ? [20, 610, 350, 15, 22] : [190, 508, 330, 17, 26], X, Y, S);
+        placeBtn('btn0', port ? [20, 722, 156, 44, 16] : [190, 662, 178, 48, 18], X, Y, S);
+
+        // Section 2
+        placeLamp('B1', 'q3', port ? [338, 110, 150, 10] : [1175, 190, 330, 14], X, Y, S, port);
+        placeLamp('B2', 'q2', port ? [392, 800, 210, 12] : [1425, 905, 470, 18], X, Y, S, port);
+        placeLamp('C',  'b',  port ? [225, 372, 300] : [455, 576, 550], X, Y, S, port);
+        placeText('copy1', port ? [20, 410, 350, 14, 21] : [822, 199, 372, 17, 27], X, Y, S);
+        document.getElementById('copy1').style.setProperty('--pgap', (30 * S) + 'px');
+        buildGiant('w1', 'concept', port ? [12, 790, 366] : [36, 756, 1022], X, Y, S);
+
+        // Section 3
+        placeText('copy2', port ? [20, 452, 350, 14, 21] : [133, 175, 420, 18, 27], X, Y, S);
+        placeBtn('btn2', port ? [20, 560, 156, 44, 15] : [133, 355, 182, 48, 18], X, Y, S);
+        const specsL = document.getElementById('specsL');
+        specsL.style.left = ((port ? 20 : 55) * X) + 'px';
+        specsL.style.top = ((port ? 642 : 540) * Y) + 'px';
+        specsL.style.fontSize = Math.max(12, (port ? 15 : 18) * S) + 'px';
+        const bd = Math.max(3, 4 * S);
+        const bSpecs = port
+          ? [[34,672,100,12,17],[154,672,100,12,17],[274,672,100,12,17],[34,740,100,12,17],[154,740,100,12,17],[274,740,100,12,17]]
+          : [[147,540,170,16,24],[333,540,170,16,24],[538,540,170,16,24],[147,652,170,16,24],[333,652,170,16,24],[538,652,170,16,24]];
+        ['b1','b2','b3','b4','b5','b6'].forEach((id, i) => {
+          placeText(id, bSpecs[i], X, Y, S);
+          document.getElementById(id).style.setProperty('--bd', bd + 'px');
+        });
+        placeLamp('X', 'c', port ? [250, 428, 196] : [997, 790, 447], X, Y, S, port);
+
+        // Section 4
+        const head = document.getElementById('head');
+        head.style.left = ((port ? 20 : 108) * X) + 'px';
+        head.style.top = ((port ? 440 : 128) * Y) + 'px';
+        head.style.fontSize = Math.max(20, (port ? 27 : 46) * S) + 'px';
+        placeBtn('btn3', port ? [20, 492, 156, 44, 15] : [109, 222, 172, 48, 18], X, Y, S);
+        setLineArt(document.getElementById('LA'), port ? 292 : 909, port ? 380 : 330, port ? 170 : 306, X, Y, S, port);
+        setLineArt(document.getElementById('LB'), port ? 226 : 1202, port ? 205 : 234, port ? 90 : 228, X, Y, S, port);
+        buildGiant('w3', 'preorder', port ? [12, 700, 366] : [44, 700, 1024], X, Y, S);
+
+        setWordRest('w0', idx === 0 ? 'in' : 'out');
+        setWordRest('w1', idx === 1 ? 'in' : 'out');
+        setWordRest('w3', idx === 3 ? 'in' : 'out');
+        renderTrack();
+      }
+
+      function runIntro() {
+        document.documentElement.classList.add('ready');
+        if (reduced) {
+          introDone = true;
+          return;
+        }
+        const m0 = wordsMeta['w0'];
+        const cx = innerWidth / 2 - (m0.left + m0.widthPx * 0.345 / 2);
+        m0.el.style.transformOrigin = `0 ${m0.fontSize * 1.05}px`;
+        m0.el.style.transform = `translate(${cx}px, 0) scale(0.345)`;
+
+        // t = 200ms small word assembles from strips
+        animateWord('w0', 'in', 'down', 200);
+
+        // t = 1600ms grow to full baseline size
+        m0.el.animate(
+          [{ transform: `translate(${cx}px, 0) scale(0.345)` }, { transform: 'none' }],
+          { duration: 1600, delay: 1600, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }
+        );
+
+        // t = 1600ms chrome fades in
+        const chromeEls = [...document.querySelectorAll('#s0 .logo, #s0 .nav-link, #s0 .soc, #btn0')];
+        chromeEls.forEach(el => {
+          el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 1600, easing: 'linear', fill: 'forwards' });
+        });
+
+        // t = 2000, 2200, 2400, 2600ms lamps drop
+        const dropOrder = [
+          { id: 'L1', delay: 2000 },
+          { id: 'L2', delay: 2200 },
+          { id: 'L4', delay: 2400 },
+          { id: 'L3', delay: 2600 },
+        ];
+        dropOrder.forEach(({ id, delay }) => {
+          const el = document.getElementById(id);
+          const rect = el.getBoundingClientRect();
+          el.animate(
+            [
+              { opacity: 1, transform: `translateY(${-(rect.bottom + 40)}px)` },
+              { opacity: 1, transform: 'none' },
+            ],
+            { duration: 850, delay, easing: 'cubic-bezier(.33,1,.68,1)', fill: 'forwards' }
+          );
+        });
+
+        // t = 2200ms price and copy fade + rise
+        const S = Math.min(innerWidth / (isPort() ? 390 : 1440), innerHeight / (isPort() ? 844 : 810));
+        ['price', 'copy0'].forEach(id => {
+          document.getElementById(id).animate(
+            [{ opacity: 0, transform: `translateY(${10 * S}px)` }, { opacity: 1, transform: 'none' }],
+            { duration: 400, delay: 2200, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }
+          );
+        });
+
+        setTimeout(() => { introDone = true; }, 3300);
+      }
+
+      // Failsafe
+      setTimeout(() => {
+        document.documentElement.classList.add('ready');
+        introDone = true;
+      }, 6000);
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(layout, 80);
+      });
+
+      Promise.all([
+        document.fonts.load('800 100px "Inter Tight"'),
+        document.fonts.load('400 16px Inter'),
+        document.fonts.load('700 16px Inter'),
+      ]).catch(() => {}).finally(() => {
+        layout();
+        runIntro();
+      });
+    })();
+  </script>
+</body>
+</html>
