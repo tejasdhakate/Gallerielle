@@ -16,6 +16,22 @@
     "tag": "FLAGSHIP"
   },
   {
+    "id": 3,
+    "num": "AUVANE",
+    "name": "Auvane",
+    "category": "Healthcare & Wellness",
+    "subcategory": "Designer Hearing Aids",
+    "city": "Studio",
+    "style": "3D Scroll",
+    "headline": "Hear the Room Come Alive — pearl ceramic 3D showcase",
+    "file": "templates/premium/auvane-hearing-aids.html",
+    "img": "assets/premium/atelier.jpg",
+    "accent": "#FFD9C2",
+    "bg": "#1C1413",
+    "surface": "#2A1F1D",
+    "tag": "FLAGSHIP"
+  },
+  {
     "id": 1,
     "num": "KARA",
     "name": "KARA STUDIO",
