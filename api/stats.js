@@ -57,7 +57,7 @@ module.exports = async function handler(req, res) {
     const id = String(body.id || '').trim();
     const event = String(body.event || '').trim();
 
-    if (!/^\d{3}$/.test(id) || Number(id) < 1 || Number(id) > 500) {
+    if (!/^\d{3}$/.test(id) || Number(id) < 1 || Number(id) > 30) {
       return res.status(400).json({ error: 'Invalid template id' });
     }
 

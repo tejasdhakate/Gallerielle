@@ -3,151 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noah Bensaid — Mobile Product Lead (#018)</title>
+  <title>Haruka Kovac — Architecture &amp; Hospitality Studio (#018)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <style>
     :root {
-      --bg: #f6f5f0;
-      --surface: #ffffff;
-      --surface2: #ebe9e1;
-      --text: #111111;
-      --muted: #5c5c57;
-      --accent: #e11d48;
-      --accent2: #111111;
-      --border: rgba(17,17,17,0.14);
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body: 'Inter', sans-serif;
+      --bg: #f2f6fb; --surface: #ffffff; --surface2: #e3edf8;
+      --text: #0b192c; --muted: #4c6078; --accent: #0284c7;
+      --accent2: #6366f1; --border: rgba(11,25,44,0.11);
+      --font-display: 'Bebas Neue', sans-serif; --font-body: 'Inter', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg); color: var(--text); font-family: var(--font-body);
-      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.025em; }
-    .container { width: min(1200px, 92vw); margin: 0 auto; }
-    
-.vis-photo-wrap, .vis-split-photo {
-  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #111;
-}
-.vis-photo, .vis-split-photo img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.vis-corner {
-  position: absolute; top: 14px; right: 14px;
-  background: rgba(10, 10, 12, 0.78); color: #fff; backdrop-filter: blur(8px);
-  padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
-  border: 1px solid rgba(255,255,255,0.16);
-}
-.vis-split-badge {
-  position: absolute; bottom: 14px; left: 14px; right: 14px;
-  background: rgba(12, 12, 16, 0.82); color: #fff; backdrop-filter: blur(12px);
-  padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
-  display: flex; justify-content: space-between; align-items: center;
-}
-.vis-split-badge small { opacity: 0.75; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.vis-split-badge strong { font-size: 0.84rem; color: var(--accent2, #fbbf24); }
-.vis-ui {
-  width: 100%; aspect-ratio: 16 / 10; padding: 18px 20px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.vis-terminal { background: #0a0c10; color: #e2e8f0; }
-.vis-bar { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #94a3b8; }
-.vis-bar span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.vis-bar span:nth-child(1) { background: #ef4444; }
-.vis-bar span:nth-child(2) { background: #f59e0b; }
-.vis-bar span:nth-child(3) { background: #10b981; }
-.vis-bar em { margin-left: 8px; font-style: normal; opacity: 0.85; }
-.vis-code { font-size: 0.75rem; line-height: 1.55; overflow: hidden; white-space: pre-wrap; color: #cbd5e1; margin: 8px 0; }
-.c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-str { color: #34d399; }
-.vis-telemetry {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.72rem; color: #94a3b8;
-}
-.vis-telemetry strong { color: #34d399; }
-.vis-dash {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, var(--surface2)), var(--surface));
-  color: var(--text);
-}
-.vis-dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.vis-dash-top small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.vis-dash-top strong { font-size: 1rem; font-family: var(--font-display); }
-.vis-kpi { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
-.vis-chart { display: flex; align-items: flex-end; gap: 8px; height: 96px; padding: 12px 0 4px; }
-.vis-chart i { flex: 1; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--accent) 42%, transparent); display: block; }
-.vis-chart i:nth-child(6) { background: var(--accent); }
-.vis-dash-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
-.vis-fintech { background: var(--surface2); color: var(--text); font-family: var(--font-body); }
-.vis-ft-card {
-  background: linear-gradient(135deg, #111827, #1f2937); color: #fff;
-  padding: 16px 18px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.18);
-}
-.vis-ft-rows { display: flex; justify-content: space-between; font-size: 0.74rem; padding-top: 8px; }
-.vis-ft-rows span { display: block; color: var(--muted); }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent); color: #fff; padding: 12px 22px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; }
+    .container { width: min(1220px, 92vw); margin: 0 auto; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: transform 0.2s, opacity 0.2s; }
     .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: transparent; color: var(--text); padding: 11px 20px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem;
-      border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease;
-    }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .dot-live {
-      width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;
-      box-shadow: 0 0 0 4px rgba(16,185,129,0.22);
-    }
-    .p-modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999;
-    }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: pointer; }
+    .p-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.76); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
     .p-modal.open { display: flex; }
-    .p-modal-box {
-      width: min(740px, 95vw); background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
-    }
-    .p-modal-close {
-      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-size: 1.4rem; cursor: pointer; z-index: 5;
-    }
+    .p-modal-box { width: min(720px, 95vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
+    .p-modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer; z-index: 5; }
     .p-modal-body { padding: 26px 28px; }
     .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
     .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
     .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
-    .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
-    .p-modal-body p { color: var(--muted); }
+    .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
     
-    .mg-nav { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
-    .mg-hero { padding: 56px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 48px; align-items: end; }
-    .mg-hero h1 { font-size: clamp(2.6rem, 5vw, 4.3rem); line-height: 1.02; }
-    .mg-drop::first-letter { float: left; font-family: var(--font-display); font-size: 3.4rem; line-height: 0.85; padding-right: 10px; color: var(--accent); font-weight: 700; }
-    .mg-spread { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; padding: 48px 0; border-bottom: 1px solid var(--border); align-items: center; cursor: pointer; }
-    .mg-spread.flip .mg-img { order: 2; }
-    .mg-img { border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--border); }
-    .mg-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
-    .mg-spread:hover .mg-img img { transform: scale(1.03); }
-    .mg-roman { font-size: 0.76rem; letter-spacing: 0.16em; color: var(--accent); font-weight: 700; }
-    .mg-spec h3 { font-size: 2rem; margin: 8px 0 12px; }
-    .mg-spec p { color: var(--muted); margin-bottom: 24px; }
-    .mg-dl { border-top: 1px solid var(--border); }
-    .mg-dl div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
-    .mg-dl dt { color: var(--muted); }
-    @media (max-width: 860px) { .mg-hero, .mg-spread { grid-template-columns: 1fr; } .mg-spread.flip .mg-img { order: 0; } }
+  /* 6 Distinct Animation Engines */
+  @keyframes animReveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes animAurora { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
+  @keyframes animBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes animEq { 0%,100% { height: 22%; } 50% { height: 95%; } }
+  @keyframes animMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .anim-reveal-up .anim-item { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .anim-reveal-up .anim-item.in-view { opacity: 1; transform: translateY(0); }
+  .anim-tilt-3d .tilt-card { transition: transform 0.18s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+  .anim-aurora-pulse .aurora-glow { animation: animAurora 9s ease-in-out infinite; }
+  .anim-type-cursor .cursor-blink { display: inline-block; width: 10px; height: 0.9em; background: var(--accent); margin-left: 4px; vertical-align: -2px; animation: animBlink 1s infinite; }
+  .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .eq-bars i { width: 3px; background: var(--accent); border-radius: 2px; height: 35%; }
+  .eq-bars.playing i { animation: animEq 0.75s ease-in-out infinite; }
+  .eq-bars.playing i:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bars.playing i:nth-child(3) { animation-delay: 0.3s; }
+  .eq-bars.playing i:nth-child(4) { animation-delay: 0.45s; }
+  /* Cart Drawer for Shopping Websites */
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+    background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
+    box-shadow: -24px 0 60px rgba(0,0,0,0.28); z-index: 950;
+    transform: translateX(102%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    display: flex; flex-direction: column; padding: 24px;
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+
+    
+    .he-center { text-align: center; padding: 44px 0 24px; max-width: 780px; margin: 0 auto; }
+    .he-center h1 { font-size: clamp(2.6rem, 5.2vw, 4.3rem); margin: 12px 0; }
+    .he-triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 24px 0 40px; }
+    .he-arch { border-top-left-radius: 220px; border-top-right-radius: 220px; overflow: hidden; aspect-ratio: 3/4; border: 1px solid var(--border); }
+    .he-arch img { width: 100%; height: 100%; object-fit: cover; }
+    .he-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
+    .he-tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+    .he-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .he-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 36px 0 60px; }
+    .he-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; cursor: pointer; }
+    .he-img { aspect-ratio: 16/10; overflow: hidden; }
+    .he-img img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 860px) { .he-triptych, .he-grid { grid-template-columns: 1fr; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -419,7 +349,7 @@
     }
 </style>
 </head>
-<body class="mg-style-3 tpl-var-1">
+<body class="anim-tilt-3d mg-style-3 tpl-var-1">
   
   <div class="mg-scroll-progress" id="mgScrollBar" aria-hidden="true"></div>
   <div class="mg-backdrop" aria-hidden="true">
@@ -436,78 +366,33 @@
 
   
     <div class="container">
-      <header class="mg-nav">
-        <strong style="font-family:var(--font-display);font-size:1.1rem;">Noah Bensaid Monograph</strong>
-        <span>Austin, USA</span>
-        <button class="btn-ghost" data-copy-email="hello@noah.bensaid.design">Inquire</button>
-      </header>
-      <section class="mg-hero">
-        <div>
-          <span class="mg-roman">EDITION #018 · MOBILE PRODUCT LEAD</span>
-          <h1 style="margin-top:12px;">Minimalist aesthetics backed by rigorous user research and production engineering.</h1>
-        </div>
-        <div>
-          <img src="https://images.unsplash.com/photo-1443521156453-f82c842b6e7f?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Noah Bensaid" onerror="this.onerror=null;this.src='../assets/portrait-male-mono.jpg'" style="width:120px;height:140px;object-fit:cover;border-radius:6px;margin-bottom:16px;" />
-          <p class="mg-drop" style="color:var(--muted);font-size:0.95rem;">With 3 years specializing in ios, android &amp; consumer fintech, I focus on removing cognitive friction so core product value lands immediately.</p>
+      <nav style="display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--border);">
+        <strong style="font-family:var(--font-display);font-size:1.25rem;">Haruka Kovac</strong>
+        <button class="btn-primary" data-copy-email="hello@haruka-kovac.co">Reserve / Inquire</button>
+      </nav>
+      <section class="he-center">
+        <span style="color:var(--accent);font-weight:700;font-size:0.82rem;">Melbourne, AU</span>
+        <h1>Crafting expressive spatial design, dining &amp; boutique stays experiences from Melbourne to global audiences.</h1>
+        <p style="color:var(--muted);">Independent studio and creative practice in Melbourne blending editorial storytelling, interactive motion, and modern digital architecture.</p>
+      </section>
+      <section class="he-triptych">
+        <div class="he-arch"><img src="https://images.unsplash.com/photo-1542042179-ff8ef4a8254f?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Haruka Kovac" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" /></div>
+        <div class="he-arch" style="margin-top:24px;"><img src="https://images.unsplash.com/photo-1487762488615-8a011458b53e?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Haruka Roast &amp; Ritual Cafe" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" /></div>
+        <div class="he-arch"><img src="https://images.unsplash.com/photo-1545261540-bb4fab425886?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Analog Monochrome Series · Haruka" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" /></div>
+      </section>
+      <section>
+        <div class="he-tabs"><button class="he-tab active" data-spec-tab data-kicker="EXPERIENCE 01" data-title="Art Direction &amp; Creative Dev" data-desc="End-to-end execution tailored for spatial design, dining &amp; boutique stays.">Art Direction &amp; Creative Dev</button><button class="he-tab " data-spec-tab data-kicker="EXPERIENCE 02" data-title="Motion Strategy" data-desc="High-craft delivery engineered for speed, clarity, and conversion.">Motion Strategy</button><button class="he-tab " data-spec-tab data-kicker="EXPERIENCE 03" data-title="Editorial Systems" data-desc="Scalable foundations built with modern tooling and zero bloat.">Editorial Systems</button><button class="he-tab " data-spec-tab data-kicker="EXPERIENCE 04" data-title="Strategy Launch" data-desc="Dedicated sprint support from concept through production rollout.">Strategy Launch</button></div>
+        <div id="specPanel" style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;max-width:780px;margin:0 auto;">
+          <span style="color:var(--accent);font-weight:700;font-size:0.8rem;">EXPERIENCE 01</span>
+          <h3 style="font-size:1.45rem;margin:6px 0;">Art Direction &amp; Creative Dev</h3>
+          <p style="color:var(--muted);">End-to-end execution tailored for spatial design, dining &amp; boutique stays.</p>
         </div>
       </section>
-      <section><article class="mg-spread " data-project-card data-title="Strata Autonomous" data-cat="Enterprise UX" data-year="2024" data-metric="-45% task time" data-summary="Live geospatial dispatch, exception triage, and automated customs workflows.">
-          <div class="mg-img"><img src="https://images.unsplash.com/photo-1586191582109-7e0c712e9460?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Strata Autonomous" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
-          <div class="mg-spec">
-            <span class="mg-roman">PLATE 01</span>
-            <h3>Strata Autonomous</h3>
-            <p>Live geospatial dispatch, exception triage, and automated customs workflows.</p>
-            <dl class="mg-dl">
-              <div><dt>Discipline</dt><dd>Enterprise UX</dd></div>
-              <div><dt>Year</dt><dd>2024</dd></div>
-              <div><dt>Outcome</dt><dd style="color:var(--accent);font-weight:700;">-45% task time</dd></div>
-            </dl>
-          </div>
-        </article><article class="mg-spread flip" data-project-card data-title="Zephyr Circadian" data-cat="iOS / Android" data-year="2025" data-metric="4.9★ rating" data-summary="Spatial soundscapes, biometric sleep insights, and Apple Watch companion.">
-          <div class="mg-img"><img src="https://images.unsplash.com/photo-1444093826349-9ce8c622f4f3?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Zephyr Circadian" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
-          <div class="mg-spec">
-            <span class="mg-roman">PLATE 02</span>
-            <h3>Zephyr Circadian</h3>
-            <p>Spatial soundscapes, biometric sleep insights, and Apple Watch companion.</p>
-            <dl class="mg-dl">
-              <div><dt>Discipline</dt><dd>iOS / Android</dd></div>
-              <div><dt>Year</dt><dd>2025</dd></div>
-              <div><dt>Outcome</dt><dd style="color:var(--accent);font-weight:700;">4.9★ rating</dd></div>
-            </dl>
-          </div>
-        </article><article class="mg-spread " data-project-card data-title="Orbit Fintech" data-cat="Mobile &amp; Web" data-year="2026" data-metric="+42% activation" data-summary="Re-architecting multi-currency treasury transfers and instant yield vaults.">
-          <div class="mg-img"><img src="https://images.unsplash.com/photo-1423068728938-d506c096081e?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Orbit Fintech" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
-          <div class="mg-spec">
-            <span class="mg-roman">PLATE 03</span>
-            <h3>Orbit Fintech</h3>
-            <p>Re-architecting multi-currency treasury transfers and instant yield vaults.</p>
-            <dl class="mg-dl">
-              <div><dt>Discipline</dt><dd>Mobile &amp; Web</dd></div>
-              <div><dt>Year</dt><dd>2026</dd></div>
-              <div><dt>Outcome</dt><dd style="color:var(--accent);font-weight:700;">+42% activation</dd></div>
-            </dl>
-          </div>
-        </article><article class="mg-spread flip" data-project-card data-title="Sable Developer" data-cat="Marketing + Docs" data-year="2023" data-metric="+38% signups" data-summary="High-converting product narrative with live API playground and pricing matrix.">
-          <div class="mg-img"><img src="https://images.unsplash.com/photo-1434730737257-3e97ad16f4b6?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Sable Developer" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
-          <div class="mg-spec">
-            <span class="mg-roman">PLATE 04</span>
-            <h3>Sable Developer</h3>
-            <p>High-converting product narrative with live API playground and pricing matrix.</p>
-            <dl class="mg-dl">
-              <div><dt>Discipline</dt><dd>Marketing + Docs</dd></div>
-              <div><dt>Year</dt><dd>2023</dd></div>
-              <div><dt>Outcome</dt><dd style="color:var(--accent);font-weight:700;">+38% signups</dd></div>
-            </dl>
-          </div>
-        </article></section>
-      <footer style="padding:40px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:0.88rem;">
-        <span>Noah Bensaid — hello@noah.bensaid.design</span>
-        <span>Booking Select 2027 Sprints</span>
-      </footer>
+      <section class="he-grid"><article class="he-card anim-item" data-project-card data-title="Haruka Roast &amp; Ritual Cafe" data-cat="Culinary Brand" data-year="2025" data-metric="4.9★ Rated" data-summary="Single-origin Nordic espresso bar and micro-bakery storefront."><div class="he-img"><img src="https://images.unsplash.com/photo-1487762488615-8a011458b53e?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Haruka Roast &amp; Ritual Cafe" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div><div style="padding:18px 20px;"><span style="color:var(--accent);font-size:0.78rem;font-weight:700;">Culinary Brand · 4.9★ Rated</span><h3 style="margin:6px 0;">Haruka Roast &amp; Ritual Cafe</h3><p style="color:var(--muted);font-size:0.9rem;">Single-origin Nordic espresso bar and micro-bakery storefront.</p></div></article><article class="he-card anim-item" data-project-card data-title="Analog Monochrome Series · Haruka" data-cat="Photography" data-year="2026" data-metric="Exhibition NYC" data-summary="Medium-format silver gelatin portraits shot across 6 coastal cities."><div class="he-img"><img src="https://images.unsplash.com/photo-1545261540-bb4fab425886?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Analog Monochrome Series · Haruka" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /></div><div style="padding:18px 20px;"><span style="color:var(--accent);font-size:0.78rem;font-weight:700;">Photography · Exhibition NYC</span><h3 style="margin:6px 0;">Analog Monochrome Series · Haruka</h3><p style="color:var(--muted);font-size:0.9rem;">Medium-format silver gelatin portraits shot across 6 coastal cities.</p></div></article><article class="he-card anim-item" data-project-card data-title="Haruka Kyoto Timber Pavilion" data-cat="Architecture" data-year="2024" data-metric="ArchDaily Top 10" data-summary="Passive-solar cypress residence overlooking terraced bamboo gardens."><div class="he-img"><img src="https://images.unsplash.com/photo-1564507555218-792291a5ed44?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Haruka Kyoto Timber Pavilion" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div><div style="padding:18px 20px;"><span style="color:var(--accent);font-size:0.78rem;font-weight:700;">Architecture · ArchDaily Top 10</span><h3 style="margin:6px 0;">Haruka Kyoto Timber Pavilion</h3><p style="color:var(--muted);font-size:0.9rem;">Passive-solar cypress residence overlooking terraced bamboo gardens.</p></div></article><article class="he-card anim-item" data-project-card data-title="Kinetic Strength Club · Haruka" data-cat="Fitness Studio" data-year="2025" data-metric="4,200 Members" data-summary="Biometric training studio combining strength telemetry and recovery labs."><div class="he-img"><img src="https://images.unsplash.com/photo-1447829172150-e5deb8972256?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Kinetic Strength Club · Haruka" onerror="this.onerror=null;this.src='../assets/editorial-brutalist-mono.jpg'" loading="lazy" /></div><div style="padding:18px 20px;"><span style="color:var(--accent);font-size:0.78rem;font-weight:700;">Fitness Studio · 4,200 Members</span><h3 style="margin:6px 0;">Kinetic Strength Club · Haruka</h3><p style="color:var(--muted);font-size:0.9rem;">Biometric training studio combining strength telemetry and recovery labs.</p></div></article></section>
     </div>
   
   <div class="ms-marquee-wrap" aria-label="Capabilities highlight strip">
-    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Prototyping</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Webflow</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>User Research</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Tailwind CSS</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Figma</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Node.js</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>iOS, Android &amp; Consumer Fintech</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Austin</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Booking Select 2027 Sprints</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Prototyping</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Webflow</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>User Research</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Tailwind CSS</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Figma</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Node.js</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>iOS, Android &amp; Consumer Fintech</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Austin</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Booking Select 2027 Sprints</span></div>
+    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Art Direction</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Creative Dev</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Motion</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Editorial</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Strategy</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Production</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Spatial Design, Dining &amp; Boutique Stays</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Melbourne</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Booking 2027 Commissions</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Art Direction</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Creative Dev</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Motion</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Editorial</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Strategy</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Production</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Spatial Design, Dining &amp; Boutique Stays</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Melbourne</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Booking 2027 Commissions</span></div>
   </div>
 
   
@@ -697,6 +582,173 @@
 </script>
 
   
+<script>
+(function() {
+  // Scroll-reveal observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in-view'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.anim-item').forEach(el => io.observe(el));
+
+  // 3D Card Tilt
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
+      card.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // Animated Counters
+  document.querySelectorAll('[data-count-target]').forEach(el => {
+    const raw = el.dataset.countTarget;
+    const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+    if (!num || isNaN(num)) return;
+    const suffix = raw.replace(/[0-9.]/g, '');
+    let step = 0;
+    const timer = setInterval(() => {
+      step++;
+      const cur = (num * step) / 24;
+      el.textContent = (Number.isInteger(num) ? Math.round(cur) : cur.toFixed(1)) + suffix;
+      if (step >= 24) { el.textContent = raw; clearInterval(timer); }
+    }, 28);
+  });
+
+  // Ad Campaign Before/After Toggle
+  document.querySelectorAll('[data-roas-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-roas-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.dataset.roasBtn;
+      const box = document.getElementById('roasPanel');
+      if (!box) return;
+      box.innerHTML = mode === 'after'
+        ? '<div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>'
+        : '<div><strong>1.4x</strong><span>Blended ROAS</span></div><div><strong>$68.00</strong><span>Cost / Acquisition</span></div><div><strong>1.3%</strong><span>Landing CVR</span></div>';
+    });
+  });
+
+  // Product Launch Spec Switcher & Hospitality Tabs
+  document.querySelectorAll('[data-spec-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-spec-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.getElementById('specPanel');
+      if (target) {
+        target.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.8rem;">' + tab.dataset.kicker + '</span><h3 style="font-size:1.75rem;margin:8px 0 10px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Developer Interactive Terminal Tabs
+  document.querySelectorAll('[data-term-cmd]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-term-cmd]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const out = document.getElementById('termOutput');
+      if (out) out.textContent = btn.dataset.termOut;
+    });
+  });
+
+  // SaaS Pricing Toggle
+  const saasTog = document.getElementById('saasPlanToggle');
+  if (saasTog) {
+    saasTog.addEventListener('click', () => {
+      const annual = saasTog.dataset.billing !== 'annual';
+      saasTog.dataset.billing = annual ? 'annual' : 'monthly';
+      saasTog.textContent = annual ? 'Annual Billing (Save 20%)' : 'Monthly Billing';
+      document.querySelectorAll('[data-price-m]').forEach(el => {
+        el.textContent = annual ? el.dataset.priceA : el.dataset.priceM;
+      });
+    });
+  }
+
+  // Creator Audio / Reel Equalizer Player
+  const playBtn = document.getElementById('reelPlayBtn');
+  const eq = document.getElementById('eqBars');
+  if (playBtn && eq) {
+    playBtn.addEventListener('click', () => {
+      const on = eq.classList.toggle('playing');
+      playBtn.textContent = on ? '❚❚ Pause Preview' : '▶ Play Reel';
+    });
+  }
+
+  // Shopping Cart & Variant Swatches
+  const cart = [];
+  const drawer = document.getElementById('cartDrawer');
+  const openCartBtn = document.getElementById('openCartBtn');
+  const closeCartBtn = document.getElementById('closeCartBtn');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartTotalEl = document.getElementById('cartTotal');
+
+  function renderCart() {
+    if (openCartBtn) {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      openCartBtn.textContent = '🛒 Bag (' + count + ')';
+    }
+    if (!cartItemsEl) return;
+    if (cart.length === 0) {
+      cartItemsEl.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Your shopping bag is empty.</p>';
+      if (cartTotalEl) cartTotalEl.textContent = '$0';
+      return;
+    }
+    let total = 0;
+    cartItemsEl.innerHTML = cart.map((item, i) => {
+      total += item.price * item.qty;
+      return '<div class="cart-row"><div><strong style="font-size:0.9rem;">' + item.title + '</strong><div style="font-size:0.78rem;color:var(--muted);">' + item.variant + ' · $' + item.price + '</div></div><div style="display:flex;align-items:center;gap:6px;"><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',-1)">-</button><span>' + item.qty + '</span><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',1)">+</button></div></div>';
+    }).join('');
+    if (cartTotalEl) cartTotalEl.textContent = '$' + total.toLocaleString();
+  }
+
+  window._cartQty = function(i, delta) {
+    cart[i].qty += delta;
+    if (cart[i].qty <= 0) cart.splice(i, 1);
+    renderCart();
+  };
+
+  document.querySelectorAll('[data-swatch]').forEach(sw => {
+    sw.addEventListener('click', e => {
+      e.stopPropagation();
+      const wrap = sw.closest('.shop-card');
+      if (!wrap) return;
+      wrap.querySelectorAll('[data-swatch]').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      wrap.dataset.selectedVariant = sw.dataset.swatch;
+    });
+  });
+
+  document.querySelectorAll('[data-add-cart]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const card = btn.closest('.shop-card');
+      const title = btn.dataset.addCart;
+      const price = parseFloat((btn.dataset.price || '120').replace(/[^0-9.]/g, '')) || 120;
+      const variant = (card && card.dataset.selectedVariant) || 'Standard';
+      const existing = cart.find(x => x.title === title && x.variant === variant);
+      if (existing) existing.qty += 1;
+      else cart.push({ title, price, variant, qty: 1 });
+      renderCart();
+      if (drawer) drawer.classList.add('open');
+    });
+  });
+
+  if (openCartBtn && drawer) openCartBtn.addEventListener('click', () => drawer.classList.add('open'));
+  if (closeCartBtn && drawer) closeCartBtn.addEventListener('click', () => drawer.classList.remove('open'));
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) return;
+      cart.length = 0;
+      renderCart();
+      const msg = document.getElementById('checkoutMsg');
+      if (msg) msg.textContent = 'Order demo confirmed — thank you for shopping!';
+    });
+  }
+})();
+</script>
+
   
 <script>
 (function() {

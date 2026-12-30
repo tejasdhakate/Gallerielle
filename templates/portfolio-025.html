@@ -3,148 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hannah Keller — Brand Strategist (#025)</title>
+  <title>Zephyrus Properties — Luxury Real Estate Advisory (#025)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <style>
     :root {
-      --bg: #f6f5f0;
-      --surface: #ffffff;
-      --surface2: #ebe9e1;
-      --text: #111111;
-      --muted: #5c5c57;
-      --accent: #e11d48;
-      --accent2: #111111;
-      --border: rgba(17,17,17,0.14);
-      --font-display: 'Playfair Display', serif;
-      --font-body: 'DM Sans', sans-serif;
+      --bg: #14070a; --surface: #210c11; --surface2: #301219;
+      --text: #fff1f2; --muted: #c29aa3; --accent: #ef4444;
+      --accent2: #fb7185; --border: rgba(255,255,255,0.11);
+      --font-display: 'Barlow Condensed', sans-serif; --font-body: 'Inter', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg); color: var(--text); font-family: var(--font-body);
-      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.025em; }
-    .container { width: min(1200px, 92vw); margin: 0 auto; }
-    
-.vis-photo-wrap, .vis-split-photo {
-  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #111;
-}
-.vis-photo, .vis-split-photo img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.vis-corner {
-  position: absolute; top: 14px; right: 14px;
-  background: rgba(10, 10, 12, 0.78); color: #fff; backdrop-filter: blur(8px);
-  padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
-  border: 1px solid rgba(255,255,255,0.16);
-}
-.vis-split-badge {
-  position: absolute; bottom: 14px; left: 14px; right: 14px;
-  background: rgba(12, 12, 16, 0.82); color: #fff; backdrop-filter: blur(12px);
-  padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
-  display: flex; justify-content: space-between; align-items: center;
-}
-.vis-split-badge small { opacity: 0.75; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.vis-split-badge strong { font-size: 0.84rem; color: var(--accent2, #fbbf24); }
-.vis-ui {
-  width: 100%; aspect-ratio: 16 / 10; padding: 18px 20px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.vis-terminal { background: #0a0c10; color: #e2e8f0; }
-.vis-bar { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #94a3b8; }
-.vis-bar span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.vis-bar span:nth-child(1) { background: #ef4444; }
-.vis-bar span:nth-child(2) { background: #f59e0b; }
-.vis-bar span:nth-child(3) { background: #10b981; }
-.vis-bar em { margin-left: 8px; font-style: normal; opacity: 0.85; }
-.vis-code { font-size: 0.75rem; line-height: 1.55; overflow: hidden; white-space: pre-wrap; color: #cbd5e1; margin: 8px 0; }
-.c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-str { color: #34d399; }
-.vis-telemetry {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.72rem; color: #94a3b8;
-}
-.vis-telemetry strong { color: #34d399; }
-.vis-dash {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, var(--surface2)), var(--surface));
-  color: var(--text);
-}
-.vis-dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.vis-dash-top small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.vis-dash-top strong { font-size: 1rem; font-family: var(--font-display); }
-.vis-kpi { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
-.vis-chart { display: flex; align-items: flex-end; gap: 8px; height: 96px; padding: 12px 0 4px; }
-.vis-chart i { flex: 1; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--accent) 42%, transparent); display: block; }
-.vis-chart i:nth-child(6) { background: var(--accent); }
-.vis-dash-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
-.vis-fintech { background: var(--surface2); color: var(--text); font-family: var(--font-body); }
-.vis-ft-card {
-  background: linear-gradient(135deg, #111827, #1f2937); color: #fff;
-  padding: 16px 18px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.18);
-}
-.vis-ft-rows { display: flex; justify-content: space-between; font-size: 0.74rem; padding-top: 8px; }
-.vis-ft-rows span { display: block; color: var(--muted); }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent); color: #fff; padding: 12px 22px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; }
+    .container { width: min(1220px, 92vw); margin: 0 auto; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: transform 0.2s, opacity 0.2s; }
     .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: transparent; color: var(--text); padding: 11px 20px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem;
-      border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease;
-    }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .dot-live {
-      width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;
-      box-shadow: 0 0 0 4px rgba(16,185,129,0.22);
-    }
-    .p-modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999;
-    }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: pointer; }
+    .p-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.76); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
     .p-modal.open { display: flex; }
-    .p-modal-box {
-      width: min(740px, 95vw); background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
-    }
-    .p-modal-close {
-      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-size: 1.4rem; cursor: pointer; z-index: 5;
-    }
+    .p-modal-box { width: min(720px, 95vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
+    .p-modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer; z-index: 5; }
     .p-modal-body { padding: 26px 28px; }
     .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
     .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
     .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
-    .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
-    .p-modal-body p { color: var(--muted); }
+    .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
     
-    .sp-shell { display: grid; grid-template-columns: 390px 1fr; min-height: 100vh; }
-    .sp-left { background: #111111; color: #ffffff; padding: 40px 34px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
-    .sp-left img { width: 96px; height: 96px; border-radius: 20px; object-fit: cover; margin-bottom: 18px; }
-    .sp-right { padding: 48px 52px; }
-    .sp-case { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; margin-bottom: 32px; cursor: pointer; }
-    .sp-case-meta { padding: 24px 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-    .sp-case-meta h3 { font-size: 1.5rem; margin: 4px 0 6px; }
-    .sp-case-meta p { color: var(--muted); font-size: 0.92rem; }
-    .sp-pill { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; white-space: nowrap; }
-    .sp-det { border-bottom: 1px solid var(--border); padding: 16px 0; }
-    .sp-det summary { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; cursor: pointer; }
-    .sp-det p { color: var(--muted); margin-top: 8px; font-size: 0.94rem; }
-    @media (max-width: 960px) { .sp-shell { grid-template-columns: 1fr; } .sp-left { position: static; height: auto; } .sp-right { padding: 28px 20px; } }
+  /* 6 Distinct Animation Engines */
+  @keyframes animReveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes animAurora { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
+  @keyframes animBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes animEq { 0%,100% { height: 22%; } 50% { height: 95%; } }
+  @keyframes animMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .anim-reveal-up .anim-item { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .anim-reveal-up .anim-item.in-view { opacity: 1; transform: translateY(0); }
+  .anim-tilt-3d .tilt-card { transition: transform 0.18s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+  .anim-aurora-pulse .aurora-glow { animation: animAurora 9s ease-in-out infinite; }
+  .anim-type-cursor .cursor-blink { display: inline-block; width: 10px; height: 0.9em; background: var(--accent); margin-left: 4px; vertical-align: -2px; animation: animBlink 1s infinite; }
+  .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .eq-bars i { width: 3px; background: var(--accent); border-radius: 2px; height: 35%; }
+  .eq-bars.playing i { animation: animEq 0.75s ease-in-out infinite; }
+  .eq-bars.playing i:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bars.playing i:nth-child(3) { animation-delay: 0.3s; }
+  .eq-bars.playing i:nth-child(4) { animation-delay: 0.45s; }
+  /* Cart Drawer for Shopping Websites */
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+    background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
+    box-shadow: -24px 0 60px rgba(0,0,0,0.28); z-index: 950;
+    transform: translateX(102%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    display: flex; flex-direction: column; padding: 24px;
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+
+    
+  @keyframes shimmerSweep { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+  @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .anim-glass-shimmer .shimmer-badge {
+    background: linear-gradient(110deg, var(--surface2) 30%, color-mix(in srgb, var(--accent) 28%, var(--surface2)) 50%, var(--surface2) 70%);
+    background-size: 200% 100%; animation: shimmerSweep 3.5s linear infinite;
+  }
+  .anim-hud-skew .hud-card { transition: transform 0.25s ease, border-color 0.25s ease; }
+  .anim-hud-skew .hud-card:hover { transform: skewX(-1.5deg) translateY(-4px); border-color: var(--accent); }
+  .vinyl-disc {
+    width: 76px; height: 76px; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent) 0 18%, #111 19% 22%, #222 23% 45%, #111 46% 100%);
+    border: 2px solid var(--border); flex-shrink: 0;
+  }
+  .music-card:hover .vinyl-disc { animation: spinVinyl 2.8s linear infinite; }
+  .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+
+    .re-banner { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 21/9; margin: 22px 0 34px; }
+    .re-banner img { width: 100%; height: 100%; object-fit: cover; }
+    .re-cap { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.78), transparent 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 34px; color: #fff; }
+    .re-est { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+    .re-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 60px; }
+    .re-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; cursor: pointer; }
+    .re-img { position: relative; aspect-ratio: 16/10; overflow: hidden; }
+    .re-img img { width: 100%; height: 100%; object-fit: cover; }
+    .re-img span { position: absolute; bottom: 12px; left: 12px; background: rgba(15,23,42,0.85); color: #fff; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+    @media (max-width: 860px) { .re-grid { grid-template-columns: 1fr; } .re-banner { aspect-ratio: 16/10; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -416,7 +362,7 @@
     }
 </style>
 </head>
-<body class="mg-style-0 tpl-var-2">
+<body class="anim-bar-grow mg-style-0 tpl-var-2">
   
   <div class="mg-scroll-progress" id="mgScrollBar" aria-hidden="true"></div>
   <div class="mg-backdrop" aria-hidden="true">
@@ -432,78 +378,27 @@
   <div class="ms-cursor-ring" id="msCursorRing" aria-hidden="true"></div>
 
   
-    <div class="sp-shell">
-      <aside class="sp-left">
-        <div>
-          <img src="https://images.unsplash.com/photo-1484660077245-24cf1757a96b?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Hannah Keller" onerror="this.onerror=null;this.src='../assets/portrait-female-light.jpg'" />
-          <h1 style="font-size:2rem;margin-bottom:8px;">Hannah Keller</h1>
-          <p style="opacity:0.75;font-size:0.92rem;margin-bottom:20px;">Brand Strategist · Warsaw</p>
-          <p style="opacity:0.85;font-size:0.94rem;line-height:1.6;">Crafting intuitive consumer tools that millions of people open every single day.</p>
+    <div class="container">
+      <nav style="display:flex;justify-content:space-between;align-items:center;padding:22px 0;">
+        <strong style="font-family:var(--font-display);font-size:1.3rem;">Zephyrus Properties</strong>
+        <button class="btn-primary" data-copy-email="team@zephyrus-properties.io">Schedule Viewing</button>
+      </nav>
+      <div class="re-banner">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Zephyrus Properties" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" />
+        <div class="re-cap">
+          <span style="font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;">Paris, FR</span>
+          <h1 style="font-size:clamp(2rem,4.4vw,3.6rem);margin-top:6px;">Curated architectural residences and private estates across Paris.</h1>
         </div>
-        <div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;font-size:0.82rem;">
-            <div><strong style="font-size:1.3rem;display:block;color:var(--accent);">55+</strong>Shipped Products</div>
-            <div><strong style="font-size:1.3rem;display:block;color:var(--accent);">100%</strong>Client Retention</div>
-          </div>
-          <button class="btn-primary" style="width:100%;justify-content:center;" data-copy-email="hello@hannah.keller.design">hello@hannah.keller.design</button>
-        </div>
-      </aside>
-      <main class="sp-right">
-        <h2 style="font-size:2.2rem;margin-bottom:24px;">Selected Work</h2>
-        <article class="sp-case" data-project-card data-title="Pebble Browser" data-cat="Desktop WebApp" data-year="2023" data-metric="120k creators" data-summary="Low-latency WebAudio synthesizer with modular patch routing and dark glass UI.">
-          <div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1465391416670-628978532ecd?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Pebble Browser" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
-  <span class="vis-corner">120k creators</span>
-</div>
-          <div class="sp-case-meta">
-            <div><span style="color:var(--accent);font-size:0.78rem;font-weight:700;">01 · Desktop WebApp</span><h3>Pebble Browser</h3><p>Low-latency WebAudio synthesizer with modular patch routing and dark glass UI.</p></div>
-            <strong class="sp-pill">120k creators</strong>
-          </div>
-        </article><article class="sp-case" data-project-card data-title="Summit Boutique" data-cat="Web Experience" data-year="2024" data-metric="+72% direct" data-summary="Atmospheric editorial storytelling and friction-free 3-step suite booking.">
-          <div class="vis-split-photo">
-  <img src="https://images.unsplash.com/photo-1431542535025-608d7b779625?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Summit Boutique" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
-  <div class="vis-split-badge">
-    <small>Web Experience / 2024</small>
-    <strong>+72% direct</strong>
-  </div>
-</div>
-          <div class="sp-case-meta">
-            <div><span style="color:var(--accent);font-size:0.78rem;font-weight:700;">02 · Web Experience</span><h3>Summit Boutique</h3><p>Atmospheric editorial storytelling and friction-free 3-step suite booking.</p></div>
-            <strong class="sp-pill">+72% direct</strong>
-          </div>
-        </article><article class="sp-case" data-project-card data-title="Grove Institutional" data-cat="Web Terminal" data-year="2025" data-metric="$180M volume" data-summary="Sub-second order book analytics with keyboard-first dark-mode ergonomics.">
-          <div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1492322166717-7e60b8914e24?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Grove Institutional" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
-  <span class="vis-corner">$180M volume</span>
-</div>
-          <div class="sp-case-meta">
-            <div><span style="color:var(--accent);font-size:0.78rem;font-weight:700;">03 · Web Terminal</span><h3>Grove Institutional</h3><p>Sub-second order book analytics with keyboard-first dark-mode ergonomics.</p></div>
-            <strong class="sp-pill">$180M volume</strong>
-          </div>
-        </article><article class="sp-case" data-project-card data-title="Beacon Minimalist" data-cat="Digital Lookbook" data-year="2026" data-metric="+51% inquiries" data-summary="Swiss-grid digital catalog and spatial room preview for bespoke craft.">
-          <div class="vis-ui vis-dash">
-  <div class="vis-dash-top">
-    <div><small>Digital Lookbook · 2026</small><strong>Beacon Minimalist</strong></div>
-    <span class="vis-kpi">+51% inquiries</span>
-  </div>
-  <div class="vis-chart"><i style="height:42%;"></i><i style="height:68%;"></i><i style="height:54%;"></i><i style="height:88%;"></i><i style="height:66%;"></i><i style="height:98%;"></i><i style="height:82%;"></i></div>
-  <div class="vis-dash-foot">
-    <span>Production Telemetry</span>
-    <span>99.98% Uptime</span>
-  </div>
-</div>
-          <div class="sp-case-meta">
-            <div><span style="color:var(--accent);font-size:0.78rem;font-weight:700;">04 · Digital Lookbook</span><h3>Beacon Minimalist</h3><p>Swiss-grid digital catalog and spatial room preview for bespoke craft.</p></div>
-            <strong class="sp-pill">+51% inquiries</strong>
-          </div>
-        </article>
-        <h2 style="font-size:2rem;margin:48px 0 18px;">Capabilities</h2>
-        <details class="sp-det" open><summary>01 — Motion &amp; Interactive Web</summary><p>60fps micro-interactions, GSAP choreography, and tactile WebGL/canvas accents.</p></details><details class="sp-det" ><summary>02 — Product UI/UX Architecture</summary><p>End-to-end user journeys, information architecture, and high-fidelity product interfaces.</p></details><details class="sp-det" ><summary>03 — Zero-to-One Launch Kits</summary><p>Interactive prototypes, investor decks, launch films, and production MVP builds.</p></details><details class="sp-det" ><summary>04 — UX &amp; Code Audits</summary><p>Deep heuristic and performance tear-downs with prioritized shipping roadmaps.</p></details>
-      </main>
+      </div>
+      <section class="re-est">
+        <div><span style="color:var(--muted);font-size:0.82rem;">Property Value: <strong id="mortPrice" style="color:var(--text);">$4.5M</strong></span><div id="mortMonthly" style="font-size:1.9rem;font-weight:800;color:var(--accent);">$18,720 / mo</div></div>
+        <div style="flex:1;min-width:240px;max-width:420px;"><input id="mortSlider" type="range" min="1.5" max="15" step="0.5" value="4.5" style="width:100%;accent-color:var(--accent);" /></div>
+      </section>
+      <section class="re-grid"><article class="re-card" data-project-card data-title="The Glass Pavilion — Zephyrus" data-cat="Beverly Hills" data-year="2025" data-metric="$8.4M" data-summary="6,200 sq ft cantilevered travertine residence with infinity pool."><div class="re-img"><img src="https://images.unsplash.com/photo-1586191582109-7e0c712e9460?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="The Glass Pavilion — Zephyrus" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /><span>$8.4M</span></div><div style="padding:20px;"><small style="color:var(--accent);font-weight:700;">Beverly Hills</small><h3 style="margin:6px 0;">The Glass Pavilion — Zephyrus</h3><p style="color:var(--muted);font-size:0.88rem;">6,200 sq ft cantilevered travertine residence with infinity pool.</p></div></article><article class="re-card" data-project-card data-title="Zephyrus Nordic Waterfront Villa" data-cat="Oslo Fjord" data-year="2026" data-metric="$4.9M" data-summary="Private boat dock, cedar sauna pavilion, and panoramic glazing."><div class="re-img"><img src="https://images.unsplash.com/photo-1444093826349-9ce8c622f4f3?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Zephyrus Nordic Waterfront Villa" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /><span>$4.9M</span></div><div style="padding:20px;"><small style="color:var(--accent);font-weight:700;">Oslo Fjord</small><h3 style="margin:6px 0;">Zephyrus Nordic Waterfront Villa</h3><p style="color:var(--muted);font-size:0.88rem;">Private boat dock, cedar sauna pavilion, and panoramic glazing.</p></div></article><article class="re-card" data-project-card data-title="Tribeca Sky Penthouse — Zephyrus" data-cat="Manhattan, NY" data-year="2025" data-metric="$11.2M" data-summary="Wrap-around landscaped terrace with private elevator landing."><div class="re-img"><img src="https://images.unsplash.com/photo-1423068728938-d506c096081e?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Tribeca Sky Penthouse — Zephyrus" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /><span>$11.2M</span></div><div style="padding:20px;"><small style="color:var(--accent);font-weight:700;">Manhattan, NY</small><h3 style="margin:6px 0;">Tribeca Sky Penthouse — Zephyrus</h3><p style="color:var(--muted);font-size:0.88rem;">Wrap-around landscaped terrace with private elevator landing.</p></div></article><article class="re-card" data-project-card data-title="Zephyrus Mediterranean Stone Estate" data-cat="Mallorca, ES" data-year="2026" data-metric="$6.1M" data-summary="Restored 18th-century finca amidst 14 acres of olive groves."><div class="re-img"><img src="https://images.unsplash.com/photo-1434730737257-3e97ad16f4b6?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Zephyrus Mediterranean Stone Estate" onerror="this.onerror=null;this.src='../assets/editorial-brutalist-mono.jpg'" loading="lazy" /><span>$6.1M</span></div><div style="padding:20px;"><small style="color:var(--accent);font-weight:700;">Mallorca, ES</small><h3 style="margin:6px 0;">Zephyrus Mediterranean Stone Estate</h3><p style="color:var(--muted);font-size:0.88rem;">Restored 18th-century finca amidst 14 acres of olive groves.</p></div></article></section>
     </div>
   
   <div class="ms-marquee-wrap" aria-label="Capabilities highlight strip">
-    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Motion</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>User Research</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Brand Identity</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Webflow</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>SaaS UX</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Tailwind CSS</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Positioning, Packaging &amp; Launch Kits</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Warsaw</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Taking 2 Retainer Partners</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Motion</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>User Research</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Brand Identity</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Webflow</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>SaaS UX</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Tailwind CSS</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Positioning, Packaging &amp; Launch Kits</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Warsaw</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Taking 2 Retainer Partners</span></div>
+    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Beverly Hills</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Oslo Fjord</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Manhattan, NY</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Mallorca, ES</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Paris</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Verified</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Architectural Estates &amp; Penthouses</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Paris</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Private Viewings Open</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Beverly Hills</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Oslo Fjord</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Manhattan, NY</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Mallorca, ES</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Paris</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Verified</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Architectural Estates &amp; Penthouses</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Paris</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Private Viewings Open</span></div>
   </div>
 
   
@@ -693,6 +588,92 @@
 </script>
 
   
+<script>
+(function() {
+  // FinTech APY Yield Slider
+  const apySlider = document.getElementById('apySlider');
+  const apyDeposit = document.getElementById('apyDeposit');
+  const apyReturn = document.getElementById('apyReturn');
+  if (apySlider && apyDeposit && apyReturn) {
+    const updApy = () => {
+      const val = parseInt(apySlider.value, 10);
+      apyDeposit.textContent = '$' + val.toLocaleString();
+      apyReturn.textContent = '+$' + Math.round(val * 0.054).toLocaleString() + ' / yr';
+    };
+    apySlider.addEventListener('input', updApy);
+    updApy();
+  }
+
+  // Real Estate Mortgage Estimator
+  const mortSlider = document.getElementById('mortSlider');
+  const mortPrice = document.getElementById('mortPrice');
+  const mortMonthly = document.getElementById('mortMonthly');
+  if (mortSlider && mortPrice && mortMonthly) {
+    const updMort = () => {
+      const m = parseFloat(mortSlider.value);
+      mortPrice.textContent = '$' + m.toFixed(1) + 'M';
+      const monthly = Math.round(m * 1000000 * 0.8 * 0.0052);
+      mortMonthly.textContent = '$' + monthly.toLocaleString() + ' / mo';
+    };
+    mortSlider.addEventListener('input', updMort);
+    updMort();
+  }
+
+  // AI Agent Streaming Prompt Simulator
+  const aiOut = document.getElementById('aiStreamOut');
+  let streamTimer = null;
+  document.querySelectorAll('[data-ai-prompt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-ai-prompt]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (!aiOut) return;
+      clearInterval(streamTimer);
+      const full = btn.dataset.aiResp;
+      let i = 0;
+      aiOut.textContent = '';
+      streamTimer = setInterval(() => {
+        i += 3;
+        aiOut.textContent = full.slice(0, i);
+        if (i >= full.length) clearInterval(streamTimer);
+      }, 18);
+    });
+  });
+
+  // MedTech Time Slot Picker & Climate Donation Tier Picker
+  document.querySelectorAll('[data-pick-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const grp = btn.dataset.pickGroup || 'default';
+      document.querySelectorAll('[data-pick-group="' + grp + '"]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const status = document.getElementById('pickStatus_' + grp);
+      if (status) status.textContent = 'Selected: ' + btn.textContent + ' — Ready to confirm.';
+    });
+  });
+
+  // DevTools API Inspector Switcher
+  const apiOut = document.getElementById('apiJsonOut');
+  document.querySelectorAll('[data-api-ep]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-api-ep]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (apiOut) apiOut.textContent = btn.dataset.apiBody;
+    });
+  });
+
+  // Generic Tab Switcher (Courses / Culinary / Music Stages)
+  document.querySelectorAll('[data-niche-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-niche-tab]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const box = document.getElementById('nicheTabPanel');
+      if (box) {
+        box.innerHTML = '<strong style="color:var(--accent);font-size:0.8rem;">' + btn.dataset.kicker + '</strong><h3 style="font-size:1.5rem;margin:6px 0;">' + btn.dataset.title + '</h3><p style="color:var(--muted);">' + btn.dataset.desc + '</p>';
+      }
+    });
+  });
+})();
+</script>
+
   
 <script>
 (function() {

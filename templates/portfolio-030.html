@@ -3,149 +3,97 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sebastian Patel — SaaS Growth Designer (#030)</title>
+  <title>Borealis Earth — Climate Tech &amp; Carbon Registry (#030)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <style>
     :root {
-      --bg: #f3f6f2;
-      --surface: #ffffff;
-      --surface2: #e3ebe1;
-      --text: #131b15;
-      --muted: #526055;
-      --accent: #15803d;
-      --accent2: #0d9488;
-      --border: rgba(19,27,21,0.11);
-      --font-display: 'Syne', sans-serif;
-      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --bg: #faf7ff; --surface: #ffffff; --surface2: #efe7ff;
+      --text: #1a0e33; --muted: #5c4d7a; --accent: #7c3aed;
+      --accent2: #db2777; --border: rgba(26,14,51,0.11);
+      --font-display: 'Oswald', sans-serif; --font-body: 'Inter', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg); color: var(--text); font-family: var(--font-body);
-      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.025em; }
-    .container { width: min(1200px, 92vw); margin: 0 auto; }
-    
-.vis-photo-wrap, .vis-split-photo {
-  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #111;
-}
-.vis-photo, .vis-split-photo img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.vis-corner {
-  position: absolute; top: 14px; right: 14px;
-  background: rgba(10, 10, 12, 0.78); color: #fff; backdrop-filter: blur(8px);
-  padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
-  border: 1px solid rgba(255,255,255,0.16);
-}
-.vis-split-badge {
-  position: absolute; bottom: 14px; left: 14px; right: 14px;
-  background: rgba(12, 12, 16, 0.82); color: #fff; backdrop-filter: blur(12px);
-  padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
-  display: flex; justify-content: space-between; align-items: center;
-}
-.vis-split-badge small { opacity: 0.75; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.vis-split-badge strong { font-size: 0.84rem; color: var(--accent2, #fbbf24); }
-.vis-ui {
-  width: 100%; aspect-ratio: 16 / 10; padding: 18px 20px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.vis-terminal { background: #0a0c10; color: #e2e8f0; }
-.vis-bar { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #94a3b8; }
-.vis-bar span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.vis-bar span:nth-child(1) { background: #ef4444; }
-.vis-bar span:nth-child(2) { background: #f59e0b; }
-.vis-bar span:nth-child(3) { background: #10b981; }
-.vis-bar em { margin-left: 8px; font-style: normal; opacity: 0.85; }
-.vis-code { font-size: 0.75rem; line-height: 1.55; overflow: hidden; white-space: pre-wrap; color: #cbd5e1; margin: 8px 0; }
-.c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-str { color: #34d399; }
-.vis-telemetry {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.72rem; color: #94a3b8;
-}
-.vis-telemetry strong { color: #34d399; }
-.vis-dash {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, var(--surface2)), var(--surface));
-  color: var(--text);
-}
-.vis-dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.vis-dash-top small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.vis-dash-top strong { font-size: 1rem; font-family: var(--font-display); }
-.vis-kpi { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
-.vis-chart { display: flex; align-items: flex-end; gap: 8px; height: 96px; padding: 12px 0 4px; }
-.vis-chart i { flex: 1; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--accent) 42%, transparent); display: block; }
-.vis-chart i:nth-child(6) { background: var(--accent); }
-.vis-dash-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
-.vis-fintech { background: var(--surface2); color: var(--text); font-family: var(--font-body); }
-.vis-ft-card {
-  background: linear-gradient(135deg, #111827, #1f2937); color: #fff;
-  padding: 16px 18px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.18);
-}
-.vis-ft-rows { display: flex; justify-content: space-between; font-size: 0.74rem; padding-top: 8px; }
-.vis-ft-rows span { display: block; color: var(--muted); }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent); color: #fff; padding: 12px 22px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; }
+    .container { width: min(1220px, 92vw); margin: 0 auto; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: transform 0.2s, opacity 0.2s; }
     .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: transparent; color: var(--text); padding: 11px 20px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem;
-      border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease;
-    }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .dot-live {
-      width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;
-      box-shadow: 0 0 0 4px rgba(16,185,129,0.22);
-    }
-    .p-modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999;
-    }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: pointer; }
+    .p-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.76); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
     .p-modal.open { display: flex; }
-    .p-modal-box {
-      width: min(740px, 95vw); background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
-    }
-    .p-modal-close {
-      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-size: 1.4rem; cursor: pointer; z-index: 5;
-    }
+    .p-modal-box { width: min(720px, 95vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
+    .p-modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer; z-index: 5; }
     .p-modal-body { padding: 26px 28px; }
     .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
     .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
     .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
-    .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
-    .p-modal-body p { color: var(--muted); }
+    .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
     
-    .pa-band { background: var(--accent); padding: 34px 0 56px; color: #fff; }
-    .pa-sheet { background: var(--surface); color: var(--text); border-radius: 26px; padding: 38px; box-shadow: 0 30px 70px rgba(0,0,0,0.22); }
-    .pa-poster-hero { padding: 34px 0 12px; display: flex; flex-direction: column; gap: 18px; }
-    .pa-poster-hero h1 { font-size: clamp(2.8rem, 6.2vw, 5.2rem); line-height: 0.96; letter-spacing: -0.03em; }
-    .pa-meta-bar { display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: center; padding-top: 20px; border-top: 1px solid var(--border); }
-    .pa-meta-bar img { width: 96px; height: 96px; border-radius: 18px; object-fit: cover; }
-    .pa-f { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
-    .pa-f.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .pa-asym { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .pa-asym > :first-child { grid-column: span 3; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; }
-    .pa-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; }
-    .pa-form { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 32px; margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .pa-form input, .pa-form textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; margin-bottom: 12px; }
-    @media (max-width: 860px) { .pa-meta-bar, .pa-asym, .pa-asym > :first-child, .pa-form { grid-template-columns: 1fr; } .pa-asym > :first-child { grid-column: span 1; } .pa-sheet { padding: 24px; } }
+  /* 6 Distinct Animation Engines */
+  @keyframes animReveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes animAurora { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
+  @keyframes animBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes animEq { 0%,100% { height: 22%; } 50% { height: 95%; } }
+  @keyframes animMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .anim-reveal-up .anim-item { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .anim-reveal-up .anim-item.in-view { opacity: 1; transform: translateY(0); }
+  .anim-tilt-3d .tilt-card { transition: transform 0.18s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+  .anim-aurora-pulse .aurora-glow { animation: animAurora 9s ease-in-out infinite; }
+  .anim-type-cursor .cursor-blink { display: inline-block; width: 10px; height: 0.9em; background: var(--accent); margin-left: 4px; vertical-align: -2px; animation: animBlink 1s infinite; }
+  .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .eq-bars i { width: 3px; background: var(--accent); border-radius: 2px; height: 35%; }
+  .eq-bars.playing i { animation: animEq 0.75s ease-in-out infinite; }
+  .eq-bars.playing i:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bars.playing i:nth-child(3) { animation-delay: 0.3s; }
+  .eq-bars.playing i:nth-child(4) { animation-delay: 0.45s; }
+  /* Cart Drawer for Shopping Websites */
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+    background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
+    box-shadow: -24px 0 60px rgba(0,0,0,0.28); z-index: 950;
+    transform: translateX(102%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    display: flex; flex-direction: column; padding: 24px;
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+
+    
+  @keyframes shimmerSweep { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+  @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .anim-glass-shimmer .shimmer-badge {
+    background: linear-gradient(110deg, var(--surface2) 30%, color-mix(in srgb, var(--accent) 28%, var(--surface2)) 50%, var(--surface2) 70%);
+    background-size: 200% 100%; animation: shimmerSweep 3.5s linear infinite;
+  }
+  .anim-hud-skew .hud-card { transition: transform 0.25s ease, border-color 0.25s ease; }
+  .anim-hud-skew .hud-card:hover { transform: skewX(-1.5deg) translateY(-4px); border-color: var(--accent); }
+  .vinyl-disc {
+    width: 76px; height: 76px; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent) 0 18%, #111 19% 22%, #222 23% 45%, #111 46% 100%);
+    border: 2px solid var(--border); flex-shrink: 0;
+  }
+  .music-card:hover .vinyl-disc { animation: spinVinyl 2.8s linear infinite; }
+  .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+
+    .cl-center { text-align: center; padding: 48px 0 24px; max-width: 840px; margin: 0 auto; }
+    .cl-center h1 { font-size: clamp(2.6rem, 5.2vw, 4.4rem); margin: 12px 0; }
+    .cl-stage { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 21/9; margin: 18px 0 36px; border: 1px solid var(--border); }
+    .cl-stage img { width: 100%; height: 100%; object-fit: cover; }
+    .cl-glass-bar { position: absolute; left: 22px; right: 22px; bottom: 22px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 18px; padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .tier-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tier-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; cursor: pointer; }
+    .tier-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .cl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 28px 0 60px; }
+    .cl-grid > :last-child { grid-column: span 3; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; }
+    .cl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; cursor: pointer; }
+    .cl-card img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 900px) { .cl-stage { aspect-ratio: 4/3; } .cl-glass-bar { position: static; margin-top: 12px; } .cl-grid, .cl-grid > :last-child { grid-template-columns: 1fr; } .cl-grid > :last-child { grid-column: span 1; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -417,7 +365,7 @@
     }
 </style>
 </head>
-<body class="mg-style-0 tpl-var-2">
+<body class="anim-glass-shimmer mg-style-0 tpl-var-2">
   
   <div class="mg-scroll-progress" id="mgScrollBar" aria-hidden="true"></div>
   <div class="mg-backdrop" aria-hidden="true">
@@ -433,83 +381,31 @@
   <div class="ms-cursor-ring" id="msCursorRing" aria-hidden="true"></div>
 
   
-    <section class="pa-band">
-      <div class="container">
-        <div class="pa-sheet">
-          <nav style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border);">
-            <strong style="font-family:var(--font-display);font-size:1.2rem;">Sebastian Patel®</strong>
-            <button class="btn-primary" data-copy-email="hello@sebastian.patel.design">Work Together</button>
-          </nav>
-          <div class="pa-poster-hero">
-            <span style="font-weight:700;color:var(--accent);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;">SaaS Growth Designer · Warsaw, Poland</span>
-            <h1>Building calm financial software, developer consoles, and editorial web flagships.</h1>
-            <div class="pa-meta-bar">
-              <img src="https://images.unsplash.com/photo-1586022045497-31fcf76fa6cc?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Sebastian Patel" onerror="this.onerror=null;this.src='../assets/portrait-male-mono.jpg'" />
-              <p style="color:var(--muted);margin:0;">After leading product and design initiatives in Warsaw, I now collaborate directly with select teams on high-impact launches.</p>
-              <a href="#posterWork" class="btn-primary">Explore Archive ↓</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <main id="posterWork" class="container" style="padding:52px 0;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:22px;">
-        <h2 style="font-size:2rem;">Selected Case Studies</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="pa-f active" data-filter-btn="all">All</button><button class="pa-f" data-filter-btn="Brand System">Brand System</button><button class="pa-f" data-filter-btn="Editorial Web">Editorial Web</button><button class="pa-f" data-filter-btn="Health Product">Health Product</button><button class="pa-f" data-filter-btn="Marketing + Docs">Marketing + Docs</button></div>
-      </div>
-      <div class="pa-asym"><article class="pa-card" data-project-card data-title="Halcyon Cultural" data-cat="Brand System" data-year="2024" data-metric="4x inbound" data-summary="Typography-first identity, kinetic posters, and modular case study engine.">
-      <div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1478186519621-557120519c4d?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Halcyon Cultural" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
-  <span class="vis-corner">4x inbound</span>
-</div>
-      <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Brand System</span><span>4x inbound</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Halcyon Cultural</h3><p style="color:var(--muted);font-size:0.9rem;">Typography-first identity, kinetic posters, and modular case study engine.</p></div>
-    </article><article class="pa-card" data-project-card data-title="Kroma Developer" data-cat="Marketing + Docs" data-year="2025" data-metric="+38% signups" data-summary="High-converting product narrative with live API playground and pricing matrix.">
-      <div class="vis-split-photo">
-  <img src="https://images.unsplash.com/photo-1422745621071-c0fc788eebfe?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Kroma Developer" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
-  <div class="vis-split-badge">
-    <small>Marketing + Docs / 2025</small>
-    <strong>+38% signups</strong>
-  </div>
-</div>
-      <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Marketing + Docs</span><span>+38% signups</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Kroma Developer</h3><p style="color:var(--muted);font-size:0.9rem;">High-converting product narrative with live API playground and pricing matrix.</p></div>
-    </article><article class="pa-card" data-project-card data-title="Strata Clinical" data-cat="Health Product" data-year="2026" data-metric="98% CSAT" data-summary="Accessible patient intake, HD video consults, and longitudinal care timelines.">
-      <div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1465391422195-6be887eb93a9?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Strata Clinical" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
-  <span class="vis-corner">98% CSAT</span>
-</div>
-      <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Health Product</span><span>98% CSAT</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Strata Clinical</h3><p style="color:var(--muted);font-size:0.9rem;">Accessible patient intake, HD video consults, and longitudinal care timelines.</p></div>
-    </article><article class="pa-card" data-project-card data-title="Zephyr Architecture" data-cat="Editorial Web" data-year="2023" data-metric="Awwwards SOTD" data-summary="Interactive digital monograph and spatial archive for a Zurich practice.">
-      <div class="vis-ui vis-dash">
-  <div class="vis-dash-top">
-    <div><small>Editorial Web · 2023</small><strong>Zephyr Architecture</strong></div>
-    <span class="vis-kpi">Awwwards SOTD</span>
-  </div>
-  <div class="vis-chart"><i style="height:42%;"></i><i style="height:68%;"></i><i style="height:54%;"></i><i style="height:88%;"></i><i style="height:66%;"></i><i style="height:98%;"></i><i style="height:82%;"></i></div>
-  <div class="vis-dash-foot">
-    <span>Production Telemetry</span>
-    <span>99.98% Uptime</span>
-  </div>
-</div>
-      <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Editorial Web</span><span>Awwwards SOTD</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Zephyr Architecture</h3><p style="color:var(--muted);font-size:0.9rem;">Interactive digital monograph and spatial archive for a Zurich practice.</p></div>
-    </article></div>
-      <section class="pa-form">
-        <div>
-          <h2 style="font-size:2rem;margin-bottom:10px;">Start a Project</h2>
-          <p style="color:var(--muted);margin-bottom:18px;">Taking 2 Retainer Partners · hello@sebastian.patel.design</p>
-          <p style="font-style:italic;color:var(--muted);">“Cleanest Figma-to-TypeScript handoff our engineering org has ever experienced. Zero visual drift in production.” — Samir Castellano</p>
-        </div>
-        <form id="contactForm">
-          <input type="text" placeholder="Your Name" required>
-          <input type="email" placeholder="Your Email" required>
-          <textarea rows="3" placeholder="Project scope & timeline..." required></textarea>
-          <button type="submit" class="btn-primary">Send Brief</button>
-          <p id="formStatus" style="margin-top:8px;color:var(--accent);font-weight:600;opacity:0;"></p>
-        </form>
+    <div class="container">
+      <nav style="display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--border);">
+        <strong style="font-family:var(--font-display);font-size:1.25rem;">Borealis Earth</strong>
+        <button class="btn-primary" data-copy-email="team@borealis-earth.io">Partner With Us</button>
+      </nav>
+      <section class="cl-center">
+        <span class="p-badge accent">Climate Tech &amp; Carbon Registry</span>
+        <h1>Next-generation clean grid &amp; ocean restoration engineered for speed, transparency, and scale.</h1>
+        <p style="color:var(--muted);">Headquartered in Vancouver, CA, Borealis Earth delivers clean grid &amp; ocean restoration trusted by ambitious teams and discerning customers worldwide.</p>
       </section>
-    </main>
+      <div class="cl-stage">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Borealis Earth" onerror="this.onerror=null;this.src='../assets/editorial-brutalist-mono.jpg'" />
+        <div class="cl-glass-bar">
+          <div>
+            <strong>Fund Direct Carbon Offset</strong>
+            <p id="pickStatus_clim" style="font-size:0.8rem;color:var(--accent);font-weight:600;margin-top:2px;">Selected: $75 — Ready to confirm.</p>
+          </div>
+          <div class="tier-row"><button type="button" class="tier-btn " data-pick-btn data-pick-group="clim">$25</button><button type="button" class="tier-btn active" data-pick-btn data-pick-group="clim">$75</button><button type="button" class="tier-btn " data-pick-btn data-pick-group="clim">$250</button><button type="button" class="tier-btn " data-pick-btn data-pick-group="clim">$1,000</button></div>
+        </div>
+      </div>
+      <section class="cl-grid"><article class="cl-card" data-project-card data-title="Borealis Grid-Scale Solar Micro #3" data-cat="Clean Energy" data-year="2026" data-metric="420 MW Installed" data-summary="Community solar arrays powering 110,000 rural households."><div style="aspect-ratio:4/5;overflow:hidden;"><img src="https://images.unsplash.com/photo-1444090542259-0af8fa96557e?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Borealis Grid-Scale Solar Micro #3" onerror="this.onerror=null;this.src='../assets/editorial-brutalist-mono.jpg'" loading="lazy" /></div><div style="padding:18px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">420 MW Installed</span><h3 style="margin:6px 0;font-size:1.15rem;">Borealis Grid-Scale Solar Micro #3</h3><p style="color:var(--muted);font-size:0.86rem;">Community solar arrays powering 110,000 rural households.</p></div></article><article class="cl-card" data-project-card data-title="Borealis Kelp Carbon Sequestration #3" data-cat="Ocean Tech" data-year="2025" data-metric="85k Tons CO2" data-summary="Automated offshore regenerative seaweed cultivation rigs."><div style="aspect-ratio:4/5;overflow:hidden;"><img src="https://images.unsplash.com/photo-1475598322381-f1b499717dda?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Borealis Kelp Carbon Sequestration #3" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div><div style="padding:18px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">85k Tons CO2</span><h3 style="margin:6px 0;font-size:1.15rem;">Borealis Kelp Carbon Sequestration #3</h3><p style="color:var(--muted);font-size:0.86rem;">Automated offshore regenerative seaweed cultivation rigs.</p></div></article><article class="cl-card" data-project-card data-title="Borealis Watershed Reforestation #3" data-cat="Biodiversity" data-year="2026" data-metric="2.4M Trees" data-summary="Drone-seeded native canopy restoration tracked via satellite."><div style="aspect-ratio:4/5;overflow:hidden;"><img src="https://images.unsplash.com/photo-1479030160180-b1860951d696?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Borealis Watershed Reforestation #3" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /></div><div style="padding:18px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">2.4M Trees</span><h3 style="margin:6px 0;font-size:1.15rem;">Borealis Watershed Reforestation #3</h3><p style="color:var(--muted);font-size:0.86rem;">Drone-seeded native canopy restoration tracked via satellite.</p></div></article><article class="cl-card" data-project-card data-title="Borealis Circular Packaging Loop #3" data-cat="Zero Waste" data-year="2025" data-metric="-92% Plastic" data-summary="Mycelium-molded industrial shipping liners replacing EPS foam."><div style="aspect-ratio:4/5;overflow:hidden;"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Borealis Circular Packaging Loop #3" onerror="this.onerror=null;this.src='../assets/project-fintech-phone.jpg'" loading="lazy" /></div><div style="padding:18px;"><span style="color:var(--accent);font-size:0.76rem;font-weight:700;">-92% Plastic</span><h3 style="margin:6px 0;font-size:1.15rem;">Borealis Circular Packaging Loop #3</h3><p style="color:var(--muted);font-size:0.86rem;">Mycelium-molded industrial shipping liners replacing EPS foam.</p></div></article></section>
+    </div>
   
   <div class="ms-marquee-wrap" aria-label="Capabilities highlight strip">
-    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Framer</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>WebGL</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>React</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Motion</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Webflow</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>User Research</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Conversion Architecture &amp; Dashboards</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Warsaw</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Taking 2 Retainer Partners</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Framer</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>WebGL</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>React</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Motion</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Webflow</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>User Research</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Conversion Architecture &amp; Dashboards</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Warsaw</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Taking 2 Retainer Partners</span></div>
+    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Clean Energy</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Ocean Tech</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Biodiversity</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Zero Waste</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Vancouver</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Verified</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Clean Grid &amp; Ocean Restoration</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Vancouver</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>v2.4 Production Live</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Clean Energy</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Ocean Tech</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Biodiversity</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Zero Waste</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Vancouver</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Verified</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Clean Grid &amp; Ocean Restoration</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Vancouver</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>v2.4 Production Live</span></div>
   </div>
 
   
@@ -699,6 +595,92 @@
 </script>
 
   
+<script>
+(function() {
+  // FinTech APY Yield Slider
+  const apySlider = document.getElementById('apySlider');
+  const apyDeposit = document.getElementById('apyDeposit');
+  const apyReturn = document.getElementById('apyReturn');
+  if (apySlider && apyDeposit && apyReturn) {
+    const updApy = () => {
+      const val = parseInt(apySlider.value, 10);
+      apyDeposit.textContent = '$' + val.toLocaleString();
+      apyReturn.textContent = '+$' + Math.round(val * 0.054).toLocaleString() + ' / yr';
+    };
+    apySlider.addEventListener('input', updApy);
+    updApy();
+  }
+
+  // Real Estate Mortgage Estimator
+  const mortSlider = document.getElementById('mortSlider');
+  const mortPrice = document.getElementById('mortPrice');
+  const mortMonthly = document.getElementById('mortMonthly');
+  if (mortSlider && mortPrice && mortMonthly) {
+    const updMort = () => {
+      const m = parseFloat(mortSlider.value);
+      mortPrice.textContent = '$' + m.toFixed(1) + 'M';
+      const monthly = Math.round(m * 1000000 * 0.8 * 0.0052);
+      mortMonthly.textContent = '$' + monthly.toLocaleString() + ' / mo';
+    };
+    mortSlider.addEventListener('input', updMort);
+    updMort();
+  }
+
+  // AI Agent Streaming Prompt Simulator
+  const aiOut = document.getElementById('aiStreamOut');
+  let streamTimer = null;
+  document.querySelectorAll('[data-ai-prompt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-ai-prompt]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (!aiOut) return;
+      clearInterval(streamTimer);
+      const full = btn.dataset.aiResp;
+      let i = 0;
+      aiOut.textContent = '';
+      streamTimer = setInterval(() => {
+        i += 3;
+        aiOut.textContent = full.slice(0, i);
+        if (i >= full.length) clearInterval(streamTimer);
+      }, 18);
+    });
+  });
+
+  // MedTech Time Slot Picker & Climate Donation Tier Picker
+  document.querySelectorAll('[data-pick-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const grp = btn.dataset.pickGroup || 'default';
+      document.querySelectorAll('[data-pick-group="' + grp + '"]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const status = document.getElementById('pickStatus_' + grp);
+      if (status) status.textContent = 'Selected: ' + btn.textContent + ' — Ready to confirm.';
+    });
+  });
+
+  // DevTools API Inspector Switcher
+  const apiOut = document.getElementById('apiJsonOut');
+  document.querySelectorAll('[data-api-ep]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-api-ep]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (apiOut) apiOut.textContent = btn.dataset.apiBody;
+    });
+  });
+
+  // Generic Tab Switcher (Courses / Culinary / Music Stages)
+  document.querySelectorAll('[data-niche-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-niche-tab]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const box = document.getElementById('nicheTabPanel');
+      if (box) {
+        box.innerHTML = '<strong style="color:var(--accent);font-size:0.8rem;">' + btn.dataset.kicker + '</strong><h3 style="font-size:1.5rem;margin:6px 0;">' + btn.dataset.title + '</h3><p style="color:var(--muted);">' + btn.dataset.desc + '</p>';
+      }
+    });
+  });
+})();
+</script>
+
   
 <script>
 (function() {

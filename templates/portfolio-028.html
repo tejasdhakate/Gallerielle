@@ -3,151 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Felix Bergstrom — Brand &amp; Identity Director (#028)</title>
+  <title>Oakhaven Cloud — Developer Cloud &amp; API Telemetry (#028)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <style>
     :root {
-      --bg: #f3f6f2;
-      --surface: #ffffff;
-      --surface2: #e3ebe1;
-      --text: #131b15;
-      --muted: #526055;
-      --accent: #15803d;
-      --accent2: #0d9488;
-      --border: rgba(19,27,21,0.11);
-      --font-display: 'Bricolage Grotesque', sans-serif;
-      --font-body: 'Manrope', sans-serif;
+      --bg: #0d0d0f; --surface: #17171b; --surface2: #222228;
+      --text: #fefce8; --muted: #a1a1aa; --accent: #eab308;
+      --accent2: #f97316; --border: rgba(255,255,255,0.12);
+      --font-display: 'Rubik', sans-serif; --font-body: 'Manrope', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg); color: var(--text); font-family: var(--font-body);
-      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.025em; }
-    .container { width: min(1200px, 92vw); margin: 0 auto; }
-    
-.vis-photo-wrap, .vis-split-photo {
-  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #111;
-}
-.vis-photo, .vis-split-photo img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.vis-corner {
-  position: absolute; top: 14px; right: 14px;
-  background: rgba(10, 10, 12, 0.78); color: #fff; backdrop-filter: blur(8px);
-  padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
-  border: 1px solid rgba(255,255,255,0.16);
-}
-.vis-split-badge {
-  position: absolute; bottom: 14px; left: 14px; right: 14px;
-  background: rgba(12, 12, 16, 0.82); color: #fff; backdrop-filter: blur(12px);
-  padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
-  display: flex; justify-content: space-between; align-items: center;
-}
-.vis-split-badge small { opacity: 0.75; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.vis-split-badge strong { font-size: 0.84rem; color: var(--accent2, #fbbf24); }
-.vis-ui {
-  width: 100%; aspect-ratio: 16 / 10; padding: 18px 20px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.vis-terminal { background: #0a0c10; color: #e2e8f0; }
-.vis-bar { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #94a3b8; }
-.vis-bar span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.vis-bar span:nth-child(1) { background: #ef4444; }
-.vis-bar span:nth-child(2) { background: #f59e0b; }
-.vis-bar span:nth-child(3) { background: #10b981; }
-.vis-bar em { margin-left: 8px; font-style: normal; opacity: 0.85; }
-.vis-code { font-size: 0.75rem; line-height: 1.55; overflow: hidden; white-space: pre-wrap; color: #cbd5e1; margin: 8px 0; }
-.c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-str { color: #34d399; }
-.vis-telemetry {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.72rem; color: #94a3b8;
-}
-.vis-telemetry strong { color: #34d399; }
-.vis-dash {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, var(--surface2)), var(--surface));
-  color: var(--text);
-}
-.vis-dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.vis-dash-top small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.vis-dash-top strong { font-size: 1rem; font-family: var(--font-display); }
-.vis-kpi { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
-.vis-chart { display: flex; align-items: flex-end; gap: 8px; height: 96px; padding: 12px 0 4px; }
-.vis-chart i { flex: 1; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--accent) 42%, transparent); display: block; }
-.vis-chart i:nth-child(6) { background: var(--accent); }
-.vis-dash-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
-.vis-fintech { background: var(--surface2); color: var(--text); font-family: var(--font-body); }
-.vis-ft-card {
-  background: linear-gradient(135deg, #111827, #1f2937); color: #fff;
-  padding: 16px 18px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.18);
-}
-.vis-ft-rows { display: flex; justify-content: space-between; font-size: 0.74rem; padding-top: 8px; }
-.vis-ft-rows span { display: block; color: var(--muted); }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent); color: #fff; padding: 12px 22px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; }
+    .container { width: min(1220px, 92vw); margin: 0 auto; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: transform 0.2s, opacity 0.2s; }
     .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: transparent; color: var(--text); padding: 11px 20px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem;
-      border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease;
-    }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .dot-live {
-      width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;
-      box-shadow: 0 0 0 4px rgba(16,185,129,0.22);
-    }
-    .p-modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999;
-    }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: pointer; }
+    .p-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.76); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
     .p-modal.open { display: flex; }
-    .p-modal-box {
-      width: min(740px, 95vw); background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
-    }
-    .p-modal-close {
-      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-size: 1.4rem; cursor: pointer; z-index: 5;
-    }
+    .p-modal-box { width: min(720px, 95vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
+    .p-modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer; z-index: 5; }
     .p-modal-body { padding: 26px 28px; }
     .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
     .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
     .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
-    .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
-    .p-modal-body p { color: var(--muted); }
+    .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
     
-    .mg-nav { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
-    .mg-hero { padding: 56px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 48px; align-items: end; }
-    .mg-hero h1 { font-size: clamp(2.6rem, 5vw, 4.3rem); line-height: 1.02; }
-    .mg-drop::first-letter { float: left; font-family: var(--font-display); font-size: 3.4rem; line-height: 0.85; padding-right: 10px; color: var(--accent); font-weight: 700; }
-    .mg-spread { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; padding: 48px 0; border-bottom: 1px solid var(--border); align-items: center; cursor: pointer; }
-    .mg-spread.flip .mg-img { order: 2; }
-    .mg-img { border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--border); }
-    .mg-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
-    .mg-spread:hover .mg-img img { transform: scale(1.03); }
-    .mg-roman { font-size: 0.76rem; letter-spacing: 0.16em; color: var(--accent); font-weight: 700; }
-    .mg-spec h3 { font-size: 2rem; margin: 8px 0 12px; }
-    .mg-spec p { color: var(--muted); margin-bottom: 24px; }
-    .mg-dl { border-top: 1px solid var(--border); }
-    .mg-dl div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
-    .mg-dl dt { color: var(--muted); }
-    @media (max-width: 860px) { .mg-hero, .mg-spread { grid-template-columns: 1fr; } .mg-spread.flip .mg-img { order: 0; } }
+  /* 6 Distinct Animation Engines */
+  @keyframes animReveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes animAurora { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
+  @keyframes animBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes animEq { 0%,100% { height: 22%; } 50% { height: 95%; } }
+  @keyframes animMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .anim-reveal-up .anim-item { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .anim-reveal-up .anim-item.in-view { opacity: 1; transform: translateY(0); }
+  .anim-tilt-3d .tilt-card { transition: transform 0.18s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+  .anim-aurora-pulse .aurora-glow { animation: animAurora 9s ease-in-out infinite; }
+  .anim-type-cursor .cursor-blink { display: inline-block; width: 10px; height: 0.9em; background: var(--accent); margin-left: 4px; vertical-align: -2px; animation: animBlink 1s infinite; }
+  .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .eq-bars i { width: 3px; background: var(--accent); border-radius: 2px; height: 35%; }
+  .eq-bars.playing i { animation: animEq 0.75s ease-in-out infinite; }
+  .eq-bars.playing i:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bars.playing i:nth-child(3) { animation-delay: 0.3s; }
+  .eq-bars.playing i:nth-child(4) { animation-delay: 0.45s; }
+  /* Cart Drawer for Shopping Websites */
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+    background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
+    box-shadow: -24px 0 60px rgba(0,0,0,0.28); z-index: 950;
+    transform: translateX(102%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    display: flex; flex-direction: column; padding: 24px;
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+
+    
+  @keyframes shimmerSweep { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+  @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .anim-glass-shimmer .shimmer-badge {
+    background: linear-gradient(110deg, var(--surface2) 30%, color-mix(in srgb, var(--accent) 28%, var(--surface2)) 50%, var(--surface2) 70%);
+    background-size: 200% 100%; animation: shimmerSweep 3.5s linear infinite;
+  }
+  .anim-hud-skew .hud-card { transition: transform 0.25s ease, border-color 0.25s ease; }
+  .anim-hud-skew .hud-card:hover { transform: skewX(-1.5deg) translateY(-4px); border-color: var(--accent); }
+  .vinyl-disc {
+    width: 76px; height: 76px; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent) 0 18%, #111 19% 22%, #222 23% 45%, #111 46% 100%);
+    border: 2px solid var(--border); flex-shrink: 0;
+  }
+  .music-card:hover .vinyl-disc { animation: spinVinyl 2.8s linear infinite; }
+  .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+
+    .dt-split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; padding: 44px 0 32px; }
+    .dt-split h1 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); margin: 12px 0; }
+    .dt-api { background: #07090e; border: 1px solid var(--border); border-radius: 18px; padding: 22px; font-family: 'JetBrains Mono', monospace; display: flex; flex-direction: column; justify-content: space-between; }
+    .dt-ep { background: transparent; border: 1px solid rgba(255,255,255,0.16); color: #94a3b8; padding: 6px 12px; border-radius: 6px; font-family: inherit; font-size: 0.74rem; cursor: pointer; }
+    .dt-ep.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .dt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 20px 0 60px; }
+    .dt-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; cursor: pointer; }
+    .dt-card img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 960px) { .dt-split { grid-template-columns: 1fr; } .dt-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .dt-grid { grid-template-columns: 1fr; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -419,7 +362,7 @@
     }
 </style>
 </head>
-<body class="mg-style-3 tpl-var-2">
+<body class="anim-stream-fade mg-style-3 tpl-var-2">
   
   <div class="mg-scroll-progress" id="mgScrollBar" aria-hidden="true"></div>
   <div class="mg-backdrop" aria-hidden="true">
@@ -436,78 +379,47 @@
 
   
     <div class="container">
-      <header class="mg-nav">
-        <strong style="font-family:var(--font-display);font-size:1.1rem;">Felix Bergstrom Monograph</strong>
-        <span>Barcelona, Spain</span>
-        <button class="btn-ghost" data-copy-email="hello@felix.bergstrom.design">Inquire</button>
-      </header>
-      <section class="mg-hero">
-        <div>
-          <span class="mg-roman">EDITION #028 · BRAND &AMP; IDENTITY DIRECTOR</span>
-          <h1 style="margin-top:12px;">Independent creative direction for architecture, culture, and modern software companies.</h1>
+      <nav style="display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--border);">
+        <strong style="font-family:JetBrains Mono,monospace;">Oakhaven Cloud</strong>
+        <button class="btn-primary" data-copy-email="team@oakhaven-cloud.io">Get API Docs</button>
+      </nav>
+      <section class="dt-split">
+        <div class="dt-api">
+          <div>
+            <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+              <button class="dt-ep active" data-api-ep data-api-body="{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;latency_p99&quot;: &quot;0.4ms&quot;,
+  &quot;region&quot;: &quot;global-edge&quot;
+}">GET /v2/traces</button>
+              <button class="dt-ep" data-api-ep data-api-body="{
+  &quot;deployment&quot;: &quot;ready&quot;,
+  &quot;preview_url&quot;: &quot;https://edge.app&quot;,
+  &quot;build_ms&quot;: 420
+}">POST /v2/deploy</button>
+            </div>
+            <pre id="apiJsonOut" style="font-size:0.84rem;color:#38bdf8;white-space:pre-wrap;line-height:1.6;">{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;latency_p99&quot;: &quot;0.4ms&quot;,
+  &quot;region&quot;: &quot;global-edge&quot;
+}</pre>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;margin-top:16px;font-size:0.74rem;color:#94a3b8;">TLS 1.3 · 99.99% SLA · Edge Compute</div>
         </div>
-        <div>
-          <img src="https://images.unsplash.com/photo-1585061146336-4a16e52e56e1?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Felix Bergstrom" onerror="this.onerror=null;this.src='../assets/portrait-male-mono.jpg'" style="width:120px;height:140px;object-fit:cover;border-radius:6px;margin-bottom:16px;" />
-          <p class="mg-drop" style="color:var(--muted);font-size:0.95rem;">With 14 years specializing in visual systems &amp; editorial direction, I focus on removing cognitive friction so core product value lands immediately.</p>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="p-badge accent">Developer Cloud &amp; API Telemetry</span>
+            <h1>Next-generation edge sdks &amp; observability engineered for speed, transparency, and scale.</h1>
+            <p style="color:var(--muted);">Headquartered in San Diego, USA, Oakhaven Cloud delivers edge sdks &amp; observability trusted by ambitious teams and discerning customers worldwide.</p>
+          </div>
+          <div style="display:flex;gap:14px;margin-top:18px;"><span class="p-badge">Observability</span><span class="p-badge">CI / CD</span><span class="p-badge">API Gateway</span></div>
         </div>
       </section>
-      <section><article class="mg-spread " data-project-card data-title="Canvas Developer" data-cat="Marketing + Docs" data-year="2026" data-metric="+38% signups" data-summary="High-converting product narrative with live API playground and pricing matrix.">
-          <div class="mg-img"><img src="https://images.unsplash.com/photo-1544259342-306eccfec481?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Canvas Developer" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
-          <div class="mg-spec">
-            <span class="mg-roman">PLATE 01</span>
-            <h3>Canvas Developer</h3>
-            <p>High-converting product narrative with live API playground and pricing matrix.</p>
-            <dl class="mg-dl">
-              <div><dt>Discipline</dt><dd>Marketing + Docs</dd></div>
-              <div><dt>Year</dt><dd>2026</dd></div>
-              <div><dt>Outcome</dt><dd style="color:var(--accent);font-weight:700;">+38% signups</dd></div>
-            </dl>
-          </div>
-        </article><article class="mg-spread flip" data-project-card data-title="Meridian AI" data-cat="SaaS Platform" data-year="2023" data-metric="3.4x retention" data-summary="Unified spatial workspace for citation graphs, streaming synthesis, and docs.">
-          <div class="mg-img"><img src="https://images.unsplash.com/photo-1561266322-ccd177d44cff?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Meridian AI" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
-          <div class="mg-spec">
-            <span class="mg-roman">PLATE 02</span>
-            <h3>Meridian AI</h3>
-            <p>Unified spatial workspace for citation graphs, streaming synthesis, and docs.</p>
-            <dl class="mg-dl">
-              <div><dt>Discipline</dt><dd>SaaS Platform</dd></div>
-              <div><dt>Year</dt><dd>2023</dd></div>
-              <div><dt>Outcome</dt><dd style="color:var(--accent);font-weight:700;">3.4x retention</dd></div>
-            </dl>
-          </div>
-        </article><article class="mg-spread " data-project-card data-title="Obsidian Cloud" data-cat="Design System" data-year="2024" data-metric="50% faster UI" data-summary="Multi-product token library and trace telemetry UI for 40+ engineering teams.">
-          <div class="mg-img"><img src="https://images.unsplash.com/photo-1569026905912-8cdac63a8084?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Obsidian Cloud" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
-          <div class="mg-spec">
-            <span class="mg-roman">PLATE 03</span>
-            <h3>Obsidian Cloud</h3>
-            <p>Multi-product token library and trace telemetry UI for 40+ engineering teams.</p>
-            <dl class="mg-dl">
-              <div><dt>Discipline</dt><dd>Design System</dd></div>
-              <div><dt>Year</dt><dd>2024</dd></div>
-              <div><dt>Outcome</dt><dd style="color:var(--accent);font-weight:700;">50% faster UI</dd></div>
-            </dl>
-          </div>
-        </article><article class="mg-spread flip" data-project-card data-title="Atelier Fintech" data-cat="Mobile &amp; Web" data-year="2025" data-metric="+42% activation" data-summary="Re-architecting multi-currency treasury transfers and instant yield vaults.">
-          <div class="mg-img"><img src="https://images.unsplash.com/photo-1423853978401-35df4077ff7d?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Atelier Fintech" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
-          <div class="mg-spec">
-            <span class="mg-roman">PLATE 04</span>
-            <h3>Atelier Fintech</h3>
-            <p>Re-architecting multi-currency treasury transfers and instant yield vaults.</p>
-            <dl class="mg-dl">
-              <div><dt>Discipline</dt><dd>Mobile &amp; Web</dd></div>
-              <div><dt>Year</dt><dd>2025</dd></div>
-              <div><dt>Outcome</dt><dd style="color:var(--accent);font-weight:700;">+42% activation</dd></div>
-            </dl>
-          </div>
-        </article></section>
-      <footer style="padding:40px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:0.88rem;">
-        <span>Felix Bergstrom — hello@felix.bergstrom.design</span>
-        <span>Booking Select 2027 Sprints</span>
-      </footer>
+      <section class="dt-grid"><article class="dt-card" data-project-card data-title="Oakhaven Edge Telemetry SDK #4" data-cat="Observability" data-year="2026" data-metric="0.1ms Overhead" data-summary="OpenTelemetry-native distributed tracing for Node, Go, and Rust."><div style="aspect-ratio:16/9;overflow:hidden;border-radius:10px;margin-bottom:12px;"><img src="https://images.unsplash.com/photo-1570736097518-a9238d359f08?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Oakhaven Edge Telemetry SDK #4" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /></div><span style="color:var(--accent);font-family:JetBrains Mono,monospace;font-size:0.74rem;">0.1ms Overhead</span><h3 style="margin:6px 0;font-size:1.06rem;">Oakhaven Edge Telemetry SDK #4</h3><p style="color:var(--muted);font-size:0.82rem;">OpenTelemetry-native distributed tracing for Node, Go, and Rust.</p></article><article class="dt-card" data-project-card data-title="Oakhaven Instant Preview Branches #4" data-cat="CI / CD" data-year="2025" data-metric="4s Spinup" data-summary="Ephemeral database + preview URLs on every GitHub pull request."><div style="aspect-ratio:16/9;overflow:hidden;border-radius:10px;margin-bottom:12px;"><img src="https://images.unsplash.com/photo-1586680040389-e2a7347d8572?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Oakhaven Instant Preview Branches #4" onerror="this.onerror=null;this.src='../assets/project-fintech-phone.jpg'" loading="lazy" /></div><span style="color:var(--accent);font-family:JetBrains Mono,monospace;font-size:0.74rem;">4s Spinup</span><h3 style="margin:6px 0;font-size:1.06rem;">Oakhaven Instant Preview Branches #4</h3><p style="color:var(--muted);font-size:0.82rem;">Ephemeral database + preview URLs on every GitHub pull request.</p></article><article class="dt-card" data-project-card data-title="Oakhaven Schema-Safe GraphQL #4" data-cat="API Gateway" data-year="2026" data-metric="99.999% SLA" data-summary="Federated edge caching with automatic breaking-change checks."><div style="aspect-ratio:16/9;overflow:hidden;border-radius:10px;margin-bottom:12px;"><img src="https://images.unsplash.com/photo-1567548341116-4f01d57fb87f?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Oakhaven Schema-Safe GraphQL #4" onerror="this.onerror=null;this.src='../assets/editorial-brutalist-mono.jpg'" loading="lazy" /></div><span style="color:var(--accent);font-family:JetBrains Mono,monospace;font-size:0.74rem;">99.999% SLA</span><h3 style="margin:6px 0;font-size:1.06rem;">Oakhaven Schema-Safe GraphQL #4</h3><p style="color:var(--muted);font-size:0.82rem;">Federated edge caching with automatic breaking-change checks.</p></article><article class="dt-card" data-project-card data-title="Oakhaven Zero-Trust Secrets Vault #4" data-cat="Security" data-year="2025" data-metric="AES-256-GCM" data-summary="Ephemeral OIDC credentials injected directly at container boot."><div style="aspect-ratio:16/9;overflow:hidden;border-radius:10px;margin-bottom:12px;"><img src="https://images.unsplash.com/photo-1585150334554-8689cfe32819?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Oakhaven Zero-Trust Secrets Vault #4" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div><span style="color:var(--accent);font-family:JetBrains Mono,monospace;font-size:0.74rem;">AES-256-GCM</span><h3 style="margin:6px 0;font-size:1.06rem;">Oakhaven Zero-Trust Secrets Vault #4</h3><p style="color:var(--muted);font-size:0.82rem;">Ephemeral OIDC credentials injected directly at container boot.</p></article></section>
     </div>
   
   <div class="ms-marquee-wrap" aria-label="Capabilities highlight strip">
-    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>TypeScript</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Next.js</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>SaaS UX</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Design Systems</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Figma</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Motion</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Visual Systems &amp; Editorial Direction</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Barcelona</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Booking Select 2027 Sprints</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>TypeScript</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Next.js</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>SaaS UX</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Design Systems</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Figma</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Motion</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Visual Systems &amp; Editorial Direction</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Barcelona</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Booking Select 2027 Sprints</span></div>
+    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Observability</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>CI / CD</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>API Gateway</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Security</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>San Diego</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Verified</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Edge SDKs &amp; Observability</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>San Diego</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>v2.4 Production Live</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Observability</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>CI / CD</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>API Gateway</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Security</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>San Diego</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Verified</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Edge SDKs &amp; Observability</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>San Diego</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>v2.4 Production Live</span></div>
   </div>
 
   
@@ -697,6 +609,92 @@
 </script>
 
   
+<script>
+(function() {
+  // FinTech APY Yield Slider
+  const apySlider = document.getElementById('apySlider');
+  const apyDeposit = document.getElementById('apyDeposit');
+  const apyReturn = document.getElementById('apyReturn');
+  if (apySlider && apyDeposit && apyReturn) {
+    const updApy = () => {
+      const val = parseInt(apySlider.value, 10);
+      apyDeposit.textContent = '$' + val.toLocaleString();
+      apyReturn.textContent = '+$' + Math.round(val * 0.054).toLocaleString() + ' / yr';
+    };
+    apySlider.addEventListener('input', updApy);
+    updApy();
+  }
+
+  // Real Estate Mortgage Estimator
+  const mortSlider = document.getElementById('mortSlider');
+  const mortPrice = document.getElementById('mortPrice');
+  const mortMonthly = document.getElementById('mortMonthly');
+  if (mortSlider && mortPrice && mortMonthly) {
+    const updMort = () => {
+      const m = parseFloat(mortSlider.value);
+      mortPrice.textContent = '$' + m.toFixed(1) + 'M';
+      const monthly = Math.round(m * 1000000 * 0.8 * 0.0052);
+      mortMonthly.textContent = '$' + monthly.toLocaleString() + ' / mo';
+    };
+    mortSlider.addEventListener('input', updMort);
+    updMort();
+  }
+
+  // AI Agent Streaming Prompt Simulator
+  const aiOut = document.getElementById('aiStreamOut');
+  let streamTimer = null;
+  document.querySelectorAll('[data-ai-prompt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-ai-prompt]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (!aiOut) return;
+      clearInterval(streamTimer);
+      const full = btn.dataset.aiResp;
+      let i = 0;
+      aiOut.textContent = '';
+      streamTimer = setInterval(() => {
+        i += 3;
+        aiOut.textContent = full.slice(0, i);
+        if (i >= full.length) clearInterval(streamTimer);
+      }, 18);
+    });
+  });
+
+  // MedTech Time Slot Picker & Climate Donation Tier Picker
+  document.querySelectorAll('[data-pick-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const grp = btn.dataset.pickGroup || 'default';
+      document.querySelectorAll('[data-pick-group="' + grp + '"]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const status = document.getElementById('pickStatus_' + grp);
+      if (status) status.textContent = 'Selected: ' + btn.textContent + ' — Ready to confirm.';
+    });
+  });
+
+  // DevTools API Inspector Switcher
+  const apiOut = document.getElementById('apiJsonOut');
+  document.querySelectorAll('[data-api-ep]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-api-ep]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (apiOut) apiOut.textContent = btn.dataset.apiBody;
+    });
+  });
+
+  // Generic Tab Switcher (Courses / Culinary / Music Stages)
+  document.querySelectorAll('[data-niche-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-niche-tab]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const box = document.getElementById('nicheTabPanel');
+      if (box) {
+        box.innerHTML = '<strong style="color:var(--accent);font-size:0.8rem;">' + btn.dataset.kicker + '</strong><h3 style="font-size:1.5rem;margin:6px 0;">' + btn.dataset.title + '</h3><p style="color:var(--muted);">' + btn.dataset.desc + '</p>';
+      }
+    });
+  });
+})();
+</script>
+
   
 <script>
 (function() {

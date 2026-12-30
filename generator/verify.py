@@ -9,13 +9,19 @@ def main():
     with open(os.path.join(base, "data", "portfolios.json"), encoding="utf-8") as f:
         data = json.load(f)
 
-    assert len(data) == 500, f"Expected 500, got {len(data)}"
+    assert len(data) == 30, f"Expected 30, got {len(data)}"
     names = {p["name"] for p in data}
     emails = {p["email"] for p in data}
+    layout_ids = {p["layoutId"] for p in data}
     proj_titles = [pr["title"] for p in data for pr in p["projects"]]
-    assert len(names) == 500, f"Duplicate names found: {len(names)}"
-    assert len(emails) == 500, f"Duplicate emails found: {len(emails)}"
-    assert len(set(proj_titles)) == 2000, f"Duplicate project titles found: {len(set(proj_titles))}"
+    assert len(names) == 30, f"Duplicate names found: {len(names)}"
+    assert len(emails) == 30, f"Duplicate emails found: {len(emails)}"
+    assert len(layout_ids) == 30, f"Duplicate layoutId architectures found: {len(layout_ids)}"
+    assert len(set(proj_titles)) == 120, f"Duplicate project titles found: {len(set(proj_titles))}"
+
+    tpl_files = sorted(f for f in os.listdir(os.path.join(base, "templates")) if f.endswith(".html"))
+    expected_files = sorted(p["filename"] for p in data)
+    assert tpl_files == expected_files, f"Stale/missing template files: {len(tpl_files)} vs {len(expected_files)}"
 
     assets = set(os.listdir(os.path.join(base, "assets")))
     layouts = {}
@@ -48,8 +54,8 @@ def main():
         unique_imgs.update(local_refs)
         unique_imgs.update(remote_refs)
 
-    assert len(json_img_bases) == 3000 and len(set(json_img_bases)) == 3000, (
-        f"Expected 3000 globally unique URLs in portfolios.json, got {len(set(json_img_bases))}/{len(json_img_bases)}"
+    assert len(json_img_bases) == 180 and len(set(json_img_bases)) == 180, (
+        f"Expected 180 globally unique URLs in portfolios.json, got {len(set(json_img_bases))}/{len(json_img_bases)}"
     )
 
     idx_path = os.path.join(base, "index.html")
@@ -57,9 +63,27 @@ def main():
     idx_txt = open(idx_path, encoding="utf-8").read()
     assert "<title>Gallerielle" in idx_txt and "Galler<em>ielle</em>" in idx_txt, "Gallerielle title missing in index.html"
 
-    print("VERIFIED: 500 templates, 3000 unique images, Gallerielle title set, zero SVGs, all asset paths valid")
-    print("Unique photo assets across templates:", len(unique_imgs))
-    print("Layouts:", layouts)
+    prem_dir = os.path.join(base, "templates", "premium")
+    prem_files = sorted(f for f in os.listdir(prem_dir) if f.endswith(".html"))
+    expected_prem = ["aarogya-hospital.html", "kara-studio.html", "ovra-lamp.html"]
+    assert prem_files == expected_prem, f"Unexpected premium template files: {prem_files}"
+
+    cat_path = os.path.join(base, "assets", "premium", "catalog.json")
+    with open(cat_path, encoding="utf-8") as cf:
+        prem_cat = json.load(cf)
+    assert len(prem_cat) == 3, f"Expected 3 premium catalog entries, got {len(prem_cat)}"
+    cat_files = sorted(os.path.basename(item["file"]) for item in prem_cat)
+    assert cat_files == expected_prem, f"Premium catalog mismatch: {cat_files}"
+    for item in prem_cat:
+        img = item.get("img", "")
+        if img and not img.startswith("https://"):
+            assert os.path.isfile(os.path.join(base, img)), f"Missing premium image {img}"
+        html_path = os.path.join(base, item["file"])
+        assert os.path.isfile(html_path), f"Missing premium HTML {html_path}"
+
+    print("VERIFIED: 30 unique portfolio templates (30 distinct layouts, 180 unique images) + 3 unique premium templates, zero SVGs, zero duplicates")
+    print("Unique photo assets rendered across portfolio templates:", len(unique_imgs))
+    print("Layouts:", len(layouts))
 
 
 if __name__ == "__main__":

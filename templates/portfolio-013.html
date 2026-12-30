@@ -3,160 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sofia Pereira — Visual Systems Lead (#013)</title>
+  <title>Cedric Kulkarni — Full-Stack &amp; Open Source Developer (#013)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <style>
     :root {
-      --bg: #faf7f2;
-      --surface: #ffffff;
-      --surface2: #f1ebe0;
-      --text: #1c1917;
-      --muted: #68625d;
-      --accent: #ea580c;
-      --accent2: #9a3412;
-      --border: rgba(28,25,23,0.11);
-      --font-display: 'Syne', sans-serif;
-      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --bg: #040c14; --surface: #0b1724; --surface2: #122336;
+      --text: #ecfeff; --muted: #8da9bc; --accent: #06b6d4;
+      --accent2: #3b82f6; --border: rgba(255,255,255,0.11);
+      --font-display: 'Cormorant Garamond', serif; --font-body: 'DM Sans', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg); color: var(--text); font-family: var(--font-body);
-      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.025em; }
-    .container { width: min(1200px, 92vw); margin: 0 auto; }
-    
-.vis-photo-wrap, .vis-split-photo {
-  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #111;
-}
-.vis-photo, .vis-split-photo img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.vis-corner {
-  position: absolute; top: 14px; right: 14px;
-  background: rgba(10, 10, 12, 0.78); color: #fff; backdrop-filter: blur(8px);
-  padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
-  border: 1px solid rgba(255,255,255,0.16);
-}
-.vis-split-badge {
-  position: absolute; bottom: 14px; left: 14px; right: 14px;
-  background: rgba(12, 12, 16, 0.82); color: #fff; backdrop-filter: blur(12px);
-  padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
-  display: flex; justify-content: space-between; align-items: center;
-}
-.vis-split-badge small { opacity: 0.75; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.vis-split-badge strong { font-size: 0.84rem; color: var(--accent2, #fbbf24); }
-.vis-ui {
-  width: 100%; aspect-ratio: 16 / 10; padding: 18px 20px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.vis-terminal { background: #0a0c10; color: #e2e8f0; }
-.vis-bar { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #94a3b8; }
-.vis-bar span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.vis-bar span:nth-child(1) { background: #ef4444; }
-.vis-bar span:nth-child(2) { background: #f59e0b; }
-.vis-bar span:nth-child(3) { background: #10b981; }
-.vis-bar em { margin-left: 8px; font-style: normal; opacity: 0.85; }
-.vis-code { font-size: 0.75rem; line-height: 1.55; overflow: hidden; white-space: pre-wrap; color: #cbd5e1; margin: 8px 0; }
-.c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-str { color: #34d399; }
-.vis-telemetry {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.72rem; color: #94a3b8;
-}
-.vis-telemetry strong { color: #34d399; }
-.vis-dash {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, var(--surface2)), var(--surface));
-  color: var(--text);
-}
-.vis-dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.vis-dash-top small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.vis-dash-top strong { font-size: 1rem; font-family: var(--font-display); }
-.vis-kpi { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
-.vis-chart { display: flex; align-items: flex-end; gap: 8px; height: 96px; padding: 12px 0 4px; }
-.vis-chart i { flex: 1; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--accent) 42%, transparent); display: block; }
-.vis-chart i:nth-child(6) { background: var(--accent); }
-.vis-dash-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
-.vis-fintech { background: var(--surface2); color: var(--text); font-family: var(--font-body); }
-.vis-ft-card {
-  background: linear-gradient(135deg, #111827, #1f2937); color: #fff;
-  padding: 16px 18px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.18);
-}
-.vis-ft-rows { display: flex; justify-content: space-between; font-size: 0.74rem; padding-top: 8px; }
-.vis-ft-rows span { display: block; color: var(--muted); }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent); color: #fff; padding: 12px 22px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; }
+    .container { width: min(1220px, 92vw); margin: 0 auto; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: transform 0.2s, opacity 0.2s; }
     .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: transparent; color: var(--text); padding: 11px 20px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem;
-      border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease;
-    }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .dot-live {
-      width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;
-      box-shadow: 0 0 0 4px rgba(16,185,129,0.22);
-    }
-    .p-modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999;
-    }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: pointer; }
+    .p-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.76); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
     .p-modal.open { display: flex; }
-    .p-modal-box {
-      width: min(740px, 95vw); background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
-    }
-    .p-modal-close {
-      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-size: 1.4rem; cursor: pointer; z-index: 5;
-    }
+    .p-modal-box { width: min(720px, 95vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
+    .p-modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer; z-index: 5; }
     .p-modal-body { padding: 26px 28px; }
     .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
     .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
     .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
-    .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
-    .p-modal-body p { color: var(--muted); }
+    .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
     
-    .sw-wrap { border-inline: 1px solid var(--text); max-width: 1240px; margin: 0 auto; }
-    .sw-top { display: grid; grid-template-columns: 1fr auto auto; border-bottom: 1px solid var(--text); }
-    .sw-top > * { padding: 18px 22px; border-right: 1px solid var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; text-transform: uppercase; }
-    .sw-top > *:last-child { border-right: none; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
-    .sw-hero { display: grid; grid-template-columns: 1.5fr 0.75fr; border-bottom: 1px solid var(--text); }
-    .sw-hero-l { padding: 44px 32px; border-right: 1px solid var(--text); }
-    .sw-hero-l h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); text-transform: uppercase; line-height: 0.92; margin-bottom: 24px; }
-    .sw-hero-r { display: grid; grid-template-rows: 1fr auto; }
-    .sw-hero-r img { width: 100%; height: 280px; object-fit: cover; border-bottom: 1px solid var(--text); }
-    .sw-marquee { overflow: hidden; white-space: nowrap; border-bottom: 1px solid var(--text); padding: 12px 0; background: var(--text); color: var(--bg); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; text-transform: uppercase; }
-    .sw-marquee span { display: inline-block; padding-left: 100%; animation: mq 22s linear infinite; }
-    @keyframes mq { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-    .sw-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
-    .sw-cell { border-right: 1px solid var(--text); border-bottom: 1px solid var(--text); cursor: pointer; background: var(--surface); }
-    .sw-cell:nth-child(2n) { border-right: none; }
-    .sw-cell-head { display: flex; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; }
-    .sw-cell-body { padding: 22px; }
-    .sw-cell-body h3 { font-size: 1.5rem; text-transform: uppercase; margin-bottom: 8px; }
-    .sw-cell-body p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
-    .sw-spec { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
-    .sw-spec strong { color: var(--accent); }
-    .sw-svcs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--text); }
-    .sw-svc-box { padding: 24px; border-right: 1px solid var(--text); }
-    .sw-svc-box:last-child { border-right: none; }
-    @media (max-width: 860px) { .sw-hero, .sw-grid, .sw-svcs, .sw-top { grid-template-columns: 1fr; } .sw-hero-l, .sw-cell, .sw-svc-box, .sw-top > * { border-right: none; } }
+  /* 6 Distinct Animation Engines */
+  @keyframes animReveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes animAurora { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
+  @keyframes animBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes animEq { 0%,100% { height: 22%; } 50% { height: 95%; } }
+  @keyframes animMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .anim-reveal-up .anim-item { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .anim-reveal-up .anim-item.in-view { opacity: 1; transform: translateY(0); }
+  .anim-tilt-3d .tilt-card { transition: transform 0.18s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+  .anim-aurora-pulse .aurora-glow { animation: animAurora 9s ease-in-out infinite; }
+  .anim-type-cursor .cursor-blink { display: inline-block; width: 10px; height: 0.9em; background: var(--accent); margin-left: 4px; vertical-align: -2px; animation: animBlink 1s infinite; }
+  .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .eq-bars i { width: 3px; background: var(--accent); border-radius: 2px; height: 35%; }
+  .eq-bars.playing i { animation: animEq 0.75s ease-in-out infinite; }
+  .eq-bars.playing i:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bars.playing i:nth-child(3) { animation-delay: 0.3s; }
+  .eq-bars.playing i:nth-child(4) { animation-delay: 0.45s; }
+  /* Cart Drawer for Shopping Websites */
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+    background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
+    box-shadow: -24px 0 60px rgba(0,0,0,0.28); z-index: 950;
+    transform: translateX(102%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    display: flex; flex-direction: column; padding: 24px;
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+
+    
+    .ide-shell { display: grid; grid-template-columns: 280px 1fr; gap: 28px; padding: 28px 0 60px; align-items: start; }
+    .ide-side { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; position: sticky; top: 20px; }
+    .ide-tree { margin: 18px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+    .ide-tree span { padding: 6px 10px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+    .term-win { background: #07090d; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; font-family: 'JetBrains Mono', monospace; margin-bottom: 24px; }
+    .term-bar { background: #10141d; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: #94a3b8; }
+    .term-tabs { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
+    .term-tab { background: transparent; border: 1px solid rgba(255,255,255,0.14); color: #94a3b8; padding: 4px 10px; border-radius: 6px; font-family: inherit; font-size: 0.74rem; cursor: pointer; }
+    .term-tab.active { background: var(--accent); color: #09090b; border-color: var(--accent); font-weight: 700; }
+    .term-out { padding: 18px; font-size: 0.84rem; color: #e2e8f0; min-height: 76px; white-space: pre-wrap; }
+    .repo-stack { display: flex; flex-direction: column; gap: 16px; }
+    .repo-card { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; cursor: pointer; }
+    .repo-card img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 900px) { .ide-shell { grid-template-columns: 1fr; } .ide-side { position: static; } .repo-card { grid-template-columns: 1fr; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -428,7 +350,7 @@
     }
 </style>
 </head>
-<body class="mg-style-3 tpl-var-1">
+<body class="anim-marquee-kinetic mg-style-3 tpl-var-1">
   
   <div class="mg-scroll-progress" id="mgScrollBar" aria-hidden="true"></div>
   <div class="mg-backdrop" aria-hidden="true">
@@ -444,90 +366,66 @@
   <div class="ms-cursor-ring" id="msCursorRing" aria-hidden="true"></div>
 
   
-    <div class="sw-wrap">
-      <header class="sw-top">
-        <strong>Sofia Pereira — #013</strong>
-        <span>Austin, USA</span>
-        <button style="border:none;" data-copy-email="hello@sofia.pereira.design">CONTACT ↗</button>
-      </header>
-      <section class="sw-hero">
-        <div class="sw-hero-l">
-          <p style="font-family:'JetBrains Mono',monospace;color:var(--accent);margin-bottom:14px;">// Visual Systems Lead</p>
-          <h1>Systematic visual craft built for speed, clarity, and enduring brand equity.</h1>
-          <p style="color:var(--muted);max-width:560px;">With 4 years specializing in enterprise ux &amp; multi-brand tokens, I focus on removing cognitive friction so core product value lands immediately.</p>
-        </div>
-        <div class="sw-hero-r">
-          <img src="https://images.unsplash.com/photo-1561271484-3a69b8e31344?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Sofia Pereira" onerror="this.onerror=null;this.src='../assets/portrait-female-light.jpg'" />
-          <div style="padding:18px 22px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;display:flex;justify-content:space-between;">
-            <span>84+ SHIPPED</span>
-            <span style="color:var(--accent);">4+ Yrs</span>
+    <div class="container">
+      <div class="ide-shell">
+        <aside class="ide-side">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <img src="https://images.unsplash.com/photo-1597571557303-a7a16dfeb22d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Cedric Kulkarni" onerror="this.onerror=null;this.src='../assets/portrait-female-studio.jpg'" style="width:52px;height:52px;border-radius:14px;object-fit:cover;" />
+            <div><strong style="display:block;font-size:0.96rem;">Cedric Kulkarni</strong><span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:0.76rem;">@cedric-kulkarni</span></div>
           </div>
-        </div>
-      </section>
-      <div class="sw-marquee"><span>Sofia Pereira · Enterprise UX &amp; Multi-brand Tokens · Booking Select 2027 Sprints · Node.js · SaaS UX · Tailwind CSS · Prototyping · Art Direction · Figma</span></div>
-      <section class="sw-grid"><article class="sw-cell" data-project-card data-title="Grove Botanical" data-cat="Headless Commerce" data-year="2023" data-metric="+64% AOV" data-summary="Editorial storefront with diagnostic ritual builder and zero-latency checkout.">
-          <div class="sw-cell-head"><span>PROJECT 01</span><span>2023</span></div>
-          <div class="vis-ui vis-fintech">
-  <div class="vis-ft-card">
-    <div style="display:flex;justify-content:space-between;font-size:0.7rem;opacity:0.8;"><span>Headless Commerce</span><span>2023</span></div>
-    <div style="font-size:1.35rem;font-weight:700;margin:12px 0 4px;">Grove Botanical</div>
-    <div style="font-size:0.85rem;color:var(--accent2, #fbbf24);font-weight:700;">+64% AOV</div>
-  </div>
-  <div class="vis-ft-rows">
-    <div><span>Architecture</span><strong>Verified</strong></div>
-    <div><span>Release Status</span><strong>Production</strong></div>
-  </div>
-</div>
-          <div class="sw-cell-body">
-            <h3>Grove Botanical</h3>
-            <p>Editorial storefront with diagnostic ritual builder and zero-latency checkout.</p>
-            <div class="sw-spec"><span>Headless Commerce</span><strong>+64% AOV</strong></div>
+          <p style="color:var(--muted);font-size:0.84rem;">Full-Stack &amp; Open Source Developer · Melbourne</p>
+          <div class="ide-tree">
+            <span>src/rust</span><span>src/typescript</span><span>src/go</span><span>src/kubernetes</span>
           </div>
-        </article><article class="sw-cell" data-project-card data-title="Beacon Architecture" data-cat="Editorial Web" data-year="2024" data-metric="Awwwards SOTD" data-summary="Interactive digital monograph and spatial archive for a Zurich practice.">
-          <div class="sw-cell-head"><span>PROJECT 02</span><span>2024</span></div>
-          <div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1474975452648-ed01432ef7b1?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Beacon Architecture" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
-  <span class="vis-corner">Awwwards SOTD</span>
-</div>
-          <div class="sw-cell-body">
-            <h3>Beacon Architecture</h3>
-            <p>Interactive digital monograph and spatial archive for a Zurich practice.</p>
-            <div class="sw-spec"><span>Editorial Web</span><strong>Awwwards SOTD</strong></div>
+          <button class="btn-primary" style="width:100%;justify-content:center;" data-copy-email="hello@cedric-kulkarni.co">SSH / Contact</button>
+        </aside>
+        <main>
+          <h1 style="font-size:clamp(2.2rem,4.2vw,3.4rem);margin-bottom:12px;">Building resilient low-latency infrastructure, developer tooling, and clean web software.<span class="cursor-blink"></span></h1>
+          <p style="color:var(--muted);margin-bottom:20px;">Principal software engineer in Melbourne focused on memory-safe backends, deterministic builds, and open-source developer experience.</p>
+          <div class="term-win">
+            <div class="term-bar"><span>zsh — ~/dev/cedric</span><span>v2026.1</span></div>
+            <div class="term-tabs">
+              <button class="term-tab active" data-term-cmd data-term-out="Cedric Kulkarni — Full-Stack &amp; Open Source Developer (Melbourne, AU) | Rust, TypeScript, Distributed Systems &amp; AI">$ whoami</button>
+              <button class="term-tab" data-term-cmd data-term-out="edge-kv-engine · Cedric  Cedric llm-trace-cli  swift-biometric-pay · Cedric  Cedric pg-zero-downtime">$ ls repos</button>
+              <button class="term-tab" data-term-cmd data-term-out="{ &quot;Rust&quot;: &quot;prod&quot;, &quot;TypeScript&quot;: &quot;prod&quot;, &quot;Go&quot;: &quot;prod&quot;, &quot;Kubernetes&quot;: &quot;prod&quot; }">$ cat stack.json</button>
+            </div>
+            <div id="termOutput" class="term-out">Cedric Kulkarni — Full-Stack &amp; Open Source Developer (Melbourne, AU) | Rust, TypeScript, Distributed Systems &amp; AI</div>
           </div>
-        </article><article class="sw-cell" data-project-card data-title="Kinetix Cultural" data-cat="Brand System" data-year="2025" data-metric="4x inbound" data-summary="Typography-first identity, kinetic posters, and modular case study engine.">
-          <div class="sw-cell-head"><span>PROJECT 03</span><span>2025</span></div>
-          <div class="vis-split-photo">
-  <img src="https://images.unsplash.com/photo-1592819005124-1401b90865dd?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Kinetix Cultural" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
-  <div class="vis-split-badge">
-    <small>Brand System / 2025</small>
-    <strong>4x inbound</strong>
-  </div>
-</div>
-          <div class="sw-cell-body">
-            <h3>Kinetix Cultural</h3>
-            <p>Typography-first identity, kinetic posters, and modular case study engine.</p>
-            <div class="sw-spec"><span>Brand System</span><strong>4x inbound</strong></div>
-          </div>
-        </article><article class="sw-cell" data-project-card data-title="Veloce Seed" data-cat="Brand &amp; Product" data-year="2026" data-metric="$4.2M raised" data-summary="Complete visual identity, interactive product tour, and investor portal.">
-          <div class="sw-cell-head"><span>PROJECT 04</span><span>2026</span></div>
-          <div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1502920873987-ac48e660a95d?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Veloce Seed" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
-  <span class="vis-corner">$4.2M raised</span>
-</div>
-          <div class="sw-cell-body">
-            <h3>Veloce Seed</h3>
-            <p>Complete visual identity, interactive product tour, and investor portal.</p>
-            <div class="sw-spec"><span>Brand &amp; Product</span><strong>$4.2M raised</strong></div>
-          </div>
-        </article></section>
-      <section class="sw-svcs"><div class="sw-svc-box"><span style="color:var(--accent);font-family:JetBrains Mono,monospace;font-size:0.8rem;">01</span><h3 style="margin:8px 0;font-size:1.05rem;">SaaS Onboarding &amp; CRO</h3><p style="color:var(--muted);font-size:0.86rem;">Activation funnel audits, dashboard simplification, and conversion-focused landing systems.</p></div><div class="sw-svc-box"><span style="color:var(--accent);font-family:JetBrains Mono,monospace;font-size:0.8rem;">02</span><h3 style="margin:8px 0;font-size:1.05rem;">Product UI/UX Architecture</h3><p style="color:var(--muted);font-size:0.86rem;">End-to-end user journeys, information architecture, and high-fidelity product interfaces.</p></div><div class="sw-svc-box"><span style="color:var(--accent);font-family:JetBrains Mono,monospace;font-size:0.8rem;">03</span><h3 style="margin:8px 0;font-size:1.05rem;">Framer &amp; Webflow Builds</h3><p style="color:var(--muted);font-size:0.86rem;">Responsive flagship marketing sites with fluid motion and clean CMS architecture.</p></div><div class="sw-svc-box"><span style="color:var(--accent);font-family:JetBrains Mono,monospace;font-size:0.8rem;">04</span><h3 style="margin:8px 0;font-size:1.05rem;">Design Systems &amp; Tokens</h3><p style="color:var(--muted);font-size:0.86rem;">Multi-brand Figma libraries, semantic tokens, and accessible React component primitives.</p></div></section>
-      <footer style="padding:24px 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:'JetBrains Mono',monospace;font-size:0.82rem;">
-        <span>hello@sofia.pereira.design</span><span>@sofiapereira</span>
-      </footer>
+          <div class="repo-stack"><article class="repo-card tilt-card" data-project-card data-title="edge-kv-engine · Cedric" data-cat="Rust · Tokio" data-year="2026" data-metric="14.2k ★" data-summary="Zero-copy distributed key-value store with Raft consensus and 0.3ms p99.">
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;"><img src="https://images.unsplash.com/photo-1581084121296-8b65c4f80452?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="edge-kv-engine · Cedric" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">edge-kv-engine · Cedric</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">14.2k ★</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">Zero-copy distributed key-value store with Raft consensus and 0.3ms p99.</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">Rust · Tokio · 2026</span>
+      </div>
+    </article><article class="repo-card tilt-card" data-project-card data-title="Cedric llm-trace-cli" data-cat="Go · OpenTelemetry" data-year="2024" data-metric="6.4k ★" data-summary="Terminal profiler for streaming token latency, cost, and tool calls.">
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;"><img src="https://images.unsplash.com/photo-1589307014476-3a6d1d1b8c0b?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Cedric llm-trace-cli" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">Cedric llm-trace-cli</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">6.4k ★</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">Terminal profiler for streaming token latency, cost, and tool calls.</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">Go · OpenTelemetry · 2024</span>
+      </div>
+    </article><article class="repo-card tilt-card" data-project-card data-title="swift-biometric-pay · Cedric" data-cat="Swift · iOS" data-year="2025" data-metric="3.8k ★" data-summary="Drop-in Passkey and FaceID checkout SDK with strict Keychain isolation.">
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;"><img src="https://images.unsplash.com/photo-1591972729866-028644a72183?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="swift-biometric-pay · Cedric" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">swift-biometric-pay · Cedric</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">3.8k ★</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">Drop-in Passkey and FaceID checkout SDK with strict Keychain isolation.</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">Swift · iOS · 2025</span>
+      </div>
+    </article><article class="repo-card tilt-card" data-project-card data-title="Cedric pg-zero-downtime" data-cat="PostgreSQL · Python" data-year="2026" data-metric="4.7k ★" data-summary="Automated lock-safe schema migrator for high-throughput Postgres clusters.">
+      <div style="border-radius:10px;overflow:hidden;aspect-ratio:16/10;"><img src="https://images.unsplash.com/photo-1587063299203-df4831fea510?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Cedric pg-zero-downtime" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /></div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-family:'JetBrains Mono',monospace;color:var(--accent);">Cedric pg-zero-downtime</strong><span style="font-size:0.78rem;font-family:'JetBrains Mono',monospace;">4.7k ★</span></div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">Automated lock-safe schema migrator for high-throughput Postgres clusters.</p>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);">PostgreSQL · Python · 2026</span>
+      </div>
+    </article></div>
+        </main>
+      </div>
     </div>
   
   <div class="ms-marquee-wrap" aria-label="Capabilities highlight strip">
-    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Node.js</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>SaaS UX</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Tailwind CSS</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Prototyping</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Art Direction</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Figma</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Enterprise UX &amp; Multi-brand Tokens</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Austin</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Booking Select 2027 Sprints</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Node.js</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>SaaS UX</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Tailwind CSS</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Prototyping</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Art Direction</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Figma</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Enterprise UX &amp; Multi-brand Tokens</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Austin</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Booking Select 2027 Sprints</span></div>
+    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Rust</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>TypeScript</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Go</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Kubernetes</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>PostgreSQL</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>WebAssembly</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Rust, TypeScript, Distributed Systems &amp; AI</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Melbourne</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Open for Staff / Advisory</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Rust</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>TypeScript</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Go</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Kubernetes</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>PostgreSQL</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>WebAssembly</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Rust, TypeScript, Distributed Systems &amp; AI</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Melbourne</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Open for Staff / Advisory</span></div>
   </div>
 
   
@@ -717,6 +615,173 @@
 </script>
 
   
+<script>
+(function() {
+  // Scroll-reveal observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in-view'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.anim-item').forEach(el => io.observe(el));
+
+  // 3D Card Tilt
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
+      card.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // Animated Counters
+  document.querySelectorAll('[data-count-target]').forEach(el => {
+    const raw = el.dataset.countTarget;
+    const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+    if (!num || isNaN(num)) return;
+    const suffix = raw.replace(/[0-9.]/g, '');
+    let step = 0;
+    const timer = setInterval(() => {
+      step++;
+      const cur = (num * step) / 24;
+      el.textContent = (Number.isInteger(num) ? Math.round(cur) : cur.toFixed(1)) + suffix;
+      if (step >= 24) { el.textContent = raw; clearInterval(timer); }
+    }, 28);
+  });
+
+  // Ad Campaign Before/After Toggle
+  document.querySelectorAll('[data-roas-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-roas-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.dataset.roasBtn;
+      const box = document.getElementById('roasPanel');
+      if (!box) return;
+      box.innerHTML = mode === 'after'
+        ? '<div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>'
+        : '<div><strong>1.4x</strong><span>Blended ROAS</span></div><div><strong>$68.00</strong><span>Cost / Acquisition</span></div><div><strong>1.3%</strong><span>Landing CVR</span></div>';
+    });
+  });
+
+  // Product Launch Spec Switcher & Hospitality Tabs
+  document.querySelectorAll('[data-spec-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-spec-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.getElementById('specPanel');
+      if (target) {
+        target.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.8rem;">' + tab.dataset.kicker + '</span><h3 style="font-size:1.75rem;margin:8px 0 10px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Developer Interactive Terminal Tabs
+  document.querySelectorAll('[data-term-cmd]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-term-cmd]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const out = document.getElementById('termOutput');
+      if (out) out.textContent = btn.dataset.termOut;
+    });
+  });
+
+  // SaaS Pricing Toggle
+  const saasTog = document.getElementById('saasPlanToggle');
+  if (saasTog) {
+    saasTog.addEventListener('click', () => {
+      const annual = saasTog.dataset.billing !== 'annual';
+      saasTog.dataset.billing = annual ? 'annual' : 'monthly';
+      saasTog.textContent = annual ? 'Annual Billing (Save 20%)' : 'Monthly Billing';
+      document.querySelectorAll('[data-price-m]').forEach(el => {
+        el.textContent = annual ? el.dataset.priceA : el.dataset.priceM;
+      });
+    });
+  }
+
+  // Creator Audio / Reel Equalizer Player
+  const playBtn = document.getElementById('reelPlayBtn');
+  const eq = document.getElementById('eqBars');
+  if (playBtn && eq) {
+    playBtn.addEventListener('click', () => {
+      const on = eq.classList.toggle('playing');
+      playBtn.textContent = on ? '❚❚ Pause Preview' : '▶ Play Reel';
+    });
+  }
+
+  // Shopping Cart & Variant Swatches
+  const cart = [];
+  const drawer = document.getElementById('cartDrawer');
+  const openCartBtn = document.getElementById('openCartBtn');
+  const closeCartBtn = document.getElementById('closeCartBtn');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartTotalEl = document.getElementById('cartTotal');
+
+  function renderCart() {
+    if (openCartBtn) {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      openCartBtn.textContent = '🛒 Bag (' + count + ')';
+    }
+    if (!cartItemsEl) return;
+    if (cart.length === 0) {
+      cartItemsEl.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Your shopping bag is empty.</p>';
+      if (cartTotalEl) cartTotalEl.textContent = '$0';
+      return;
+    }
+    let total = 0;
+    cartItemsEl.innerHTML = cart.map((item, i) => {
+      total += item.price * item.qty;
+      return '<div class="cart-row"><div><strong style="font-size:0.9rem;">' + item.title + '</strong><div style="font-size:0.78rem;color:var(--muted);">' + item.variant + ' · $' + item.price + '</div></div><div style="display:flex;align-items:center;gap:6px;"><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',-1)">-</button><span>' + item.qty + '</span><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',1)">+</button></div></div>';
+    }).join('');
+    if (cartTotalEl) cartTotalEl.textContent = '$' + total.toLocaleString();
+  }
+
+  window._cartQty = function(i, delta) {
+    cart[i].qty += delta;
+    if (cart[i].qty <= 0) cart.splice(i, 1);
+    renderCart();
+  };
+
+  document.querySelectorAll('[data-swatch]').forEach(sw => {
+    sw.addEventListener('click', e => {
+      e.stopPropagation();
+      const wrap = sw.closest('.shop-card');
+      if (!wrap) return;
+      wrap.querySelectorAll('[data-swatch]').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      wrap.dataset.selectedVariant = sw.dataset.swatch;
+    });
+  });
+
+  document.querySelectorAll('[data-add-cart]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const card = btn.closest('.shop-card');
+      const title = btn.dataset.addCart;
+      const price = parseFloat((btn.dataset.price || '120').replace(/[^0-9.]/g, '')) || 120;
+      const variant = (card && card.dataset.selectedVariant) || 'Standard';
+      const existing = cart.find(x => x.title === title && x.variant === variant);
+      if (existing) existing.qty += 1;
+      else cart.push({ title, price, variant, qty: 1 });
+      renderCart();
+      if (drawer) drawer.classList.add('open');
+    });
+  });
+
+  if (openCartBtn && drawer) openCartBtn.addEventListener('click', () => drawer.classList.add('open'));
+  if (closeCartBtn && drawer) closeCartBtn.addEventListener('click', () => drawer.classList.remove('open'));
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) return;
+      cart.length = 0;
+      renderCart();
+      const msg = document.getElementById('checkoutMsg');
+      if (msg) msg.textContent = 'Order demo confirmed — thank you for shopping!';
+    });
+  }
+})();
+</script>
+
   
 <script>
 (function() {

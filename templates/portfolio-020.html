@@ -3,149 +3,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Omar Vance — 3D &amp; Spatial Designer (#020)</title>
+  <title>Jolie Ferrier — Director, Photographer &amp; Podcast Host (#020)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <style>
     :root {
-      --bg: #f5f4ff;
-      --surface: #ffffff;
-      --surface2: #eae6ff;
-      --text: #14112b;
-      --muted: #595478;
-      --accent: #7c3aed;
-      --accent2: #ec4899;
-      --border: rgba(20,17,43,0.10);
-      --font-display: 'Playfair Display', serif;
-      --font-body: 'DM Sans', sans-serif;
+      --bg: #090614; --surface: #120d26; --surface2: #1b1438;
+      --text: #faf5ff; --muted: #a398bf; --accent: #a855f7;
+      --accent2: #ec4899; --border: rgba(255,255,255,0.12);
+      --font-display: 'Unbounded', sans-serif; --font-body: 'Manrope', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg); color: var(--text); font-family: var(--font-body);
-      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.025em; }
-    .container { width: min(1200px, 92vw); margin: 0 auto; }
-    
-.vis-photo-wrap, .vis-split-photo {
-  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #111;
-}
-.vis-photo, .vis-split-photo img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.vis-corner {
-  position: absolute; top: 14px; right: 14px;
-  background: rgba(10, 10, 12, 0.78); color: #fff; backdrop-filter: blur(8px);
-  padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
-  border: 1px solid rgba(255,255,255,0.16);
-}
-.vis-split-badge {
-  position: absolute; bottom: 14px; left: 14px; right: 14px;
-  background: rgba(12, 12, 16, 0.82); color: #fff; backdrop-filter: blur(12px);
-  padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
-  display: flex; justify-content: space-between; align-items: center;
-}
-.vis-split-badge small { opacity: 0.75; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.vis-split-badge strong { font-size: 0.84rem; color: var(--accent2, #fbbf24); }
-.vis-ui {
-  width: 100%; aspect-ratio: 16 / 10; padding: 18px 20px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.vis-terminal { background: #0a0c10; color: #e2e8f0; }
-.vis-bar { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #94a3b8; }
-.vis-bar span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.vis-bar span:nth-child(1) { background: #ef4444; }
-.vis-bar span:nth-child(2) { background: #f59e0b; }
-.vis-bar span:nth-child(3) { background: #10b981; }
-.vis-bar em { margin-left: 8px; font-style: normal; opacity: 0.85; }
-.vis-code { font-size: 0.75rem; line-height: 1.55; overflow: hidden; white-space: pre-wrap; color: #cbd5e1; margin: 8px 0; }
-.c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-str { color: #34d399; }
-.vis-telemetry {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.72rem; color: #94a3b8;
-}
-.vis-telemetry strong { color: #34d399; }
-.vis-dash {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, var(--surface2)), var(--surface));
-  color: var(--text);
-}
-.vis-dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.vis-dash-top small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.vis-dash-top strong { font-size: 1rem; font-family: var(--font-display); }
-.vis-kpi { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
-.vis-chart { display: flex; align-items: flex-end; gap: 8px; height: 96px; padding: 12px 0 4px; }
-.vis-chart i { flex: 1; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--accent) 42%, transparent); display: block; }
-.vis-chart i:nth-child(6) { background: var(--accent); }
-.vis-dash-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
-.vis-fintech { background: var(--surface2); color: var(--text); font-family: var(--font-body); }
-.vis-ft-card {
-  background: linear-gradient(135deg, #111827, #1f2937); color: #fff;
-  padding: 16px 18px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.18);
-}
-.vis-ft-rows { display: flex; justify-content: space-between; font-size: 0.74rem; padding-top: 8px; }
-.vis-ft-rows span { display: block; color: var(--muted); }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent); color: #fff; padding: 12px 22px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; }
+    .container { width: min(1220px, 92vw); margin: 0 auto; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: transform 0.2s, opacity 0.2s; }
     .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: transparent; color: var(--text); padding: 11px 20px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem;
-      border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease;
-    }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .dot-live {
-      width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;
-      box-shadow: 0 0 0 4px rgba(16,185,129,0.22);
-    }
-    .p-modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999;
-    }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: pointer; }
+    .p-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.76); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
     .p-modal.open { display: flex; }
-    .p-modal-box {
-      width: min(740px, 95vw); background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
-    }
-    .p-modal-close {
-      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-size: 1.4rem; cursor: pointer; z-index: 5;
-    }
+    .p-modal-box { width: min(720px, 95vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
+    .p-modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer; z-index: 5; }
     .p-modal-body { padding: 26px 28px; }
     .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
     .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
     .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
-    .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
-    .p-modal-body p { color: var(--muted); }
+    .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
     
-    .pa-band { background: var(--accent); padding: 34px 0 56px; color: #fff; }
-    .pa-sheet { background: var(--surface); color: var(--text); border-radius: 26px; padding: 38px; box-shadow: 0 30px 70px rgba(0,0,0,0.22); }
-    .pa-poster-hero { padding: 34px 0 12px; display: flex; flex-direction: column; gap: 18px; }
-    .pa-poster-hero h1 { font-size: clamp(2.8rem, 6.2vw, 5.2rem); line-height: 0.96; letter-spacing: -0.03em; }
-    .pa-meta-bar { display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: center; padding-top: 20px; border-top: 1px solid var(--border); }
-    .pa-meta-bar img { width: 96px; height: 96px; border-radius: 18px; object-fit: cover; }
-    .pa-f { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
-    .pa-f.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .pa-asym { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .pa-asym > :first-child { grid-column: span 3; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; }
-    .pa-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; }
-    .pa-form { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 32px; margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .pa-form input, .pa-form textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; margin-bottom: 12px; }
-    @media (max-width: 860px) { .pa-meta-bar, .pa-asym, .pa-asym > :first-child, .pa-form { grid-template-columns: 1fr; } .pa-asym > :first-child { grid-column: span 1; } .pa-sheet { padding: 24px; } }
+  /* 6 Distinct Animation Engines */
+  @keyframes animReveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes animAurora { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
+  @keyframes animBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes animEq { 0%,100% { height: 22%; } 50% { height: 95%; } }
+  @keyframes animMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .anim-reveal-up .anim-item { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .anim-reveal-up .anim-item.in-view { opacity: 1; transform: translateY(0); }
+  .anim-tilt-3d .tilt-card { transition: transform 0.18s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+  .anim-aurora-pulse .aurora-glow { animation: animAurora 9s ease-in-out infinite; }
+  .anim-type-cursor .cursor-blink { display: inline-block; width: 10px; height: 0.9em; background: var(--accent); margin-left: 4px; vertical-align: -2px; animation: animBlink 1s infinite; }
+  .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .eq-bars i { width: 3px; background: var(--accent); border-radius: 2px; height: 35%; }
+  .eq-bars.playing i { animation: animEq 0.75s ease-in-out infinite; }
+  .eq-bars.playing i:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bars.playing i:nth-child(3) { animation-delay: 0.3s; }
+  .eq-bars.playing i:nth-child(4) { animation-delay: 0.45s; }
+  /* Cart Drawer for Shopping Websites */
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+    background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
+    box-shadow: -24px 0 60px rgba(0,0,0,0.28); z-index: 950;
+    transform: translateX(102%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    display: flex; flex-direction: column; padding: 24px;
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+
+    
+    .cm-cinema { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 21/9; margin: 22px 0 24px; border: 1px solid var(--border); }
+    .cm-cinema img { width: 100%; height: 100%; object-fit: cover; }
+    .cm-cinema-ov { position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,0.88), transparent 65%); display: flex; flex-direction: column; justify-content: flex-end; padding: 34px; color: #fff; }
+    .cm-cinema-ov h1 { font-size: clamp(2.1rem, 4.4vw, 3.6rem); max-width: 780px; }
+    .cm-player { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 30px; flex-wrap: wrap; }
+    .cm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 60px; }
+    .cm-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; cursor: pointer; }
+    .cm-img { aspect-ratio: 3/4; overflow: hidden; }
+    .cm-img img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 960px) { .cm-grid { grid-template-columns: repeat(2, 1fr); } .cm-cinema { aspect-ratio: 16/9; } }
+    @media (max-width: 560px) { .cm-grid { grid-template-columns: 1fr; } .cm-cinema { aspect-ratio: 4/3; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -417,7 +347,7 @@
     }
 </style>
 </head>
-<body class="mg-style-0 tpl-var-1">
+<body class="anim-aurora-pulse mg-style-0 tpl-var-1">
   
   <div class="mg-scroll-progress" id="mgScrollBar" aria-hidden="true"></div>
   <div class="mg-backdrop" aria-hidden="true">
@@ -433,83 +363,31 @@
   <div class="ms-cursor-ring" id="msCursorRing" aria-hidden="true"></div>
 
   
-    <section class="pa-band">
-      <div class="container">
-        <div class="pa-sheet">
-          <nav style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border);">
-            <strong style="font-family:var(--font-display);font-size:1.2rem;">Omar Vance®</strong>
-            <button class="btn-primary" data-copy-email="hello@omar.vance.design">Work Together</button>
-          </nav>
-          <div class="pa-poster-hero">
-            <span style="font-weight:700;color:var(--accent);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;">3D &amp; Spatial Designer · Dublin, Ireland</span>
-            <h1>From interactive Figma prototypes to 100-Lighthouse production deployments.</h1>
-            <div class="pa-meta-bar">
-              <img src="https://images.unsplash.com/photo-1543122446-f251b4521ce1?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Omar Vance" onerror="this.onerror=null;this.src='../assets/portrait-male-dark.jpg'" />
-              <p style="color:var(--muted);margin:0;">After leading product and design initiatives in Dublin, I now collaborate directly with select teams on high-impact launches.</p>
-              <a href="#posterWork" class="btn-primary">Explore Archive ↓</a>
-            </div>
-          </div>
+    <div class="container">
+      <nav style="display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--border);">
+        <strong style="font-family:var(--font-display);font-size:1.2rem;">Jolie Ferrier</strong>
+        <button class="btn-primary" data-copy-email="hello@jolie-ferrier.co">Book / License</button>
+      </nav>
+      <div class="cm-cinema">
+        <img src="https://images.unsplash.com/photo-1587052579105-c957b0497535?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Jolie Ferrier" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" />
+        <div class="cm-cinema-ov">
+          <span style="color:var(--accent);font-weight:700;font-size:0.82rem;margin-bottom:6px;">Director, Photographer &amp; Podcast Host · Singapore</span>
+          <h1>Crafting expressive editorial film, audio &amp; visual stories experiences from Singapore to global audiences.</h1>
         </div>
       </div>
-    </section>
-    <main id="posterWork" class="container" style="padding:52px 0;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:22px;">
-        <h2 style="font-size:2rem;">Selected Case Studies</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="pa-f active" data-filter-btn="all">All</button><button class="pa-f" data-filter-btn="Brand System">Brand System</button><button class="pa-f" data-filter-btn="Data Visualization">Data Visualization</button><button class="pa-f" data-filter-btn="Headless Commerce">Headless Commerce</button><button class="pa-f" data-filter-btn="Web Terminal">Web Terminal</button></div>
-      </div>
-      <div class="pa-asym"><article class="pa-card" data-project-card data-title="Cortex Institutional" data-cat="Web Terminal" data-year="2026" data-metric="$180M volume" data-summary="Sub-second order book analytics with keyboard-first dark-mode ergonomics.">
-      <div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1450115983632-8acf5a4c25c6?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Cortex Institutional" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
-  <span class="vis-corner">$180M volume</span>
-</div>
-      <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Web Terminal</span><span>$180M volume</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Cortex Institutional</h3><p style="color:var(--muted);font-size:0.9rem;">Sub-second order book analytics with keyboard-first dark-mode ergonomics.</p></div>
-    </article><article class="pa-card" data-project-card data-title="Lyric Carbon" data-cat="Data Visualization" data-year="2023" data-metric="Series A closed" data-summary="Satellite emissions dashboard with crisp geospatial layers and ESG exports.">
-      <div class="vis-split-photo">
-  <img src="https://images.unsplash.com/photo-1583309219338-a582f1f9ca6b?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Lyric Carbon" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
-  <div class="vis-split-badge">
-    <small>Data Visualization / 2023</small>
-    <strong>Series A closed</strong>
-  </div>
-</div>
-      <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Data Visualization</span><span>Series A closed</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Lyric Carbon</h3><p style="color:var(--muted);font-size:0.9rem;">Satellite emissions dashboard with crisp geospatial layers and ESG exports.</p></div>
-    </article><article class="pa-card" data-project-card data-title="Quarry Botanical" data-cat="Headless Commerce" data-year="2024" data-metric="+64% AOV" data-summary="Editorial storefront with diagnostic ritual builder and zero-latency checkout.">
-      <div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1431400445088-1750c997c6b5?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Quarry Botanical" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
-  <span class="vis-corner">+64% AOV</span>
-</div>
-      <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Headless Commerce</span><span>+64% AOV</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Quarry Botanical</h3><p style="color:var(--muted);font-size:0.9rem;">Editorial storefront with diagnostic ritual builder and zero-latency checkout.</p></div>
-    </article><article class="pa-card" data-project-card data-title="Marrow Cultural" data-cat="Brand System" data-year="2025" data-metric="4x inbound" data-summary="Typography-first identity, kinetic posters, and modular case study engine.">
-      <div class="vis-ui vis-dash">
-  <div class="vis-dash-top">
-    <div><small>Brand System · 2025</small><strong>Marrow Cultural</strong></div>
-    <span class="vis-kpi">4x inbound</span>
-  </div>
-  <div class="vis-chart"><i style="height:42%;"></i><i style="height:68%;"></i><i style="height:54%;"></i><i style="height:88%;"></i><i style="height:66%;"></i><i style="height:98%;"></i><i style="height:82%;"></i></div>
-  <div class="vis-dash-foot">
-    <span>Production Telemetry</span>
-    <span>99.98% Uptime</span>
-  </div>
-</div>
-      <div style="padding:20px 22px;"><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--accent);font-weight:700;"><span>Brand System</span><span>4x inbound</span></div><h3 style="font-size:1.35rem;margin:6px 0;">Marrow Cultural</h3><p style="color:var(--muted);font-size:0.9rem;">Typography-first identity, kinetic posters, and modular case study engine.</p></div>
-    </article></div>
-      <section class="pa-form">
-        <div>
-          <h2 style="font-size:2rem;margin-bottom:10px;">Start a Project</h2>
-          <p style="color:var(--muted);margin-bottom:18px;">Taking 2 Retainer Partners · hello@omar.vance.design</p>
-          <p style="font-style:italic;color:var(--muted);">“Every typographic choice and interaction felt intentional. Our Series A launch felt unmistakably category-leading.” — James Krause</p>
+      <div class="cm-player">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <button id="reelPlayBtn" type="button" class="btn-primary">▶ Play Reel</button>
+          <div id="eqBars" class="eq-bars"><i></i><i></i><i></i><i></i></div>
+          <span style="font-size:0.88rem;color:var(--muted);">2026 Showreel · Jolie Ferrier</span>
         </div>
-        <form id="contactForm">
-          <input type="text" placeholder="Your Name" required>
-          <input type="email" placeholder="Your Email" required>
-          <textarea rows="3" placeholder="Project scope & timeline..." required></textarea>
-          <button type="submit" class="btn-primary">Send Brief</button>
-          <p id="formStatus" style="margin-top:8px;color:var(--accent);font-weight:600;opacity:0;"></p>
-        </form>
-      </section>
-    </main>
+        <span class="p-badge accent">44+ Releases</span>
+      </div>
+      <section class="cm-grid"><article class="cm-card anim-item" data-project-card data-title="Jolie Roast &amp; Ritual Cafe" data-cat="Culinary Brand" data-year="2024" data-metric="4.9★ Rated" data-summary="Single-origin Nordic espresso bar and micro-bakery storefront."><div class="cm-img"><img src="https://images.unsplash.com/photo-1581427586596-e4874e197eea?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Jolie Roast &amp; Ritual Cafe" onerror="this.onerror=null;this.src='../assets/abstract-obsidian-3d.jpg'" loading="lazy" /></div><div style="padding:16px;"><span style="color:var(--accent);font-size:0.74rem;font-weight:700;">4.9★ Rated</span><h3 style="font-size:1.08rem;margin:5px 0;">Jolie Roast &amp; Ritual Cafe</h3><p style="color:var(--muted);font-size:0.82rem;">Single-origin Nordic espresso bar and micro-bakery storefront.</p></div></article><article class="cm-card anim-item" data-project-card data-title="Founder Unfiltered Pod · Jolie" data-cat="Media &amp; Audio" data-year="2025" data-metric="1.2M Plays" data-summary="Weekly 45-minute technical interviews with bootstrapped software founders."><div class="cm-img"><img src="https://images.unsplash.com/photo-1566083420881-a8034e91c318?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Founder Unfiltered Pod · Jolie" onerror="this.onerror=null;this.src='../assets/editorial-terracotta-arch.jpg'" loading="lazy" /></div><div style="padding:16px;"><span style="color:var(--accent);font-size:0.74rem;font-weight:700;">1.2M Plays</span><h3 style="font-size:1.08rem;margin:5px 0;">Founder Unfiltered Pod · Jolie</h3><p style="color:var(--muted);font-size:0.82rem;">Weekly 45-minute technical interviews with bootstrapped software founders.</p></div></article><article class="cm-card anim-item" data-project-card data-title="Jolie Kyoto Timber Pavilion" data-cat="Architecture" data-year="2026" data-metric="ArchDaily Top 10" data-summary="Passive-solar cypress residence overlooking terraced bamboo gardens."><div class="cm-img"><img src="https://images.unsplash.com/photo-1544049738-5bf87db88d4f?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Jolie Kyoto Timber Pavilion" onerror="this.onerror=null;this.src='../assets/editorial-brutalist-mono.jpg'" loading="lazy" /></div><div style="padding:16px;"><span style="color:var(--accent);font-size:0.74rem;font-weight:700;">ArchDaily Top 10</span><h3 style="font-size:1.08rem;margin:5px 0;">Jolie Kyoto Timber Pavilion</h3><p style="color:var(--muted);font-size:0.82rem;">Passive-solar cypress residence overlooking terraced bamboo gardens.</p></div></article><article class="cm-card anim-item" data-project-card data-title="Analog Monochrome Series · Jolie" data-cat="Photography" data-year="2024" data-metric="Exhibition NYC" data-summary="Medium-format silver gelatin portraits shot across 6 coastal cities."><div class="cm-img"><img src="https://images.unsplash.com/photo-1551279332-00ea0174a286?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Analog Monochrome Series · Jolie" onerror="this.onerror=null;this.src='../assets/project-brand-brochure.jpg'" loading="lazy" /></div><div style="padding:16px;"><span style="color:var(--accent);font-size:0.74rem;font-weight:700;">Exhibition NYC</span><h3 style="font-size:1.08rem;margin:5px 0;">Analog Monochrome Series · Jolie</h3><p style="color:var(--muted);font-size:0.82rem;">Medium-format silver gelatin portraits shot across 6 coastal cities.</p></div></article></section>
+    </div>
   
   <div class="ms-marquee-wrap" aria-label="Capabilities highlight strip">
-    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Motion</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>React</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Figma</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Tailwind CSS</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>User Research</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Framer</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Product Visualization &amp; Interactive 3D</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Dublin</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Taking 2 Retainer Partners</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Motion</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>React</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Figma</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Tailwind CSS</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>User Research</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Framer</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Product Visualization &amp; Interactive 3D</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Dublin</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Taking 2 Retainer Partners</span></div>
+    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Art Direction</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Creative Dev</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Motion</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Editorial</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Strategy</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Production</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Editorial Film, Audio &amp; Visual Stories</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Singapore</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Booking 2027 Commissions</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Art Direction</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Creative Dev</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Motion</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Editorial</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Strategy</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Production</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Editorial Film, Audio &amp; Visual Stories</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Singapore</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Booking 2027 Commissions</span></div>
   </div>
 
   
@@ -699,6 +577,173 @@
 </script>
 
   
+<script>
+(function() {
+  // Scroll-reveal observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in-view'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.anim-item').forEach(el => io.observe(el));
+
+  // 3D Card Tilt
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
+      card.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // Animated Counters
+  document.querySelectorAll('[data-count-target]').forEach(el => {
+    const raw = el.dataset.countTarget;
+    const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+    if (!num || isNaN(num)) return;
+    const suffix = raw.replace(/[0-9.]/g, '');
+    let step = 0;
+    const timer = setInterval(() => {
+      step++;
+      const cur = (num * step) / 24;
+      el.textContent = (Number.isInteger(num) ? Math.round(cur) : cur.toFixed(1)) + suffix;
+      if (step >= 24) { el.textContent = raw; clearInterval(timer); }
+    }, 28);
+  });
+
+  // Ad Campaign Before/After Toggle
+  document.querySelectorAll('[data-roas-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-roas-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.dataset.roasBtn;
+      const box = document.getElementById('roasPanel');
+      if (!box) return;
+      box.innerHTML = mode === 'after'
+        ? '<div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>'
+        : '<div><strong>1.4x</strong><span>Blended ROAS</span></div><div><strong>$68.00</strong><span>Cost / Acquisition</span></div><div><strong>1.3%</strong><span>Landing CVR</span></div>';
+    });
+  });
+
+  // Product Launch Spec Switcher & Hospitality Tabs
+  document.querySelectorAll('[data-spec-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-spec-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.getElementById('specPanel');
+      if (target) {
+        target.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.8rem;">' + tab.dataset.kicker + '</span><h3 style="font-size:1.75rem;margin:8px 0 10px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Developer Interactive Terminal Tabs
+  document.querySelectorAll('[data-term-cmd]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-term-cmd]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const out = document.getElementById('termOutput');
+      if (out) out.textContent = btn.dataset.termOut;
+    });
+  });
+
+  // SaaS Pricing Toggle
+  const saasTog = document.getElementById('saasPlanToggle');
+  if (saasTog) {
+    saasTog.addEventListener('click', () => {
+      const annual = saasTog.dataset.billing !== 'annual';
+      saasTog.dataset.billing = annual ? 'annual' : 'monthly';
+      saasTog.textContent = annual ? 'Annual Billing (Save 20%)' : 'Monthly Billing';
+      document.querySelectorAll('[data-price-m]').forEach(el => {
+        el.textContent = annual ? el.dataset.priceA : el.dataset.priceM;
+      });
+    });
+  }
+
+  // Creator Audio / Reel Equalizer Player
+  const playBtn = document.getElementById('reelPlayBtn');
+  const eq = document.getElementById('eqBars');
+  if (playBtn && eq) {
+    playBtn.addEventListener('click', () => {
+      const on = eq.classList.toggle('playing');
+      playBtn.textContent = on ? '❚❚ Pause Preview' : '▶ Play Reel';
+    });
+  }
+
+  // Shopping Cart & Variant Swatches
+  const cart = [];
+  const drawer = document.getElementById('cartDrawer');
+  const openCartBtn = document.getElementById('openCartBtn');
+  const closeCartBtn = document.getElementById('closeCartBtn');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartTotalEl = document.getElementById('cartTotal');
+
+  function renderCart() {
+    if (openCartBtn) {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      openCartBtn.textContent = '🛒 Bag (' + count + ')';
+    }
+    if (!cartItemsEl) return;
+    if (cart.length === 0) {
+      cartItemsEl.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Your shopping bag is empty.</p>';
+      if (cartTotalEl) cartTotalEl.textContent = '$0';
+      return;
+    }
+    let total = 0;
+    cartItemsEl.innerHTML = cart.map((item, i) => {
+      total += item.price * item.qty;
+      return '<div class="cart-row"><div><strong style="font-size:0.9rem;">' + item.title + '</strong><div style="font-size:0.78rem;color:var(--muted);">' + item.variant + ' · $' + item.price + '</div></div><div style="display:flex;align-items:center;gap:6px;"><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',-1)">-</button><span>' + item.qty + '</span><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',1)">+</button></div></div>';
+    }).join('');
+    if (cartTotalEl) cartTotalEl.textContent = '$' + total.toLocaleString();
+  }
+
+  window._cartQty = function(i, delta) {
+    cart[i].qty += delta;
+    if (cart[i].qty <= 0) cart.splice(i, 1);
+    renderCart();
+  };
+
+  document.querySelectorAll('[data-swatch]').forEach(sw => {
+    sw.addEventListener('click', e => {
+      e.stopPropagation();
+      const wrap = sw.closest('.shop-card');
+      if (!wrap) return;
+      wrap.querySelectorAll('[data-swatch]').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      wrap.dataset.selectedVariant = sw.dataset.swatch;
+    });
+  });
+
+  document.querySelectorAll('[data-add-cart]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const card = btn.closest('.shop-card');
+      const title = btn.dataset.addCart;
+      const price = parseFloat((btn.dataset.price || '120').replace(/[^0-9.]/g, '')) || 120;
+      const variant = (card && card.dataset.selectedVariant) || 'Standard';
+      const existing = cart.find(x => x.title === title && x.variant === variant);
+      if (existing) existing.qty += 1;
+      else cart.push({ title, price, variant, qty: 1 });
+      renderCart();
+      if (drawer) drawer.classList.add('open');
+    });
+  });
+
+  if (openCartBtn && drawer) openCartBtn.addEventListener('click', () => drawer.classList.add('open'));
+  if (closeCartBtn && drawer) closeCartBtn.addEventListener('click', () => drawer.classList.remove('open'));
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) return;
+      cart.length = 0;
+      renderCart();
+      const msg = document.getElementById('checkoutMsg');
+      if (msg) msg.textContent = 'Order demo confirmed — thank you for shopping!';
+    });
+  }
+})();
+</script>
+
   
 <script>
 (function() {

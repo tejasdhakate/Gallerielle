@@ -19,7 +19,7 @@ PORTFOLIOS_PATH = os.path.join(BASE_DIR, "data", "portfolios.json")
 
 GLOBAL_BAD = re.compile(
     r"\b(cat|cats|dog|dogs|puppy|kitten|tiger|lion|bear|bird|duck|horse|cow|sheep|fish|seahorse|whale|insect|"
-    r"butterfly|bee|spider|snake|frog|animal|pet|squirrel|deer|goat|chicken|rooster|pig|elephant|monkey|"
+    r"butterfly|bee|spider|snake|frog|animal|pet|squirrel|deer|goat|chicken|rooster|pig|elephant|monkey|iguana|lizard|reptile|"
     r"flower|flowers|petal|bouquet|rose|roses|tulip|sunflower|daisy|orchid|lotus|floral|"
     r"wedding|bride|groom|baby|toddler|infant|funeral|cemetery|graveyard|skull|skeleton|"
     r"bong|pipe|cigarette|smoking|smoke|vape|cannabis|weed|marijuana|mermaid|gun|weapon|rifle|beer|liquor|"
@@ -328,6 +328,8 @@ def main():
 
     used_keys = set()
 
+    # 2. Supplement or prioritize clean curated Unsplash photos FIRST
+    # When only 30 templates exist, Unsplash's curated tech/music/food/arch pools cover 100% without fallback leaks
     def pop_unique(bucket: str):
         for b in FALLBACK_CHAINS.get(bucket, (bucket,)):
             pool = pools.get(b, [])
@@ -347,12 +349,15 @@ def main():
                     return url
         raise RuntimeError(f"Pool exhausted for {bucket}!")
 
+    # Reserve existing curated portraits first so studio portraits stay untouched and never collide with heroes/projects
+    for p in portfolios:
+        if p.get("portrait"):
+            used_keys.add(p["portrait"].split("?")[0])
+
     assignments = []
     for p in portfolios:
         bucket = LAYOUT_BUCKETS.get(p["layoutId"], "arch")
-        p_fb = (p.get("portraitFallback") or "").lower()
-        pt_bucket = "portrait_f" if "female" in p_fb else ("portrait_m" if "male" in p_fb else "portrait")
-        pt = pop_unique(pt_bucket)
+        pt = p.get("portrait") or pop_unique("portrait")
         hero = pop_unique(bucket)
         projs = [pop_unique(bucket) for _ in p["projects"]]
         assignments.append((p, bucket, pt, hero, projs))
@@ -402,18 +407,18 @@ def main():
             pr["imageFallback"] = pr.get("imageFallback") or "assets/project-saas-laptop.jpg"
             final_keys.add(pu_ok.split("?")[0])
 
-    assert len(final_keys) == 3000, f"Expected 3000 unique keys, got {len(final_keys)}"
+    expected_count = len(portfolios) * 6
+    assert len(final_keys) == expected_count, f"Expected {expected_count} unique keys, got {len(final_keys)}"
 
     with open(PORTFOLIOS_PATH, "w", encoding="utf-8") as f:
         json.dump(portfolios, f, indent=2, ensure_ascii=False)
 
-    print("Sample verified assignments:")
-    for p in portfolios[:3]:
+    print(f"Sample verified assignments across {len(portfolios)} templates:")
+    for p in portfolios[19:]:
         print("===", p["code"], p["name"], p["layoutId"])
-        print("  portrait:", desc_map.get(p["portrait"], "")[:70])
-        print("  hero:", desc_map.get(p["heroImage"], "")[:70])
+        print("  hero:", desc_map.get(p["heroImage"], "WP")[:70])
         for pr in p["projects"]:
-            print("  proj:", pr["title"], "->", desc_map.get(pr["image"], "")[:70])
+            print("  proj:", pr["title"], "->", desc_map.get(pr["image"], "WP")[:70])
 
 
 if __name__ == "__main__":

@@ -3,172 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lukas Nasser — Digital Studio Founder (#011)</title>
+  <title>Vortex Media — Performance Ads &amp; Growth Agency (#011)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <style>
     :root {
-      --bg: #070913;
-      --surface: #0f1224;
-      --surface2: #171c36;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #6366f1;
-      --accent2: #38bdf8;
-      --border: rgba(255,255,255,0.11);
-      --font-display: 'Bricolage Grotesque', sans-serif;
-      --font-body: 'Manrope', sans-serif;
+      --bg: #080a07; --surface: #11160e; --surface2: #1a2215;
+      --text: #f7fee7; --muted: #9ca894; --accent: #84cc16;
+      --accent2: #22d3ee; --border: rgba(255,255,255,0.11);
+      --font-display: 'Fraunces', serif; --font-body: 'Plus Jakarta Sans', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg); color: var(--text); font-family: var(--font-body);
-      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.025em; }
-    .container { width: min(1200px, 92vw); margin: 0 auto; }
-    
-.vis-photo-wrap, .vis-split-photo {
-  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #111;
-}
-.vis-photo, .vis-split-photo img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.vis-corner {
-  position: absolute; top: 14px; right: 14px;
-  background: rgba(10, 10, 12, 0.78); color: #fff; backdrop-filter: blur(8px);
-  padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
-  border: 1px solid rgba(255,255,255,0.16);
-}
-.vis-split-badge {
-  position: absolute; bottom: 14px; left: 14px; right: 14px;
-  background: rgba(12, 12, 16, 0.82); color: #fff; backdrop-filter: blur(12px);
-  padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
-  display: flex; justify-content: space-between; align-items: center;
-}
-.vis-split-badge small { opacity: 0.75; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.vis-split-badge strong { font-size: 0.84rem; color: var(--accent2, #fbbf24); }
-.vis-ui {
-  width: 100%; aspect-ratio: 16 / 10; padding: 18px 20px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.vis-terminal { background: #0a0c10; color: #e2e8f0; }
-.vis-bar { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #94a3b8; }
-.vis-bar span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.vis-bar span:nth-child(1) { background: #ef4444; }
-.vis-bar span:nth-child(2) { background: #f59e0b; }
-.vis-bar span:nth-child(3) { background: #10b981; }
-.vis-bar em { margin-left: 8px; font-style: normal; opacity: 0.85; }
-.vis-code { font-size: 0.75rem; line-height: 1.55; overflow: hidden; white-space: pre-wrap; color: #cbd5e1; margin: 8px 0; }
-.c-kw { color: #c084fc; } .c-fn { color: #38bdf8; } .c-str { color: #34d399; }
-.vis-telemetry {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.72rem; color: #94a3b8;
-}
-.vis-telemetry strong { color: #34d399; }
-.vis-dash {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 13%, var(--surface2)), var(--surface));
-  color: var(--text);
-}
-.vis-dash-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.vis-dash-top small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.vis-dash-top strong { font-size: 1rem; font-family: var(--font-display); }
-.vis-kpi { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
-.vis-chart { display: flex; align-items: flex-end; gap: 8px; height: 96px; padding: 12px 0 4px; }
-.vis-chart i { flex: 1; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--accent) 42%, transparent); display: block; }
-.vis-chart i:nth-child(6) { background: var(--accent); }
-.vis-dash-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
-.vis-fintech { background: var(--surface2); color: var(--text); font-family: var(--font-body); }
-.vis-ft-card {
-  background: linear-gradient(135deg, #111827, #1f2937); color: #fff;
-  padding: 16px 18px; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.18);
-}
-.vis-ft-rows { display: flex; justify-content: space-between; font-size: 0.74rem; padding-top: 8px; }
-.vis-ft-rows span { display: block; color: var(--muted); }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent); color: #fff; padding: 12px 22px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.02em; }
+    .container { width: min(1220px, 92vw); margin: 0 auto; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: transform 0.2s, opacity 0.2s; }
     .btn-primary:hover { transform: translateY(-2px); opacity: 0.92; }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: transparent; color: var(--text); padding: 11px 20px;
-      border-radius: 999px; font-weight: 600; font-size: 0.92rem;
-      border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s ease;
-    }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .dot-live {
-      width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;
-      box-shadow: 0 0 0 4px rgba(16,185,129,0.22);
-    }
-    .p-modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999;
-    }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; border: 1px solid var(--border); cursor: pointer; }
+    .p-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.76); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
     .p-modal.open { display: flex; }
-    .p-modal-box {
-      width: min(740px, 95vw); background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
-    }
-    .p-modal-close {
-      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-size: 1.4rem; cursor: pointer; z-index: 5;
-    }
+    .p-modal-box { width: min(720px, 95vw); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
+    .p-modal-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; cursor: pointer; z-index: 5; }
     .p-modal-body { padding: 26px 28px; }
     .p-modal-meta { display: flex; gap: 10px; margin-bottom: 10px; }
     .p-badge { font-size: 0.76rem; padding: 4px 11px; border-radius: 999px; background: var(--surface2); color: var(--muted); font-weight: 600; }
     .p-badge.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
-    .p-modal-body h3 { font-size: 1.7rem; margin-bottom: 8px; }
-    .p-modal-body p { color: var(--muted); }
+    .p-modal-visual img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
     
-    .bento-top { padding: 26px 0 18px; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; }
-    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-bottom: 64px; }
-    .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px; overflow: hidden; position: relative; }
-    .t-intro { grid-column: span 8; display: flex; flex-direction: column; justify-content: space-between; min-height: 340px; }
-    .t-intro h1 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); margin: 16px 0; }
-    .t-photo { grid-column: span 4; padding: 0; min-height: 340px; }
-    .t-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .t-photo-cap { position: absolute; bottom: 14px; left: 14px; right: 14px; background: rgba(9,9,11,0.78); backdrop-filter: blur(10px); padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: space-between; font-size: 0.8rem; }
-    .t-heat { grid-column: span 5; }
-    .heat-grid { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; margin-top: 14px; }
-    .heat-grid i { aspect-ratio: 1; border-radius: 3px; display: block; }
-    .t-stack { grid-column: span 4; }
-    .t-clock { grid-column: span 3; display: flex; flex-direction: column; justify-content: space-between; }
-    .mono-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
-    .stack-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
-    .stack-pills span { font-size: 0.78rem; padding: 5px 10px; border-radius: 8px; background: var(--surface2); border: 1px solid var(--border); }
-    .bento-case { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; margin-bottom: 24px; cursor: pointer; transition: border-color 0.25s; }
-    .bento-case:hover { border-color: var(--accent); }
-    .bento-case.row-rev .bento-case-vis { order: 2; }
-    .bento-case-copy { padding: 32px; }
-    .bento-case-copy h3 { font-size: 1.85rem; margin: 10px 0 12px; }
-    .bento-case-copy p { color: var(--muted); margin-bottom: 22px; }
-    .bento-case-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.9rem; }
-    .bento-case-foot strong { color: var(--accent); }
+  /* 6 Distinct Animation Engines */
+  @keyframes animReveal { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes animAurora { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(3%, -4%) scale(1.06); } }
+  @keyframes animBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  @keyframes animEq { 0%,100% { height: 22%; } 50% { height: 95%; } }
+  @keyframes animMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .anim-reveal-up .anim-item { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .anim-reveal-up .anim-item.in-view { opacity: 1; transform: translateY(0); }
+  .anim-tilt-3d .tilt-card { transition: transform 0.18s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+  .anim-aurora-pulse .aurora-glow { animation: animAurora 9s ease-in-out infinite; }
+  .anim-type-cursor .cursor-blink { display: inline-block; width: 10px; height: 0.9em; background: var(--accent); margin-left: 4px; vertical-align: -2px; animation: animBlink 1s infinite; }
+  .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .eq-bars i { width: 3px; background: var(--accent); border-radius: 2px; height: 35%; }
+  .eq-bars.playing i { animation: animEq 0.75s ease-in-out infinite; }
+  .eq-bars.playing i:nth-child(2) { animation-delay: 0.15s; }
+  .eq-bars.playing i:nth-child(3) { animation-delay: 0.3s; }
+  .eq-bars.playing i:nth-child(4) { animation-delay: 0.45s; }
+  /* Cart Drawer for Shopping Websites */
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw);
+    background: var(--surface); color: var(--text); border-left: 1px solid var(--border);
+    box-shadow: -24px 0 60px rgba(0,0,0,0.28); z-index: 950;
+    transform: translateX(102%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    display: flex; flex-direction: column; padding: 24px;
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-items { flex: 1; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+
     
-        .bento-grid { grid-template-columns: 320px 1fr 270px; align-items: stretch; }
-        .t-photo { grid-column: 1; grid-row: 1 / span 3; min-height: 440px; }
-        .t-intro { grid-column: 2; grid-row: 1 / span 3; min-height: 440px; }
-        .t-clock { grid-column: 3; grid-row: 1; }
-        .t-stack { grid-column: 3; grid-row: 2; }
-        .t-heat { grid-column: 3; grid-row: 3; }
-        .heat-grid { grid-template-columns: repeat(10, 1fr); }
-        .bento-work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-        .bento-work-grid .bento-case { grid-template-columns: 1fr; margin-bottom: 0; }
-        .bento-work-grid .bento-case.row-rev .bento-case-vis { order: 0; }
-        
-    @media (max-width: 900px) { .bento-grid, .bento-work-grid { grid-template-columns: 1fr !important; } .t-intro, .t-photo, .t-heat, .t-stack, .t-clock { grid-column: auto !important; grid-row: auto !important; } .bento-case { grid-template-columns: 1fr; } .bento-case.row-rev .bento-case-vis { order: 0; } }
+    .ad-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--border); }
+    .ad-stage { padding: 48px 0 36px; display: flex; flex-direction: column; gap: 22px; }
+    .ad-stage h1 { font-size: clamp(2.8rem, 5.8vw, 4.8rem); max-width: 920px; }
+    .ad-roas-ribbon { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 22px; }
+    .roas-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .roas-tab { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-weight: 600; cursor: pointer; }
+    .roas-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .roas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .roas-grid strong { display: block; font-size: 1.7rem; font-family: var(--font-display); color: var(--accent); }
+    .roas-grid span { font-size: 0.78rem; color: var(--muted); }
+    .ad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 28px 0 56px; }
+    .ad-grid > :first-child { grid-column: span 3; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; }
+    .ad-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; cursor: pointer; }
+    .ad-img { position: relative; aspect-ratio: 16/10; overflow: hidden; height: 100%; }
+    .ad-img img { width: 100%; height: 100%; object-fit: cover; }
+    .ad-img span { position: absolute; top: 14px; right: 14px; background: var(--accent); color: #fff; padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+    .ad-body { padding: 22px 24px; }
+    .ad-body small { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.74rem; }
+    .ad-body h3 { font-size: 1.3rem; margin: 6px 0; }
+    .ad-body p { color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 860px) { .ad-roas-ribbon, .ad-grid, .ad-grid > :first-child { grid-template-columns: 1fr; } .ad-grid > :first-child { grid-column: span 1; } }
     
     /* === Handcrafted Motion, Transitions & Structural Variations (Zero-SVG) === */
     @property --mg-beam-deg {
@@ -440,7 +357,7 @@
     }
 </style>
 </head>
-<body class="mg-style-1 tpl-var-1">
+<body class="anim-reveal-up mg-style-1 tpl-var-1">
   
   <div class="mg-scroll-progress" id="mgScrollBar" aria-hidden="true"></div>
   <div class="mg-backdrop" aria-hidden="true">
@@ -456,115 +373,56 @@
   <div class="ms-cursor-ring" id="msCursorRing" aria-hidden="true"></div>
 
   
-    <div class="container" style="padding-bottom:64px;">
-      <header class="bento-top">
-        <strong style="font-family:var(--font-display);">Lukas Nasser <span style="color:var(--muted);font-weight:400;">/ @lukasnasser</span></strong>
-        <button class="btn-primary" data-copy-email="hello@lukas.nasser.design">hello@lukas.nasser.design</button>
+    <div class="container">
+      <header class="ad-nav">
+        <strong style="font-family:var(--font-display);font-size:1.25rem;">Vortex Media</strong>
+        <button class="btn-primary" data-copy-email="hello@vortex-media.co">Launch Ad Audit</button>
       </header>
-      <section class="bento-grid">
-        <div class="tile t-intro">
+      <section class="ad-stage">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
           <div>
-            <span class="mono-tag"><span class="dot-live"></span> Available for Q1 Commissions</span>
-            <h1>Digital Studio Founder building <span style="color:var(--accent);">Websites, Apps &amp; Brand Worlds</span>.</h1>
+            <span style="color:var(--accent);font-weight:700;font-size:0.84rem;text-transform:uppercase;">Performance Ads &amp; Growth Agency · Austin</span>
+            <h1>Turn Ad Spend Into <span style="color:var(--accent);" data-count-target="3.0x">3.0x</span> ROAS.</h1>
           </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#campaigns" class="btn-primary">See Campaigns</a><button class="btn-ghost" data-copy-email="hello@vortex-media.co">hello@vortex-media.co</button></div>
+        </div>
+        <div class="ad-roas-ribbon">
+          <div style="border-radius:16px;overflow:hidden;aspect-ratio:16/9;"><img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Vortex Media" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" /></div>
           <div>
-            <p style="color:var(--muted);max-width:600px;margin-bottom:20px;">Architecting human-centered software ecosystems for AI, healthcare, and climate tech. Over the past 14 years, I have partnered with founders, CTOs, and creative studios across San Francisco to ship 58+ production products.</p>
-            <div class="bento-cta-row" style="display:flex;gap:12px;flex-wrap:wrap;"><a href="#work" class="btn-primary">View Shipped Work</a><button class="btn-ghost" data-copy-email="hello@lukas.nasser.design">Copy Email</button></div>
+            <p style="color:var(--muted);margin-bottom:14px;">High-converting business ad campaigns engineered for measurable ROAS and rapid scale. Our Austin growth team pairs thumb-stopping ad creative with high-velocity landing funnels to turn ad spend into predictable revenue.</p>
+            <div class="roas-tabs">
+              <button class="roas-tab active" data-roas-btn="after">With Vortex Ads</button>
+              <button class="roas-tab" data-roas-btn="before">Before Audit</button>
+            </div>
+            <div id="roasPanel" class="roas-grid">
+              <div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>
+            </div>
           </div>
-        </div>
-        <div class="tile t-photo">
-          <img src="https://images.unsplash.com/photo-1433995070845-72a203325d5a?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Lukas Nasser" onerror="this.onerror=null;this.src='../assets/portrait-male-mono.jpg'" />
-          <div class="t-photo-cap"><span>San Francisco, USA</span><strong style="color:var(--accent);">58+</strong></div>
-        </div>
-        <div class="tile t-heat">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><span class="mono-tag">Shipping Activity</span><span style="font-size:0.8rem;color:var(--muted);">14+ Yrs</span></div>
-          <div class="heat-grid"><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i><i style="opacity:1.0;background:var(--accent);"></i><i style="opacity:0.25;background:var(--accent);"></i><i style="opacity:0.72;background:var(--accent);"></i><i style="opacity:0.08;background:var(--accent);"></i><i style="opacity:0.45;background:var(--accent);"></i></div>
-        </div>
-        <div class="tile t-stack">
-          <span class="mono-tag">Core Stack</span>
-          <div class="stack-pills"><span>TypeScript</span><span>SaaS UX</span><span>Webflow</span><span>Next.js</span><span>Art Direction</span><span>Design Systems</span></div>
-        </div>
-        <div class="tile t-clock">
-          <span class="mono-tag">Local Time</span>
-          <strong id="liveClock" style="font-family:'JetBrains Mono',monospace;font-size:1.7rem;margin:10px 0;">00:00:00</strong>
-          <span style="color:var(--muted);font-size:0.84rem;">San Francisco · 96% CSAT</span>
         </div>
       </section>
-      <section id="work">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px;">
-          <h2 style="font-size:2.1rem;">Selected Architecture & Products</h2>
-          <span class="mono-tag">Click row to inspect</span>
-        </div>
-        <div class="bento-work-grid"><article class="bento-case " data-project-card data-title="Cobalt Institutional" data-cat="Web Terminal" data-year="2025" data-metric="$180M volume" data-summary="Sub-second order book analytics with keyboard-first dark-mode ergonomics.">
-          <div class="bento-case-vis"><div class="vis-ui vis-dash">
-  <div class="vis-dash-top">
-    <div><small>Web Terminal · 2025</small><strong>Cobalt Institutional</strong></div>
-    <span class="vis-kpi">$180M volume</span>
-  </div>
-  <div class="vis-chart"><i style="height:42%;"></i><i style="height:68%;"></i><i style="height:54%;"></i><i style="height:88%;"></i><i style="height:66%;"></i><i style="height:98%;"></i><i style="height:82%;"></i></div>
-  <div class="vis-dash-foot">
-    <span>Production Telemetry</span>
-    <span>99.98% Uptime</span>
-  </div>
-</div></div>
-          <div class="bento-case-copy">
-            <span class="mono-tag">01 · Web Terminal · 2025</span>
-            <h3>Cobalt Institutional</h3>
-            <p>Sub-second order book analytics with keyboard-first dark-mode ergonomics.</p>
-            <div class="bento-case-foot"><strong>$180M volume</strong><span>Inspect Case Study ↗</span></div>
-          </div>
-        </article><article class="bento-case row-rev" data-project-card data-title="Saffron Seed" data-cat="Brand &amp; Product" data-year="2026" data-metric="$4.2M raised" data-summary="Complete visual identity, interactive product tour, and investor portal.">
-          <div class="bento-case-vis"><div class="vis-ui vis-fintech">
-  <div class="vis-ft-card">
-    <div style="display:flex;justify-content:space-between;font-size:0.7rem;opacity:0.8;"><span>Brand &amp; Product</span><span>2026</span></div>
-    <div style="font-size:1.35rem;font-weight:700;margin:12px 0 4px;">Saffron Seed</div>
-    <div style="font-size:0.85rem;color:var(--accent2, #fbbf24);font-weight:700;">$4.2M raised</div>
-  </div>
-  <div class="vis-ft-rows">
-    <div><span>Architecture</span><strong>Verified</strong></div>
-    <div><span>Release Status</span><strong>Production</strong></div>
-  </div>
-</div></div>
-          <div class="bento-case-copy">
-            <span class="mono-tag">02 · Brand &amp; Product · 2026</span>
-            <h3>Saffron Seed</h3>
-            <p>Complete visual identity, interactive product tour, and investor portal.</p>
-            <div class="bento-case-foot"><strong>$4.2M raised</strong><span>Inspect Case Study ↗</span></div>
-          </div>
-        </article><article class="bento-case " data-project-card data-title="Atlas Botanical" data-cat="Headless Commerce" data-year="2023" data-metric="+64% AOV" data-summary="Editorial storefront with diagnostic ritual builder and zero-latency checkout.">
-          <div class="bento-case-vis"><div class="vis-photo-wrap">
-  <img src="https://images.unsplash.com/photo-1591972729866-028644a72183?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Atlas Botanical" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" class="vis-photo" loading="lazy" />
-  <span class="vis-corner">+64% AOV</span>
-</div></div>
-          <div class="bento-case-copy">
-            <span class="mono-tag">03 · Headless Commerce · 2023</span>
-            <h3>Atlas Botanical</h3>
-            <p>Editorial storefront with diagnostic ritual builder and zero-latency checkout.</p>
-            <div class="bento-case-foot"><strong>+64% AOV</strong><span>Inspect Case Study ↗</span></div>
-          </div>
-        </article><article class="bento-case row-rev" data-project-card data-title="Pollen Architecture" data-cat="Editorial Web" data-year="2024" data-metric="Awwwards SOTD" data-summary="Interactive digital monograph and spatial archive for a Zurich practice.">
-          <div class="bento-case-vis"><div class="vis-split-photo">
-  <img src="https://images.unsplash.com/photo-1587063299203-df4831fea510?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Pollen Architecture" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" />
-  <div class="vis-split-badge">
-    <small>Editorial Web / 2024</small>
-    <strong>Awwwards SOTD</strong>
-  </div>
-</div></div>
-          <div class="bento-case-copy">
-            <span class="mono-tag">04 · Editorial Web · 2024</span>
-            <h3>Pollen Architecture</h3>
-            <p>Interactive digital monograph and spatial archive for a Zurich practice.</p>
-            <div class="bento-case-foot"><strong>Awwwards SOTD</strong><span>Inspect Case Study ↗</span></div>
-          </div>
+      <section id="campaigns">
+        <h2 style="font-size:2rem;">Featured Business Ad Campaigns</h2>
+        <div class="ad-grid"><article class="ad-card tilt-card anim-item" data-project-card data-title="Q4 Paid Social Funnel · Vortex" data-cat="Meta &amp; TikTok Ads" data-year="2024" data-metric="3.8x ROAS" data-summary="Creative sprint across 24 UGC hooks and dynamic carousel retargeting.">
+          <div class="ad-img"><img src="https://images.unsplash.com/photo-1482974459551-98f0dceb23a4?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Q4 Paid Social Funnel · Vortex" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /><span>3.8x ROAS</span></div>
+          <div class="ad-body"><small>Meta &amp; TikTok Ads</small><h3>Q4 Paid Social Funnel · Vortex</h3><p>Creative sprint across 24 UGC hooks and dynamic carousel retargeting.</p></div>
+        </article><article class="ad-card tilt-card anim-item" data-project-card data-title="Vortex B2B Pipeline Engine" data-cat="LinkedIn &amp; ABM" data-year="2025" data-metric="-38% CAC" data-summary="Account-based ad creative and high-intent demo conversion flow.">
+          <div class="ad-img"><img src="https://images.unsplash.com/photo-1501425359013-96058e410cfc?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Vortex B2B Pipeline Engine" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /><span>-38% CAC</span></div>
+          <div class="ad-body"><small>LinkedIn &amp; ABM</small><h3>Vortex B2B Pipeline Engine</h3><p>Account-based ad creative and high-intent demo conversion flow.</p></div>
+        </article><article class="ad-card tilt-card anim-item" data-project-card data-title="SaaS Trial Accelerator · Vortex" data-cat="YouTube &amp; Display" data-year="2026" data-metric="2.9x CTR" data-summary="Motion ad bumpers paired with personalized onboarding landing pages.">
+          <div class="ad-img"><img src="https://images.unsplash.com/photo-1478087705191-2bb925389f82?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="SaaS Trial Accelerator · Vortex" onerror="this.onerror=null;this.src='../assets/work-desk-dark.jpg'" loading="lazy" /><span>2.9x CTR</span></div>
+          <div class="ad-body"><small>YouTube &amp; Display</small><h3>SaaS Trial Accelerator · Vortex</h3><p>Motion ad bumpers paired with personalized onboarding landing pages.</p></div>
+        </article><article class="ad-card tilt-card anim-item" data-project-card data-title="Vortex Brand Awareness Takeover" data-cat="OOH &amp; Digital" data-year="2024" data-metric="18M Reach" data-summary="Bold typographic billboards, DOOH motion loops, and PR landing hub.">
+          <div class="ad-img"><img src="https://images.unsplash.com/photo-1553095066-5014bc7b7f2d?auto=format&amp;fit=crop&amp;w=1080&amp;q=80" alt="Vortex Brand Awareness Takeover" onerror="this.onerror=null;this.src='../assets/project-saas-laptop.jpg'" loading="lazy" /><span>18M Reach</span></div>
+          <div class="ad-body"><small>OOH &amp; Digital</small><h3>Vortex Brand Awareness Takeover</h3><p>Bold typographic billboards, DOOH motion loops, and PR landing hub.</p></div>
         </article></div>
       </section>
-      <footer style="margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:0.88rem;">
-        <span>© 2026 Lukas Nasser</span><span>Oakhaven Capital · Northstar Ventures · Verge Architecture</span>
+      <footer style="padding:28px 0 48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:var(--muted);font-size:0.86rem;">
+        <span>Vortex Media · Austin, USA</span><span>Accepting Q1 Ad Retainers</span>
       </footer>
     </div>
   
   <div class="ms-marquee-wrap" aria-label="Capabilities highlight strip">
-    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>TypeScript</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>SaaS UX</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Webflow</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Next.js</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Art Direction</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Design Systems</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Websites, Apps &amp; Brand Worlds</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>San Francisco</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Available for Q1 Commissions</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>TypeScript</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>SaaS UX</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Webflow</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Next.js</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Art Direction</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Design Systems</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Websites, Apps &amp; Brand Worlds</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>San Francisco</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Available for Q1 Commissions</span></div>
+    <div class="ms-marquee-track"><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Meta Ads</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Google Search</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>TikTok Creative</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Landing CRO</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>UGC Production</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>A/B Testing</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Paid Media, Creative Sprints &amp; CRO</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Austin</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Accepting Q1 Ad Retainers</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Meta Ads</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Google Search</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>TikTok Creative</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Landing CRO</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>UGC Production</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>A/B Testing</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Paid Media, Creative Sprints &amp; CRO</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Austin</span><span class="ms-mq-item"><i class="ms-mq-dot" aria-hidden="true"></i>Accepting Q1 Ad Retainers</span></div>
   </div>
 
   
@@ -754,6 +612,173 @@
 </script>
 
   
+<script>
+(function() {
+  // Scroll-reveal observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in-view'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.anim-item').forEach(el => io.observe(el));
+
+  // 3D Card Tilt
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
+      card.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // Animated Counters
+  document.querySelectorAll('[data-count-target]').forEach(el => {
+    const raw = el.dataset.countTarget;
+    const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+    if (!num || isNaN(num)) return;
+    const suffix = raw.replace(/[0-9.]/g, '');
+    let step = 0;
+    const timer = setInterval(() => {
+      step++;
+      const cur = (num * step) / 24;
+      el.textContent = (Number.isInteger(num) ? Math.round(cur) : cur.toFixed(1)) + suffix;
+      if (step >= 24) { el.textContent = raw; clearInterval(timer); }
+    }, 28);
+  });
+
+  // Ad Campaign Before/After Toggle
+  document.querySelectorAll('[data-roas-btn]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-roas-btn]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.dataset.roasBtn;
+      const box = document.getElementById('roasPanel');
+      if (!box) return;
+      box.innerHTML = mode === 'after'
+        ? '<div><strong>3.9x</strong><span>Blended ROAS</span></div><div><strong>-41%</strong><span>Cost / Acquisition</span></div><div><strong>4.8%</strong><span>Landing CVR</span></div>'
+        : '<div><strong>1.4x</strong><span>Blended ROAS</span></div><div><strong>$68.00</strong><span>Cost / Acquisition</span></div><div><strong>1.3%</strong><span>Landing CVR</span></div>';
+    });
+  });
+
+  // Product Launch Spec Switcher & Hospitality Tabs
+  document.querySelectorAll('[data-spec-tab]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-spec-tab]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = document.getElementById('specPanel');
+      if (target) {
+        target.innerHTML = '<span style="color:var(--accent);font-weight:700;font-size:0.8rem;">' + tab.dataset.kicker + '</span><h3 style="font-size:1.75rem;margin:8px 0 10px;">' + tab.dataset.title + '</h3><p style="color:var(--muted);">' + tab.dataset.desc + '</p>';
+      }
+    });
+  });
+
+  // Developer Interactive Terminal Tabs
+  document.querySelectorAll('[data-term-cmd]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-term-cmd]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const out = document.getElementById('termOutput');
+      if (out) out.textContent = btn.dataset.termOut;
+    });
+  });
+
+  // SaaS Pricing Toggle
+  const saasTog = document.getElementById('saasPlanToggle');
+  if (saasTog) {
+    saasTog.addEventListener('click', () => {
+      const annual = saasTog.dataset.billing !== 'annual';
+      saasTog.dataset.billing = annual ? 'annual' : 'monthly';
+      saasTog.textContent = annual ? 'Annual Billing (Save 20%)' : 'Monthly Billing';
+      document.querySelectorAll('[data-price-m]').forEach(el => {
+        el.textContent = annual ? el.dataset.priceA : el.dataset.priceM;
+      });
+    });
+  }
+
+  // Creator Audio / Reel Equalizer Player
+  const playBtn = document.getElementById('reelPlayBtn');
+  const eq = document.getElementById('eqBars');
+  if (playBtn && eq) {
+    playBtn.addEventListener('click', () => {
+      const on = eq.classList.toggle('playing');
+      playBtn.textContent = on ? '❚❚ Pause Preview' : '▶ Play Reel';
+    });
+  }
+
+  // Shopping Cart & Variant Swatches
+  const cart = [];
+  const drawer = document.getElementById('cartDrawer');
+  const openCartBtn = document.getElementById('openCartBtn');
+  const closeCartBtn = document.getElementById('closeCartBtn');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartTotalEl = document.getElementById('cartTotal');
+
+  function renderCart() {
+    if (openCartBtn) {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      openCartBtn.textContent = '🛒 Bag (' + count + ')';
+    }
+    if (!cartItemsEl) return;
+    if (cart.length === 0) {
+      cartItemsEl.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Your shopping bag is empty.</p>';
+      if (cartTotalEl) cartTotalEl.textContent = '$0';
+      return;
+    }
+    let total = 0;
+    cartItemsEl.innerHTML = cart.map((item, i) => {
+      total += item.price * item.qty;
+      return '<div class="cart-row"><div><strong style="font-size:0.9rem;">' + item.title + '</strong><div style="font-size:0.78rem;color:var(--muted);">' + item.variant + ' · $' + item.price + '</div></div><div style="display:flex;align-items:center;gap:6px;"><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',-1)">-</button><span>' + item.qty + '</span><button class="btn-ghost" style="padding:3px 9px;" onclick="window._cartQty(' + i + ',1)">+</button></div></div>';
+    }).join('');
+    if (cartTotalEl) cartTotalEl.textContent = '$' + total.toLocaleString();
+  }
+
+  window._cartQty = function(i, delta) {
+    cart[i].qty += delta;
+    if (cart[i].qty <= 0) cart.splice(i, 1);
+    renderCart();
+  };
+
+  document.querySelectorAll('[data-swatch]').forEach(sw => {
+    sw.addEventListener('click', e => {
+      e.stopPropagation();
+      const wrap = sw.closest('.shop-card');
+      if (!wrap) return;
+      wrap.querySelectorAll('[data-swatch]').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      wrap.dataset.selectedVariant = sw.dataset.swatch;
+    });
+  });
+
+  document.querySelectorAll('[data-add-cart]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const card = btn.closest('.shop-card');
+      const title = btn.dataset.addCart;
+      const price = parseFloat((btn.dataset.price || '120').replace(/[^0-9.]/g, '')) || 120;
+      const variant = (card && card.dataset.selectedVariant) || 'Standard';
+      const existing = cart.find(x => x.title === title && x.variant === variant);
+      if (existing) existing.qty += 1;
+      else cart.push({ title, price, variant, qty: 1 });
+      renderCart();
+      if (drawer) drawer.classList.add('open');
+    });
+  });
+
+  if (openCartBtn && drawer) openCartBtn.addEventListener('click', () => drawer.classList.add('open'));
+  if (closeCartBtn && drawer) closeCartBtn.addEventListener('click', () => drawer.classList.remove('open'));
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) return;
+      cart.length = 0;
+      renderCart();
+      const msg = document.getElementById('checkoutMsg');
+      if (msg) msg.textContent = 'Order demo confirmed — thank you for shopping!';
+    });
+  }
+})();
+</script>
+
   
 <script>
 (function() {
