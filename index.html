@@ -1877,29 +1877,24 @@
       return false;
     })();
 
-    const observer = new IntersectionObserver((entries) => {
-      if (isAdSenseOrBot) return;
-      entries.forEach(entry => {
-        const ifr = entry.target.querySelector('.shot-iframe');
-        if (!ifr) return;
-        if (entry.isIntersecting && !ifr.getAttribute('src')) {
-          ifr.onload = () => ifr.classList.add('loaded');
-          ifr.src = ifr.dataset.src;
-        }
-      });
-    }, { rootMargin: '250px 0px' });
+    function loadCardIframe(el) {
+      const ifr = el && el.querySelector ? el.querySelector('.shot-iframe') : null;
+      if (!ifr || ifr.getAttribute('src')) return;
+      ifr.onload = () => ifr.classList.add('loaded');
+      ifr.src = ifr.dataset.src;
+    }
 
-    const stripObserver = new IntersectionObserver((entries) => {
-      if (isAdSenseOrBot) return;
-      entries.forEach(entry => {
-        const ifr = entry.target.querySelector('.shot-iframe');
-        if (!ifr) return;
-        if (entry.isIntersecting && !ifr.getAttribute('src')) {
-          ifr.onload = () => ifr.classList.add('loaded');
-          ifr.src = ifr.dataset.src;
-        }
+    function bindCardHover(container) {
+      if (!container) return;
+      container.querySelectorAll('.shot-frame').forEach(el => {
+        if (el.dataset.hoverBound) return;
+        el.dataset.hoverBound = '1';
+        el.addEventListener('pointerenter', () => loadCardIframe(el), { once: true });
       });
-    }, { root: featuredStrip, rootMargin: '0px 420px' });
+    }
+
+    const observer = new IntersectionObserver(() => {}, { rootMargin: '250px 0px' });
+    const stripObserver = new IntersectionObserver(() => {}, { root: featuredStrip, rootMargin: '0px 420px' });
 
     function renderCard(p) {
       const pal = p.palette;
@@ -1970,17 +1965,7 @@
       } else {
         grid.innerHTML = slice.map(renderCard).join('');
         scaleIframes();
-        grid.querySelectorAll('.shot-frame').forEach((el, idx) => {
-          if (idx < 8) {
-            const ifr = el.querySelector('.shot-iframe');
-            if (ifr && !ifr.getAttribute('src')) {
-              ifr.onload = () => ifr.classList.add('loaded');
-              ifr.src = ifr.dataset.src;
-            }
-          } else {
-            observer.observe(el);
-          }
-        });
+        bindCardHover(grid);
       }
 
       renderPagination(total, totalPages);
@@ -2306,7 +2291,7 @@
       .filter(Boolean);
     featuredStrip.innerHTML = [...featuredList, ...featuredList].map(renderCard).join('');
     scaleIframes();
-    featuredStrip.querySelectorAll('.shot-frame').forEach(el => stripObserver.observe(el));
+    bindCardHover(featuredStrip);
 
     // Apply incoming filter query params when returning from section pages
     const urlParams = new URLSearchParams(window.location.search);
