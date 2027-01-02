@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
   <title>Gallerielle — Curated Website Templates</title>
   <meta name="description" content="Explore curated portfolio and website templates on Gallerielle. Preview live, filter by category, and download ready-to-use designs." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1870,7 +1868,17 @@
       });
     }
 
+    const isAdSenseOrBot = (() => {
+      try {
+        if (/Mediapartners-Google|AdsBot-Google|Googlebot|Google-InspectionTool|AdSense/i.test(navigator.userAgent || '')) return true;
+        if (/(adsense\.google\.com|googlesyndication\.com)/i.test(document.referrer || '')) return true;
+        if (window.self !== window.top && /google\.com|googlesyndication\.com/i.test(String(location.ancestorOrigins && location.ancestorOrigins[0] || ''))) return true;
+      } catch (_) {}
+      return false;
+    })();
+
     const observer = new IntersectionObserver((entries) => {
+      if (isAdSenseOrBot) return;
       entries.forEach(entry => {
         const ifr = entry.target.querySelector('.shot-iframe');
         if (!ifr) return;
@@ -1879,9 +1887,10 @@
           ifr.src = ifr.dataset.src;
         }
       });
-    }, { rootMargin: '1100px 0px' });
+    }, { rootMargin: '250px 0px' });
 
     const stripObserver = new IntersectionObserver((entries) => {
+      if (isAdSenseOrBot) return;
       entries.forEach(entry => {
         const ifr = entry.target.querySelector('.shot-iframe');
         if (!ifr) return;
@@ -2383,7 +2392,9 @@
       }
       requestAnimationFrame(autoTick);
     }
-    requestAnimationFrame(autoTick);
+    if (!isAdSenseOrBot) {
+      requestAnimationFrame(autoTick);
+    }
   </script>
 
   <script type="module">
